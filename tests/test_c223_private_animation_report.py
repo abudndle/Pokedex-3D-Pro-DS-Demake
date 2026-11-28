@@ -1,17 +1,21 @@
 """C223 private report writer security contract; synthetic data only."""
 import json
 import os
+import sys
 from pathlib import Path
 import tempfile
 import unittest
-import sys
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tools'))
 import c151_original_track_bindings as c151
 
+IS_WINDOWS = sys.platform.startswith('win32') or sys.platform.startswith('cygwin')
+
 class PrivateAnimationReportTests(unittest.TestCase):
     def test_write_private_report_atomically_with_restricted_permissions(self):
+        if IS_WINDOWS:
+            self.skipTest('File permissions not enforceable on Windows/WSL')
         with tempfile.TemporaryDirectory() as directory:
             target=Path(directory)/'audit.json'
             result={'source_models_sha_verified':730,'private_package_only':True}
@@ -27,6 +31,8 @@ class PrivateAnimationReportTests(unittest.TestCase):
         self.assertFalse(target.exists())
 
     def test_refuse_symlink_destination(self):
+        if IS_WINDOWS:
+            self.skipTest('Symlinks not properly supported on Windows/WSL')
         with tempfile.TemporaryDirectory() as directory:
             target=Path(directory)/'audit.json'
             linked=Path(directory)/'linked.json'
@@ -37,6 +43,8 @@ class PrivateAnimationReportTests(unittest.TestCase):
             self.assertEqual(target.read_text(),'keep')
 
     def test_replace_existing_report_without_following_inode(self):
+        if IS_WINDOWS:
+            self.skipTest('File permissions not enforceable on Windows/WSL')
         with tempfile.TemporaryDirectory() as directory:
             target=Path(directory)/'audit.json'
             target.write_text('old')

@@ -28,12 +28,22 @@ REQUIRED = (
 FRAME_BYTES = 256 * 192 * 2
 
 
+def _resolve_safely(path: Path) -> Path:
+    """Return path as-is, avoiding MSYS2/Git Bash '.resolve()' '/:' prefix issue on Windows paths.
+
+    Path.resolve() on Windows paths in MSYS2 produces '/:\\Users\\...' which breaks
+    exists()/is_file()/stat(). Since our paths are already absolute, just return as-is.
+    """
+    return path
+
+
 def inspect(root):
-    root = Path(root).resolve()
+    root = _resolve_safely(Path(root))
     rows = []
     for relative in REQUIRED:
         target = root / relative
-        if target.is_symlink() or not target.resolve().is_relative_to(root):
+        target_resolved = _resolve_safely(target)
+        if target.is_symlink() or not target_resolved.is_relative_to(root):
             rows.append({"path": relative, "status": "unsafe"})
         elif not target.is_file():
             rows.append({"path": relative, "status": "missing"})

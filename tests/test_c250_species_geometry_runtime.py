@@ -21,15 +21,38 @@ SOURCES = [
     'tests/c250_native_species_geometry_probe.c',
 ]
 
+NITROFS_SOURCES = [
+    'source/nitrofs_loader.c',
+    'source/lz77_decompress.c',
+]
+
 
 class C250NativeSpeciesGeometryTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.temp = tempfile.TemporaryDirectory(prefix='c250-native-')
         cls.probe = Path(cls.temp.name) / 'c250-probe'
-        command = [os.environ.get('CC', 'cc'), '-std=c11', '-Wall', '-Wextra',
-                   '-Werror', '-O2', '-Isource', *SOURCES, '-o', str(cls.probe)]
-        subprocess.run(command, cwd=ROOT, check=True, capture_output=True, timeout=90)
+        # Compile each source file separately with -DC7_TEST_HOST, then link
+        # This is needed because source files use p3dNitrofs* functions that
+        # require the test host stubs
+        objs = []
+        for src in SOURCES:
+            obj = Path(cls.temp.name) / (Path(src).stem + '.o')
+            cmd = [os.environ.get('CC', 'cc'), '-std=c11', '-Wall', '-Wextra',
+                   '-Werror', '-O2', '-DC7_TEST_HOST', '-Isource', '-c', src, '-o', str(obj)]
+            subprocess.run(cmd, cwd=ROOT, check=True, capture_output=True, timeout=60)
+            objs.append(obj)
+        # Compile NitroFS loader with test host flag
+        nitrofs_objs = []
+        for src in NITROFS_SOURCES:
+            obj = Path(cls.temp.name) / (Path(src).stem + '.o')
+            cmd = [os.environ.get('CC', 'cc'), '-std=c11', '-Wall', '-Wextra',
+                   '-Werror', '-O2', '-DC7_TEST_HOST', '-Isource', '-c', src, '-o', str(obj)]
+            subprocess.run(cmd, cwd=ROOT, check=True, capture_output=True, timeout=60)
+            nitrofs_objs.append(obj)
+        # Link all objects together
+        all_objs = [str(o) for o in objs + nitrofs_objs] + ['-o', str(cls.probe)]
+        subprocess.run([os.environ.get('CC', 'cc'), *all_objs], cwd=ROOT, check=True, capture_output=True, timeout=90)
 
     @classmethod
     def tearDownClass(cls):

@@ -1,5 +1,6 @@
 """C150: exact original-source skeleton name binding without fake motion."""
 import pathlib
+import shutil
 import struct
 import subprocess
 import tempfile
@@ -9,15 +10,33 @@ from test_c149_original_skeleton_loader import fixture
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 
+def compile_skeleton_node_binding(exe):
+    cc=shutil.which('cc')
+    if not cc: raise RuntimeError('host C compiler unavailable')
+    subprocess.run([cc,'-std=c11','-Wall','-Wextra','-Werror','-O2','-DC7_TEST_HOST',
+        '-I'+str(ROOT/'tools'/'host_stub'),'-I'+str(ROOT/'source'),
+        '-c', str(ROOT/'source'/'original_skeleton.c'), '-o', str(exe.parent/'original_skeleton.o')],check=True)
+    subprocess.run([cc,'-std=c11','-Wall','-Wextra','-Werror','-O2','-DC7_TEST_HOST',
+        '-I'+str(ROOT/'tools'/'host_stub'),'-I'+str(ROOT/'source'),
+        '-c', str(ROOT/'source'/'nitrofs_loader.c'), '-o', str(exe.parent/'nitrofs_loader.o')],check=True)
+    subprocess.run([cc,'-std=c11','-Wall','-Wextra','-Werror','-O2','-DC7_TEST_HOST',
+        '-I'+str(ROOT/'tools'/'host_stub'),'-I'+str(ROOT/'source'),
+        '-c', str(ROOT/'source'/'lz77_decompress.c'), '-o', str(exe.parent/'lz77_decompress.o')],check=True)
+    subprocess.run([cc,'-std=c11','-Wall','-Wextra','-Werror','-O2',
+        '-I'+str(ROOT/'tools'/'host_stub'),'-I'+str(ROOT/'source'),
+        str(exe.parent/'original_skeleton.o'),
+        str(exe.parent/'nitrofs_loader.o'),
+        str(exe.parent/'lz77_decompress.o'),
+        str(ROOT/'tests'/'c150_skeleton_node_binding.c'),'-o',str(exe)],check=True)
+
 class SkeletonNodeBindingTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        if not shutil.which('cc'): raise unittest.SkipTest('host C compiler unavailable')
         cls.tmp=tempfile.TemporaryDirectory()
         cls.root=pathlib.Path(cls.tmp.name)
         cls.exe=cls.root/'node-binding'
-        subprocess.run(['cc','-std=c11','-O2','-Wall','-Wextra','-Werror',
-            '-I'+str(ROOT/'source'),str(ROOT/'source'/'original_skeleton.c'),
-            str(ROOT/'tests'/'c150_skeleton_node_binding.c'),'-o',str(cls.exe)],check=True)
+        compile_skeleton_node_binding(cls.exe)
     @classmethod
     def tearDownClass(cls):cls.tmp.cleanup()
     def check(self,name,data,expected):

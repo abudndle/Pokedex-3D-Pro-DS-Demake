@@ -29,11 +29,30 @@ def generate_fixture(root,uv_count=0):
 def compile_probe(exe):
     cc=shutil.which('cc')
     if not cc: raise RuntimeError('host C compiler unavailable')
+    # Separate compilation with -DC7_TEST_HOST for NitroFS sources
+    subprocess.run([cc,'-std=c11','-Wall','-Wextra','-Werror','-O2','-DC7_TEST_HOST',
+        '-I'+str(ROOT/'tools'/'host_stub'),'-I'+str(ROOT/'source'),
+        '-c', str(ROOT/'source'/'preview_stream.c'), '-o', str(exe.parent/'preview_stream.o')],check=True)
+    subprocess.run([cc,'-std=c11','-Wall','-Wextra','-Werror','-O2','-DC7_TEST_HOST',
+        '-I'+str(ROOT/'tools'/'host_stub'),'-I'+str(ROOT/'source'),
+        '-c', str(ROOT/'source'/'preview_chunk_stream.c'), '-o', str(exe.parent/'preview_chunk_stream.o')],check=True)
+    subprocess.run([cc,'-std=c11','-Wall','-Wextra','-Werror','-O2','-DC7_TEST_HOST',
+        '-I'+str(ROOT/'tools'/'host_stub'),'-I'+str(ROOT/'source'),
+        '-c', str(ROOT/'source'/'model_uv.c'), '-o', str(exe.parent/'model_uv.o')],check=True)
+    subprocess.run([cc,'-std=c11','-Wall','-Wextra','-Werror','-O2','-DC7_TEST_HOST',
+        '-I'+str(ROOT/'tools'/'host_stub'),'-I'+str(ROOT/'source'),
+        '-c', str(ROOT/'source'/'nitrofs_loader.c'), '-o', str(exe.parent/'nitrofs_loader.o')],check=True)
+    subprocess.run([cc,'-std=c11','-Wall','-Wextra','-Werror','-O2','-DC7_TEST_HOST',
+        '-I'+str(ROOT/'tools'/'host_stub'),'-I'+str(ROOT/'source'),
+        '-c', str(ROOT/'source'/'lz77_decompress.c'), '-o', str(exe.parent/'lz77_decompress.o')],check=True)
+    # Final link
     subprocess.run([cc,'-std=c11','-Wall','-Wextra','-Werror','-O2',
-        '-DC7_TEST_HOST','-I'+str(ROOT/'tools'/'host_stub'),'-I'+str(ROOT/'source'),
-        str(ROOT/'source'/'preview_stream.c'),
-        str(ROOT/'source'/'preview_chunk_stream.c'),
-        str(ROOT/'source'/'model_uv.c'),
+        '-I'+str(ROOT/'tools'/'host_stub'),'-I'+str(ROOT/'source'),
+        str(exe.parent/'preview_stream.o'),
+        str(exe.parent/'preview_chunk_stream.o'),
+        str(exe.parent/'model_uv.o'),
+        str(exe.parent/'nitrofs_loader.o'),
+        str(exe.parent/'lz77_decompress.o'),
         str(ROOT/'tests'/'c138_native_preview_probe.c'),'-o',str(exe)],check=True)
 
 

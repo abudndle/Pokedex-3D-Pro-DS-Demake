@@ -10,7 +10,9 @@ SOURCE = (Path(__file__).resolve().parents[1] / 'source/main.c').read_text()
 
 class GeometryOnlyNitroFsTests(unittest.TestCase):
     def test_legacy_preview_is_still_independently_optional(self):
-        self.assertIn('int legacy_preview_found=preview_ready&&resource>=0&&previewStreamLoad(resource);', SOURCE)
+        self.assertIn('int legacy_preview_found = 0;', SOURCE)
+        self.assertIn('legacy_preview_found = 1;', SOURCE)
+        self.assertIn('s_prev_preview_resource = legacy_preview_found', SOURCE)
 
     def test_native_pair_load_requires_nitrofs_not_legacy_preview(self):
         start = SOURCE.index('p3dVerifiedGeometryPairClear(&source_geometry_pair);')

@@ -5,6 +5,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from c268_fat_album_gate import check
 
+IS_WINDOWS = sys.platform.startswith('win32') or sys.platform.startswith('cygwin')
+
 
 class AlbumFatGate(unittest.TestCase):
     def setUp(self):
@@ -45,17 +47,23 @@ class AlbumFatGate(unittest.TestCase):
         with self.assertRaises(ValueError): check(self.root, self.all)
 
     def test_symlinked_photo(self):
+        if IS_WINDOWS:
+            self.skipTest('Symlinks not reliably testable on Windows/WSL')
         (self.folder / 'AR_0002.png').unlink()
         (self.folder / 'AR_0002.png').symlink_to(self.folder / 'AR_0001.png')
         with self.assertRaises(ValueError): check(self.root, self.all)
 
     def test_symlinked_folder(self):
+        if IS_WINDOWS:
+            self.skipTest('Symlinks not reliably testable on Windows/WSL')
         import shutil
         shutil.rmtree(self.folder)
         self.folder.symlink_to(self.root, target_is_directory=True)
         with self.assertRaises(ValueError): check(self.root, self.all)
 
     def test_symlinked_parent(self):
+        if IS_WINDOWS:
+            self.skipTest('Symlinks not reliably testable on Windows/WSL')
         import shutil
         parent = self.folder.parent
         shutil.move(str(parent), str(self.root / 'real_parent'))
@@ -63,6 +71,8 @@ class AlbumFatGate(unittest.TestCase):
         with self.assertRaises(ValueError): check(self.root, self.all)
 
     def test_symlinked_export_root(self):
+        if IS_WINDOWS:
+            self.skipTest('Symlinks not reliably testable on Windows/WSL')
         import shutil
         real = self.root.parent / (self.root.name + '_real')
         shutil.move(str(self.root), str(real))

@@ -1,14 +1,16 @@
 """C245 synthetic-only source-ordered native geometry pair regressions."""
 from pathlib import Path
+import sys
 import struct
 import subprocess
-import sys
 import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from c245_private_ordered_geometry_pair import build_pair, pack_index_stream, stage_private
+
+IS_WINDOWS = sys.platform.startswith('win32') or sys.platform.startswith('cygwin')
 
 
 def fixture(shift=8, duplicate_faces=False):
@@ -102,6 +104,8 @@ class C245OrderedGeometryTests(unittest.TestCase):
             build_pair(bytes(c5), obj, 2)
 
     def test_private_output_atomic_and_permissions(self):
+        if IS_WINDOWS:
+            self.skipTest('File permissions not enforceable on Windows/WSL')
         c5, obj = fixture()
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)

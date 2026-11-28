@@ -55,6 +55,8 @@
 #include "species_learnset.h"
 #include "model_view.h"
 #include "nitro_source_bridge.h"
+#include "nitrofs_loader.h"
+#include "memory_tracker.h"
 #include "dex_search.h"
 #include "search_touch.h"
 #include "photo_album.h"
@@ -313,6 +315,9 @@ static void prepare_original_art(void){
     }
 }
 
+/* Track previously loaded preview resource for on-demand unload */
+static int s_prev_preview_resource = -1;
+
 static void reload_preview(void){
     p3dModelViewReset(&model_view);
     p3dDescriptionClear(&dex_description);
@@ -340,10 +345,30 @@ static void reload_preview(void){
     /* Source-locked Nitro Engine/DSMA model is released before switching
      * form/species; never carry an old Pokémon into the new entry. */
     p3dNitroBridgeUnload();
-    /* Free all prior per-material VRAM allocations on species/form changes. */
+    /* Free all prior per-material VRAM allocations on species/form changes.
+     * Collect old native texture IDs first, then mark them evictable so the
+     * LRU trim will evict them first when new textures are uploaded. */
+    unsigned old_native_texture_ids[P3D_DS_TEXTURE_CACHE_MAX];
+    unsigned old_native_texture_count = 0;
+    if(native_material_ready && native_materials.count > 0){
+        for(unsigned i=0;i<native_materials.count && old_native_texture_count<P3D_DS_TEXTURE_CACHE_MAX;i++){
+            unsigned tid = native_materials.ranges[i].texture_id;
+            int found = 0;
+            for(unsigned j=0;j<old_native_texture_count;j++)
+                if(old_native_texture_ids[j] == tid){ found = 1; break; }
+            if(!found) old_native_texture_ids[old_native_texture_count++] = tid;
+        }
+    }
     p3dPreviewTextureSetRelease(&preview_gl_textures);
     p3dDsMaterialTextureCacheDestroy(&native_texture_cache);
     native_material_ready=0;
+    /* If we reinitialize the cache for the new model, the old texture IDs
+     * are from a different manifest. The mark-evictable call is a no-op on
+     * an empty cache but keeps the API consistent for future streaming loads. */
+    if(old_native_texture_count > 0){
+        p3dDsMaterialTextureCacheMarkEvictable(&native_texture_cache,
+            old_native_texture_ids, old_native_texture_count);
+    }
     /* C120: title idle Pokémon is NOT the saved Dex entry. Its source
      * species/form preview is separate; leaving idle reloads the last
      * saved user's own Dex selection with no temporary save mutation. */
@@ -354,7 +379,20 @@ static void reload_preview(void){
                       p3dModelMapResolve(&species_models,species);
     char clip_path[80];
     previewStreamPreferChunks(prefer_source_chunks);
-    int legacy_preview_found=preview_ready&&resource>=0&&previewStreamLoad(resource);
+
+    /* On-demand model loading: unload previous, load new, set active.
+     * Reference counting prevents double-free; max 2 models resident. */
+    if (s_prev_preview_resource >= 0) {
+        p3dPreviewStreamUnloadModel((uint16_t)s_prev_preview_resource);
+    }
+    int legacy_preview_found = 0;
+    if (preview_ready && resource >= 0) {
+        if (p3dPreviewStreamLoadModel((uint16_t)resource)) {
+            p3dPreviewStreamSetActive((uint16_t)resource);
+            legacy_preview_found = 1;
+        }
+    }
+    s_prev_preview_resource = legacy_preview_found ? resource : -1;
     /* C248: native P3VX/P3IX can be staged without a legacy DS3M/P3CS
      * preview directory. Attempt only with mounted NitroFS and a resolved
      * model resource; the paired native reader still validates both files.
@@ -630,6 +668,8 @@ static void update_preview_mode(void){
 }
 static void render_model(void){
     if(!display_preview)return;
+    p3dDsMaterialTextureCacheTrim(&native_texture_cache);
+    if(preview_gl_textures.ready) p3dPreviewTextureSetRelease(&preview_gl_textures);
     glViewport(0,0,255,191);
     glMatrixMode(GL_PROJECTION);glLoadIdentity();
     gluPerspective(50,256.0/192.0,0.1,20.0);
@@ -967,6 +1007,11 @@ static void render(void) {
                 printf("Material refs: %s\n",material_references_ready?"verified":"unavailable");
                 printf("Texture data: %s\n",texture_payload_ready?"verified":"unavailable");
                 printf("Native textures: %u\n",preview_gl_textures.count);
+                unsigned cur_bytes, bud_bytes, cnt, max_cnt, lru_id;
+                p3dDsMaterialTextureCacheStats(&native_texture_cache,
+                    &cur_bytes, &bud_bytes, &cnt, &max_cnt, &lru_id);
+                printf("VRAM cache: %u/%u KB (%u/%u tex) LRU:%u\n",
+                    cur_bytes/1024, bud_bytes/1024, cnt, max_cnt, lru_id);
             }
             else printf("Source mesh unavailable\n");
             if(preview_found){
@@ -1532,12 +1577,16 @@ int main(void) {
     for(int probe=0;probe<45;probe++)swiWaitForVBlank();
     BG_PALETTE[0]=RGB15(0,0,0);
     BG_PALETTE_SUB[0]=RGB15(0,0,0);
-    /* Mount the ROM filesystem before accessing original pages, models, or moves. */
-    nitro_ready=nitroFSInit(NULL)?1:0;
-    if(nitro_ready){
-        p3dModelMapLoad(&species_models,"nitro:/models/species_map.p3sm");
-        p3dFormMapLoad(&alternate_models,"nitro:/models/forms.p3fm");
-        p3dFormNamesLoad(&form_names,"nitro:/models/form_names.p3fn");
+    /* Mount the ROM filesystem and initialize unified asset loader with FAT fallback. */
+    nitro_ready = p3dNitrofsLoaderInit(1) ? 1 : 0;  /* Enable FAT for streaming */
+    if (nitro_ready) {
+        /* Enable FAT fallback for preview streaming and Nitro Engine model loading */
+        previewStreamUseFatFallback(1);
+        p3dNitroBridgeUseFatFallback(1);
+
+        p3dModelMapLoad(&species_models, "nitro:/models/species_map.p3sm");
+        p3dFormMapLoad(&alternate_models, "nitro:/models/forms.p3fm");
+        p3dFormNamesLoad(&form_names, "nitro:/models/form_names.p3fn");
     }
     p3dMenuReset(&state);
     p3dBookmarkSettingsInit(&bookmark_settings);
@@ -1545,9 +1594,9 @@ int main(void) {
     p3dRecordsReset(&records);
     /* FAT/DLDI storage is optional in DS mode; no media means volatile progress. */
     #ifdef P3D_HAVE_FAT
-    storage_ready=fatInitDefault()?1:0;
+    storage_ready = fatInitDefault() ? 1 : 0;
     #else
-    storage_ready=0; /* FAT support disabled for this build configuration */
+    storage_ready = 0; /* FAT support disabled for this build configuration */
     #endif
     /* Hardware-aware DSi detection; never claim working camera AR before
      * the DSi enhanced camera backend is actually integrated/initialized. */
@@ -1777,6 +1826,11 @@ int main(void) {
             art_page=-1; /* force re-evaluation of the same page */
             top_art_page=-1; /* refresh upper artwork or dev fallback too */
             redraw=1;
+        }
+        /* Debug: SELECT + START + L + R dumps memory tracker report to console.
+         * Only active when P3D_DEBUG_LEAKS is defined at compile time. */
+        if((down&KEY_SELECT) && (held&KEY_START) && (held&KEY_L) && (held&KEY_R)){
+            p3dMemoryReport();
         }
         /* START explicitly retries a previously failed save, including from
          * the home menu, without discarding unsaved changes on failure. */

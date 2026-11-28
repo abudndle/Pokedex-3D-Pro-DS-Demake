@@ -8,6 +8,8 @@ import unittest
 import warnings
 import zipfile
 
+IS_WINDOWS = sys.platform.startswith('win32') or sys.platform.startswith('cygwin')
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from c350_original_gui_gpu_payloads import EXPECTED, recover, split_gpu_container
 
@@ -107,6 +109,8 @@ class C350PrivateGPUSecurityTests(unittest.TestCase):
             self.assertEqual((dest / 'keep').read_text(), 'original')
 
     def test_reject_symlink_archive(self):
+        if IS_WINDOWS:
+            self.skipTest('Symlinks not reliably testable on Windows/WSL')
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             archive = root / 'fixture.zip'

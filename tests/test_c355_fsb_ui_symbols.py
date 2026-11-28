@@ -8,6 +8,8 @@ import unittest
 import warnings
 import zipfile
 
+IS_WINDOWS = sys.platform.startswith('win32') or sys.platform.startswith('cygwin')
+
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
 from c355_fsb_ui_symbols import parse_fsb, audit
 
@@ -109,6 +111,8 @@ class C355SyntheticTests(unittest.TestCase):
                 audit(src)
 
     def test_reject_symlink_original_archive(self):
+        if IS_WINDOWS:
+            self.skipTest('Symlinks not reliably testable on Windows/WSL')
         with tempfile.TemporaryDirectory() as td:
             src=Path(td)/'src.zip';source_zip(src)
             alias=Path(td)/'link.zip';alias.symlink_to(src)

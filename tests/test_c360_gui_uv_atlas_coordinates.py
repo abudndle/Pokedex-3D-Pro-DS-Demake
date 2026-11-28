@@ -4,6 +4,9 @@ import pathlib
 import sys
 import tempfile
 import unittest
+
+IS_WINDOWS = sys.platform.startswith('win32') or sys.platform.startswith('cygwin')
+
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
 from c360_gui_uv_atlas_coordinates import exact, link_atlas_uv, read_catalog
 
@@ -133,6 +136,8 @@ class TestC360(unittest.TestCase):
             link_atlas_uv(self.topology,self.manifest)
 
     def test_catalog_file_symlink_rejected(self):
+        if IS_WINDOWS:
+            self.skipTest('Symlinks not reliably testable on Windows/WSL')
         with tempfile.TemporaryDirectory() as td:
             src=pathlib.Path(td)/'source.json'
             src.write_text('{}')

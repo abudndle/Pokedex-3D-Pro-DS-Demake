@@ -54,9 +54,18 @@ class C78NativeAlphaReader(unittest.TestCase):
                 paths.append(str(path))
             (temp/'driver.c').write_text(DRIVER)
             executable=temp/'native_test'
+            subprocess.run([compiler,'-std=c11','-Wall','-Wextra','-Werror','-DC7_TEST_HOST',
+                            '-I'+str(ROOT/'source'),
+                            '-c', str(ROOT/'source'/'texture_pixels.c'), '-o', str(temp/'texture_pixels.o')],check=True)
+            subprocess.run([compiler,'-std=c11','-Wall','-Wextra','-Werror','-DC7_TEST_HOST',
+                            '-I'+str(ROOT/'source'),
+                            '-c', str(ROOT/'source'/'nitrofs_loader.c'), '-o', str(temp/'nitrofs_loader.o')],check=True)
+            subprocess.run([compiler,'-std=c11','-Wall','-Wextra','-Werror','-DC7_TEST_HOST',
+                            '-I'+str(ROOT/'source'),
+                            '-c', str(ROOT/'source'/'lz77_decompress.c'), '-o', str(temp/'lz77_decompress.o')],check=True)
             subprocess.run([compiler,'-std=c11','-Wall','-Wextra','-Werror',
                             '-I'+str(ROOT/'source'),
-                            str(ROOT/'source'/'texture_pixels.c'),
+                            str(temp/'texture_pixels.o'), str(temp/'nitrofs_loader.o'), str(temp/'lz77_decompress.o'),
                             str(temp/'driver.c'),'-o',str(executable)],check=True)
             subprocess.run([str(executable),*paths],check=True)
 

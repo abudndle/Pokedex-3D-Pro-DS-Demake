@@ -73,8 +73,10 @@ int main(int argc,char **argv){
 }
 """)
             app=folder/"check"
-            subprocess.run([cc,"-std=c11","-O2","-Wall","-Wextra","-Werror",
+            subprocess.run([cc,"-std=c11","-O2","-Wall","-Wextra","-Werror","-DC7_TEST_HOST",
                             "-I"+str(ROOT/"source"),str(ROOT/"source"/"source_material_map.c"),
+                            str(ROOT/"source"/"nitrofs_loader.c"),
+                            str(ROOT/"source"/"lz77_decompress.c"),
                             str(driver),"-o",str(app)],check=True)
             subprocess.run([str(app),str(good),str(bad)],check=True)
 if __name__=="__main__":unittest.main()

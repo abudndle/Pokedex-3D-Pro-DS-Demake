@@ -8,6 +8,8 @@ import unittest
 import warnings
 import zipfile
 
+IS_WINDOWS = sys.platform.startswith('win32') or sys.platform.startswith('cygwin')
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from c352_gui_full_atlases import (
@@ -132,6 +134,8 @@ class C352Tests(unittest.TestCase):
             self.assertEqual((output/'keep').read_text(),'keep')
 
     def test_reject_symlink_source(self):
+        if IS_WINDOWS:
+            self.skipTest('Symlinks not reliably testable on Windows/WSL')
         with tempfile.TemporaryDirectory() as work:
             root=Path(work);src=root/'input.zip';src.write_bytes(b'invalid')
             alias=root/'link.zip';alias.symlink_to(src)

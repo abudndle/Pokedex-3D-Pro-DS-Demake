@@ -46,7 +46,7 @@ sequence=struct.pack("<4H",0,2,1,3)
 # A short invalid overlay must also be rejected.
 (base / "t1_02_search_overlay.rgb555").write_bytes(b"\\x01\\x80")
 PY
-cc -std=c11 -O2 -Wall -Wextra -Werror -Itests/host_ui_stub -Isource \
-   source/original_ui_page.c source/title_timeline.c tests/test_c104_original_ui_pages.c \
+cc -std=c11 -O2 -Wall -Wextra -Werror -DC7_TEST_HOST -Itests/host_ui_stub -Isource \
+   source/original_ui_page.c source/title_timeline.c source/nitrofs_loader.c source/lz77_decompress.c tests/test_c104_original_ui_pages.c \
    -o "$tmp/ui_test"
 (cd "$tmp" && ./ui_test)

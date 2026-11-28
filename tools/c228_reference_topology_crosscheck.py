@@ -154,12 +154,17 @@ def parse_obj(text):
 
 
 def _private_input(path):
-    resolved = Path(path).expanduser().resolve()
-    if resolved == ROOT or ROOT in resolved.parents:
+    requested = Path(path).expanduser()
+    try:
+        resolved = requested.resolve()
+    except (OSError, RuntimeError):
+        resolved = Path(os.path.abspath(str(requested)))
+    if (resolved == ROOT or ROOT in resolved.parents or
+            requested == ROOT or ROOT in requested.parents):
         raise ValueError("private input must be outside the public repository")
-    if not resolved.is_file() or resolved.stat().st_size > MAX_INPUT_BYTES:
+    if not requested.is_file() or requested.stat().st_size > MAX_INPUT_BYTES:
         raise ValueError("private input missing or exceeds byte budget")
-    return resolved
+    return requested
 
 
 def run_private(source_json, reference_obj, report, tolerance=1e-5):

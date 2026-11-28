@@ -180,13 +180,13 @@ int main(void){
  assert(p3dNitroBridgeInit());
  manifest(b,25,P3D_NITRO_STATIC,vx,8,ix,8,dl,sizeof dl,NULL,0);
  assert(p3dNitroBridgeLoad(25,vx,8,ix,8));
- assert(p3dNitroBridgeDraw() && opens==2 && draws==1);
+ assert(p3dNitroBridgeDraw() && opens==4 && draws==1);
  assert(!p3dNitroBridgeAnimated());
  asset_anim=dsa;anim_size=sizeof dsa;
  manifest(b,25,P3D_NITRO_ANIMATED,vx,8,ix,8,dl,sizeof dl,dsa,sizeof dsa);
  assert(p3dNitroBridgeLoad(25,vx,8,ix,8));
  assert(p3dNitroBridgeAnimated() && deletes==1);
- assert(p3dNitroBridgeDraw() && opens==5 && draws==2);
+ assert(p3dNitroBridgeDraw() && opens==10 && draws==2);
  p3dNitroBridgeUnload();
  assert(deletes==3);
 #else

@@ -2,6 +2,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "nitrofs_loader.h"
+#include "memory_tracker.h"
 
 static uint16_t get16(const unsigned char *p){
     return (uint16_t)((unsigned)p[0]|((unsigned)p[1]<<8));
@@ -130,18 +132,44 @@ static NE_Model *active_model;
 static NE_Animation *active_animation;
 static unsigned char *active_mesh_bytes,*active_animation_bytes;
 static int active_animated;
+static int s_use_fat_fallback = 1;
+
 static int build_path(char out[88],uint16_t id,const char *ext){
     int n=snprintf(out,88,"nitro:/models/nitro/p%03u.%s",
                    (unsigned)id,ext);
     return n>0&&n<88;
 }
-static int read_exact(const char *path,void *dest,size_t size){
-    FILE *f=fopen(path,"rb");
-    if(!f)return 0;
-    int ok=fread(dest,1,size,f)==size && fgetc(f)==EOF && !ferror(f);
-    if(fclose(f)!=0)ok=0;
-    return ok;
+
+static int build_fat_path(char out[128],uint16_t id,const char *ext){
+    int n=snprintf(out,128,"fat:/pokedex3d/models/nitro/p%03u.%s",
+                   (unsigned)id,ext);
+    return n>0&&n<128;
 }
+
+/* Read file with NitroFS/FAT fallback and LZ77 decompression support */
+static int read_asset(const char *nitrofs_path, const char *fat_path,
+                      void *dest, size_t size) {
+    P3DNitrofsFile handle;
+    if (!p3dNitrofsOpen(&handle, nitrofs_path,
+                        s_use_fat_fallback ? fat_path : NULL,
+                        P3D_NITROFS_MODE_AUTO)) {
+        return 0;
+    }
+
+    int result = 0;
+    if (handle.is_compressed) {
+        long decomp_size = p3dNitrofsSize(&handle);
+        if (decomp_size == (long)size) {
+            result = (p3dNitrofsReadAll(&handle, dest, size) == (int)size);
+        }
+    } else {
+        FILE *f = handle.file;
+        result = (fread(dest, 1, size, f) == size && fgetc(f) == EOF && !ferror(f));
+    }
+    p3dNitrofsClose(&handle);
+    return result;
+}
+
 int p3dNitroBridgeInit(void){
     if(initialized)return 1;
     /* Keep the application's 2D consoles, VRAM banks and GL context.
@@ -158,30 +186,34 @@ int p3dNitroBridgeInit(void){
 void p3dNitroBridgeUnload(void){
     if(active_model){NE_ModelDelete(active_model);active_model=NULL;}
     if(active_animation){NE_AnimationDelete(active_animation);active_animation=NULL;}
-    free(active_mesh_bytes);active_mesh_bytes=NULL;
-    free(active_animation_bytes);active_animation_bytes=NULL;
+    p3dFree(active_mesh_bytes);active_mesh_bytes=NULL;
+    p3dFree(active_animation_bytes);active_animation_bytes=NULL;
     active_animated=0;
 }
 int p3dNitroBridgeLoad(uint16_t resource,const void *vx,size_t vx_size,
     const void *ix,size_t ix_size){
-    char path[88];
+    char nitrofs_path[88];
+    char fat_path[128];
     unsigned char raw[P3D_NITRO_MANIFEST_SIZE];
     P3DNitroManifest m;
     unsigned char *mesh=NULL,*animation=NULL;
     int ok=0;
     p3dNitroBridgeUnload();
-    if(!initialized || !build_path(path,resource,"p3ne") ||
-       !read_exact(path,raw,sizeof raw) ||
+    if(!initialized || !build_path(nitrofs_path,resource,"p3ne") ||
+       !build_fat_path(fat_path,resource,"p3ne") ||
+       !read_asset(nitrofs_path, fat_path, raw, sizeof raw) ||
        !p3dNitroManifestValidate(raw,sizeof raw,resource,vx,vx_size,ix,ix_size,&m))
         return 0;
-    mesh=(unsigned char *)malloc(m.model_size);
+    mesh=(unsigned char *)p3dMalloc(m.model_size);
     if(!mesh)return 0;
-    if(!build_path(path,resource,m.kind==P3D_NITRO_STATIC?"dl":"dsm") ||
-       !read_exact(path,mesh,m.model_size))goto finish;
+    if(!build_path(nitrofs_path,resource,m.kind==P3D_NITRO_STATIC?"dl":"dsm") ||
+       !build_fat_path(fat_path,resource,m.kind==P3D_NITRO_STATIC?"dl":"dsm") ||
+       !read_asset(nitrofs_path, fat_path, mesh, m.model_size))goto finish;
     if(m.kind==P3D_NITRO_ANIMATED){
-        animation=(unsigned char *)malloc(m.anim_size);
-        if(!animation || !build_path(path,resource,"dsa") ||
-           !read_exact(path,animation,m.anim_size))goto finish;
+        animation=(unsigned char *)p3dMalloc(m.anim_size);
+        if(!animation || !build_path(nitrofs_path,resource,"dsa") ||
+           !build_fat_path(fat_path,resource,"dsa") ||
+           !read_asset(nitrofs_path, fat_path, animation, m.anim_size))goto finish;
     }
     if(!p3dNitroPayloadValidate(&m,mesh,m.model_size,animation,
                                m.kind==P3D_NITRO_STATIC?0:m.anim_size))
@@ -205,7 +237,7 @@ int p3dNitroBridgeLoad(uint16_t resource,const void *vx,size_t vx_size,
 finish:
     if(!ok){
         p3dNitroBridgeUnload();
-        free(mesh);free(animation);
+        p3dFree(mesh);p3dFree(animation);
     }
     return ok;
 }
@@ -219,15 +251,31 @@ void p3dNitroBridgeFrame(void){
         NE_ModelAnimateAll();
 }
 int p3dNitroBridgeAnimated(void){return active_model && active_animated;}
+
+/* Enable/disable FAT fallback for model streaming */
+void p3dNitroBridgeUseFatFallback(int enabled) {
+    s_use_fat_fallback = enabled ? 1 : 0;
+}
+
+void p3dNitroBridgeShutdown(void) {
+    p3dNitroBridgeUnload();
+#ifdef P3D_USE_NITRO_ENGINE
+    if (initialized) {
+        NE_ModelSystemEnd();
+        NE_AnimationSystemReset(2);
+        initialized = 0;
+    }
+#endif
+}
 #else
 int p3dNitroBridgeInit(void){return 0;}
 void p3dNitroBridgeUnload(void){}
 int p3dNitroBridgeLoad(uint16_t resource,const void *vx,size_t vx_size,
     const void *ix,size_t ix_size){
     (void)resource;(void)vx;(void)vx_size;(void)ix;(void)ix_size;
-    return 0;
-}
+    return 0;}
 int p3dNitroBridgeDraw(void){return 0;}
 void p3dNitroBridgeFrame(void){}
 int p3dNitroBridgeAnimated(void){return 0;}
+void p3dNitroBridgeUseFatFallback(int enabled){(void)enabled;}
 #endif

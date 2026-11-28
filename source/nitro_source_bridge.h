@@ -38,4 +38,9 @@ int p3dNitroBridgeLoad(uint16_t resource,const void *vx,size_t vx_size,
 int p3dNitroBridgeDraw(void);
 void p3dNitroBridgeFrame(void);
 int p3dNitroBridgeAnimated(void);
+/* Enable/disable FAT fallback for model streaming (SD card / CCI) */
+void p3dNitroBridgeUseFatFallback(int enabled);
+
+/* Shutdown: free all Nitro Engine resources and reset subsystem. */
+void p3dNitroBridgeShutdown(void);
 #endif

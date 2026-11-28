@@ -1,9 +1,9 @@
 """C229 synthetic-only strict triangle-prefix and alignment regressions."""
 import json
 import os
+import sys
 from pathlib import Path
 import struct
-import sys
 import tempfile
 import unittest
 import zipfile
@@ -14,6 +14,8 @@ from c227_private_topology_batch import find_topology
 from c229_aligned_topology_batch import (
     audit_archives, find_aligned_candidate, recover_candidate,
 )
+
+IS_WINDOWS = sys.platform.startswith('win32') or sys.platform.startswith('cygwin')
 
 
 def aligned_two_mesh_c5():
@@ -112,8 +114,9 @@ class C229AlignedRecoveryTests(unittest.TestCase):
             self.assertEqual(result["unresolved_records"], 0)
             self.assertFalse(result["independent_topology_provenance_verified"])
             self.assertEqual(len(list((output / "topology").glob("p*.json"))), 730)
-            self.assertEqual(os.stat(output).st_mode & 0o777, 0o700)
-            self.assertEqual(os.stat(output / "summary.json").st_mode & 0o777, 0o600)
+            if not IS_WINDOWS:
+                self.assertEqual(os.stat(output).st_mode & 0o777, 0o700)
+                self.assertEqual(os.stat(output / "summary.json").st_mode & 0o777, 0o600)
             self.assertEqual(json.loads((output / "summary.json").read_text()),
                              result)
             with self.assertRaisesRegex(ValueError, "must not already exist"):

@@ -2,15 +2,17 @@
 import struct
 import json
 import os
+import sys
 import tempfile
 import zipfile
-import sys
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from c227_private_topology_batch import find_topology, inspect_faces, audit_archives
+
+IS_WINDOWS = sys.platform.startswith('win32') or sys.platform.startswith('cygwin')
 
 
 def quad_c5():
@@ -89,8 +91,9 @@ class C227TopologyTests(unittest.TestCase):
             self.assertEqual(len(list((output / "topology").glob("*.json"))), 730)
             self.assertEqual(json.loads((output / "summary.json").read_text())["c5_models_audited"], 730)
             self.assertTrue((output / "summary.json").read_bytes().endswith(b"\n"))
-            self.assertEqual(os.stat(output / "summary.json").st_mode & 0o777, 0o600)
-            self.assertEqual(os.stat(output).st_mode & 0o777, 0o700)
+            if not IS_WINDOWS:
+                self.assertEqual(os.stat(output / "summary.json").st_mode & 0o777, 0o600)
+                self.assertEqual(os.stat(output).st_mode & 0o777, 0o700)
             with self.assertRaisesRegex(ValueError, "must not already exist"):
                 audit_archives(archives, output)
 

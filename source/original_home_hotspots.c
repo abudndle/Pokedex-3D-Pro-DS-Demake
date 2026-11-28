@@ -1,6 +1,7 @@
 #include "original_home_hotspots.h"
 #include <stdio.h>
 #include <string.h>
+#include "nitrofs_loader.h"
 #define P3HM_BYTES (16u+P3D_ORIGINAL_HOME_ICONS*10u)
 static unsigned rd16(const unsigned char *p){
     return (unsigned)p[0]|((unsigned)p[1]<<8);
@@ -42,22 +43,43 @@ int p3dHomeHotspotsValidate(const P3DHomeHotspots *map){
     }
     return found==((1u<<P3D_ORIGINAL_HOME_ICONS)-1u);
 }
+static int read_hotspots_file(const char *path, unsigned char *buf, size_t buf_size, size_t *out_size) {
+    if (!path || !buf || !out_size) return 0;
+    *out_size = 0;
+
+    P3DNitrofsFile handle;
+    if (!p3dNitrofsOpen(&handle, path, NULL, P3D_NITROFS_MODE_AUTO)) {
+        return 0;
+    }
+
+    long file_size = p3dNitrofsSize(&handle);
+    if (file_size <= 0 || (size_t)file_size > buf_size) {
+        p3dNitrofsClose(&handle);
+        return 0;
+    }
+
+    int result = p3dNitrofsReadAll(&handle, buf, file_size);
+    p3dNitrofsClose(&handle);
+
+    if (result != file_size) return 0;
+    *out_size = result;
+    return 1;
+}
 int p3dHomeHotspotsLoad(P3DHomeHotspots *out,const char *path){
     unsigned char bytes[P3HM_BYTES];
-    FILE *file;
-    int good;
     if(!out)return 0;
     memset(out,0,sizeof(*out));
     if(!path)return 0;
-    file=fopen(path,"rb");
-    if(!file)return 0;
-    good=fread(bytes,1,sizeof(bytes),file)==sizeof(bytes)&&
-         fgetc(file)==EOF&&!ferror(file);
-    fclose(file);
-    if(!good||memcmp(bytes,"P3HM",4)!=0||rd16(bytes+4)!=1||
-       rd16(bytes+6)!=P3D_ORIGINAL_HOME_ICONS||
-       rd32(bytes+8)!=0||
-       rd32(bytes+12)!=crc32(bytes+16,sizeof(bytes)-16))return 0;
+
+    size_t read_size;
+    if (!read_hotspots_file(path, bytes, sizeof(bytes), &read_size)) {
+        return 0;
+    }
+
+    if(read_size != sizeof(bytes) || memcmp(bytes,"P3HM",4)!=0 || rd16(bytes+4)!=1 ||
+       rd16(bytes+6)!=P3D_ORIGINAL_HOME_ICONS ||
+       rd32(bytes+8)!=0 ||
+       rd32(bytes+12)!=crc32(bytes+16,sizeof(bytes)-16)) return 0;
     for(unsigned i=0;i<P3D_ORIGINAL_HOME_ICONS;i++){
         P3DHomeHotspot *r=&out->icons[i];
         unsigned off=16+i*10;

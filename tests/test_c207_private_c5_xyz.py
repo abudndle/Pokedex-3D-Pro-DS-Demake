@@ -3,6 +3,7 @@ import importlib.util
 from pathlib import Path
 import struct
 import subprocess
+import sys
 import tempfile
 import unittest
 import zlib
@@ -11,6 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('c207', ROOT/'tools/c207_private_c5_xyz.py')
 mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
+
+IS_WINDOWS = sys.platform.startswith('win32') or sys.platform.startswith('cygwin')
 
 
 def fixture(vertices, duplicate=False, stride=28):
@@ -115,6 +118,8 @@ class SourceXyzTest(unittest.TestCase):
             mod.private_path(ROOT/'nitrofs'/'p014.p3vx')
 
     def test_symlink_input_rejected(self):
+        if IS_WINDOWS:
+            self.skipTest('Symlinks not reliably testable on Windows')
         with tempfile.TemporaryDirectory() as directory:
             original = Path(directory)/'p014.c5'
             original.write_bytes(fixture(self.v))

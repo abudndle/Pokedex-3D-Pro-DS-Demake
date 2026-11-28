@@ -1,14 +1,16 @@
 """C233 synthetic-only UV-seam geometric equivalence and safety regressions."""
 import json
 import os
-from pathlib import Path
 import sys
+from pathlib import Path
 import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from c233_seam_geometry_crosscheck import verify_geometric_mesh, run_private
+
+IS_WINDOWS = sys.platform.startswith('win32') or sys.platform.startswith('cygwin')
 
 XYZ = [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]]
 FACES = [[0, 1, 2], [0, 2, 3]]
@@ -62,6 +64,8 @@ class C233SeamGeometryTests(unittest.TestCase):
                                   [XYZ[0], XYZ[1], XYZ[3]], [[0, 1, 2]])
 
     def test_private_report_is_0600_and_excludes_geometry(self):
+        if IS_WINDOWS:
+            self.skipTest('File permissions not enforceable on Windows/WSL')
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             source = root / "source.json"

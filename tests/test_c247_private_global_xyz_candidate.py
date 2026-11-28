@@ -11,6 +11,8 @@ sys.path.insert(0, str(ROOT / 'tools'))
 from c247_private_global_xyz_candidate import candidate_pair, global_xyz_source_proof, stage_private
 from test_c245_private_ordered_geometry_pair import fixture
 
+IS_WINDOWS = sys.platform.startswith('win32') or sys.platform.startswith('cygwin')
+
 
 def xyz_rows(obj):
     return [tuple(map(float, line.split()[1:])) for line in obj.decode().splitlines()
@@ -88,6 +90,8 @@ class C247CandidateTests(unittest.TestCase):
             global_xyz_source_proof(c5, rows)
 
     def test_private_atomic_staging_and_no_overwrite(self):
+        if IS_WINDOWS:
+            self.skipTest('File permissions not enforceable on Windows/WSL')
         c5, obj = fixture()
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)

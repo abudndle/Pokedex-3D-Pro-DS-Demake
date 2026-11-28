@@ -3,8 +3,11 @@
 #include "ds_texture_upload.h"
 #include "model_textures.h"
 #include "model_materials.h"
-/* Match the native preview's bounded texture bank and allocation count. */
-#define P3D_DS_TEXTURE_CACHE_MAX 8u
+/* Match the native preview's bounded texture bank and allocation count.
+ * Increased to 32 to support more concurrent textures with LRU eviction. */
+#define P3D_DS_TEXTURE_CACHE_MAX 32u
+#define P3D_DS_VRAM_BUDGET_KB 640
+#define P3D_DS_VRAM_BUDGET_BYTES (P3D_DS_VRAM_BUDGET_KB * 1024u)
 #define P3D_DS_TEXTURE_VRAM_BYTES (128u*1024u)
 typedef const char *(*P3DDsTexturePathResolver)(void *context,unsigned texture_id);
 typedef struct {
@@ -14,6 +17,9 @@ typedef struct {
     uint16_t ids[P3D_DS_TEXTURE_CACHE_MAX];
     int texture_ids[P3D_DS_TEXTURE_CACHE_MAX];
     unsigned count;
+    unsigned bytes;
+    unsigned last_access[P3D_DS_TEXTURE_CACHE_MAX];
+    unsigned access_tick;
     int ready;
 } P3DDsMaterialTextureCache;
 /* Initialize a lazy cache. Paths are supplied by the private-asset resolver;
@@ -33,5 +39,14 @@ int p3dDsMaterialTextureBudgetValid(const P3DMaterialMap *materials,
 /* Budget the union of resident textures and IDs approved for this draw. */
 int p3dDsMaterialTextureCacheFits(const P3DDsMaterialTextureCache *cache,
     const unsigned *needed,unsigned count);
+/* Evict LRU textures until VRAM budget is satisfied. Call each frame. */
+void p3dDsMaterialTextureCacheTrim(P3DDsMaterialTextureCache *cache);
+/* Mark all textures from the old model as evictable (LRU=0) on model switch. */
+void p3dDsMaterialTextureCacheMarkEvictable(P3DDsMaterialTextureCache *cache,
+    const unsigned *old_texture_ids, unsigned count);
+/* Return cache statistics for debug overlay. */
+void p3dDsMaterialTextureCacheStats(const P3DDsMaterialTextureCache *cache,
+    unsigned *current_bytes, unsigned *budget_bytes,
+    unsigned *count, unsigned *max_count, unsigned *lru_texture_id);
 void p3dDsMaterialTextureCacheDestroy(P3DDsMaterialTextureCache *cache);
 #endif

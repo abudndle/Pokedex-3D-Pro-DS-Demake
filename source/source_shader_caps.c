@@ -2,6 +2,7 @@
 #include "source_material_texture_match.h"
 #include <stdio.h>
 #include <string.h>
+#include "nitrofs_loader.h"
 #define P3SC_HEADER_BYTES 16u
 #define P3SC_RECORD_BYTES 10u
 static unsigned get16(const unsigned char *p){
@@ -19,20 +20,43 @@ static uint32_t crc32_data(const unsigned char *p,unsigned size){
     }
     return crc^0xffffffffu;
 }
+static int read_shader_file(const char *path, unsigned char *buf, size_t buf_size, size_t *out_size) {
+    if (!path || !buf || !out_size) return 0;
+    *out_size = 0;
+
+    P3DNitrofsFile handle;
+    if (!p3dNitrofsOpen(&handle, path, NULL, P3D_NITROFS_MODE_AUTO)) {
+        return 0;
+    }
+
+    long file_size = p3dNitrofsSize(&handle);
+    if (file_size <= 0 || (size_t)file_size > buf_size) {
+        p3dNitrofsClose(&handle);
+        return 0;
+    }
+
+    int result = p3dNitrofsReadAll(&handle, buf, file_size);
+    p3dNitrofsClose(&handle);
+
+    if (result != file_size) return 0;
+    *out_size = result;
+    return 1;
+}
 int p3dSourceShaderCapsLoad(P3DSourceShaderCaps *out,const char *path,
                             unsigned model_id){
     unsigned char file[P3SC_HEADER_BYTES +
                        P3SC_RECORD_BYTES*P3D_SHADER_MAX_MATERIALS];
-    FILE *f;
     unsigned count,got;
     if(!out)return 0;
     memset(out,0,sizeof(*out));
     if(!path||model_id>=738)return 0;
-    f=fopen(path,"rb");
-    if(!f)return 0;
-    got=(unsigned)fread(file,1,sizeof(file),f);
-    if(ferror(f)||fgetc(f)!=EOF){fclose(f);return 0;}
-    fclose(f);
+
+    size_t read_size;
+    if (!read_shader_file(path, file, sizeof(file), &read_size)) {
+        return 0;
+    }
+    got = (unsigned)read_size;
+
     if(got<P3SC_HEADER_BYTES||memcmp(file,"P3SC",4)!=0||
        get16(file+4)!=2||get16(file+6)!=model_id||
        get16(file+10)!=0)return 0;

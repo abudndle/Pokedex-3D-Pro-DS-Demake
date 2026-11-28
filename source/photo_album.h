@@ -14,6 +14,9 @@ int p3dPhotoAlbumDelete(P3DPhotoAlbum *album,const char *photo_name);
 int p3dPhotoAlbumConfirmDelete(P3DPhotoAlbum *album,const char *requested,const char *selected);
 /* Read-only regular-file handle; never accepts arbitrary paths or symlinks. */
 FILE *p3dPhotoAlbumRead(const P3DPhotoAlbum *album,const char *photo_name);
+/* Build full path for external decoders (PNG, etc.). */
+int p3dPhotoAlbumBuildPath(char *buffer, size_t capacity,
+                            const P3DPhotoAlbum *album, const char *photo_name);
 /* One bounded directory scan. Failure leaves both selection fields intact. */
 int p3dPhotoAlbumLocate(const P3DPhotoAlbum *album,unsigned photo_id,
                          size_t *offset,size_t *selected);

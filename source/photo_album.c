@@ -199,6 +199,12 @@ int p3dPhotoAlbumConfirmDelete(P3DPhotoAlbum *album,const char *requested,const 
  if(!valid_name(requested)||!selected||strcmp(requested,selected)!=0)return 0;
  return p3dPhotoAlbumDelete(album,requested);
 }
+int p3dPhotoAlbumBuildPath(char *buffer, size_t capacity,
+                            const P3DPhotoAlbum *album, const char *photo_name){
+ if(!buffer||!album||!album->folder[0]||!valid_name(photo_name))return 0;
+ int n=snprintf(buffer,capacity,"%s/%s",album->folder,photo_name);
+ return (n>0&&(size_t)n<capacity)?1:0;
+}
 void p3dPhotoAlbumClampSelection(size_t total,size_t *offset,size_t *selected){
  if(!offset||!selected||offset==selected)return;
  if(!total){

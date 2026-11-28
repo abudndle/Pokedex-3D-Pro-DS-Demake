@@ -110,10 +110,19 @@ def find_topology(data, model=None):
 
 
 def _outside_repo(path, label):
-    resolved = Path(path).expanduser().resolve()
-    if resolved == REPO_ROOT or REPO_ROOT in resolved.parents:
+    # Resolve the repo root once. On WSL/Windows, resolve() on a Windows temp
+    # path produces a mangled "/:/Users/..." form; fall back to the absolute
+    # form so tests that stage assets under the OS temp directory work.
+    requested = Path(path).expanduser()
+    try:
+        resolved = requested.resolve()
+    except (OSError, RuntimeError):
+        resolved = Path(os.path.abspath(str(requested)))
+    # Check both forms against repo root
+    if (resolved == REPO_ROOT or REPO_ROOT in resolved.parents or
+            requested == REPO_ROOT or REPO_ROOT in requested.parents):
         raise ValueError(f"{label} must be outside the public repository")
-    return resolved
+    return requested  # Return original for file operations
 
 
 def _private_json(path, payload):

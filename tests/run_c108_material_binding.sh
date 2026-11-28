@@ -33,12 +33,42 @@ b=pixels(1,16,8)
 (root/"corrupt/t002.p3px").write_bytes(a)
 (root/"corrupt/t007.p3px").write_bytes(b[:-2])
 PY
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST \
+    -Isource \
+    -c source/model_materials.c -o "$tmp/model_materials.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST \
+    -Isource \
+    -c source/model_textures.c -o "$tmp/model_textures.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST \
+    -Isource \
+    -c source/model_material_texture.c -o "$tmp/model_material_texture.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST \
+    -Isource \
+    -c source/model_uv.c -o "$tmp/model_uv.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST \
+    -Isource \
+    -c source/texture_pixels.c -o "$tmp/texture_pixels.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST \
+    -Isource \
+    -c source/texture_asset.c -o "$tmp/texture_asset.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST \
+    -Isource \
+    -c source/nitrofs_loader.c -o "$tmp/nitrofs_loader.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST \
+    -Isource \
+    -c source/lz77_decompress.c -o "$tmp/lz77_decompress.o"
 cc -std=c11 -Wall -Wextra -Werror -O2 \
     -Itests/host_gl_stub -Isource \
-    source/model_materials.c source/model_textures.c \
-    source/model_material_texture.c source/model_uv.c \
-    source/texture_pixels.c source/texture_asset.c \
-    source/ds_texture_upload.c source/preview_texture_set.c \
+    -c source/ds_texture_upload.c -o "$tmp/ds_texture_upload.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 \
+    -Itests/host_gl_stub -Isource \
+    -c source/preview_texture_set.c -o "$tmp/preview_texture_set.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 \
+    -Itests/host_gl_stub -Isource \
+    "$tmp/model_materials.o" "$tmp/model_textures.o" "$tmp/model_material_texture.o" \
+    "$tmp/model_uv.o" "$tmp/texture_pixels.o" "$tmp/texture_asset.o" \
+    "$tmp/nitrofs_loader.o" "$tmp/lz77_decompress.o" \
+    "$tmp/ds_texture_upload.o" "$tmp/preview_texture_set.o" \
     tests/test_c108_material_binding.c -o "$tmp/c108"
 "$tmp/c108" "$tmp/model.p3mt" "$tmp/model.p3tx" "$tmp/model.p3uv" \
     "$tmp/good" "$tmp/corrupt"

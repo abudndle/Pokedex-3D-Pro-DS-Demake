@@ -11,8 +11,20 @@ for version in (1,2):
     (root/f"texture_{version}.p3px").write_bytes(
         struct.pack("<4sHHH",b"P3PX",version,8,8)+pixels)
 PY
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST \
+   -Isource \
+   -c source/texture_pixels.c -o "$tmp/texture_pixels.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST \
+   -Isource \
+   -c source/nitrofs_loader.c -o "$tmp/nitrofs_loader.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST \
+   -Isource \
+   -c source/lz77_decompress.c -o "$tmp/lz77_decompress.o"
 cc -std=c11 -Wall -Wextra -Werror -O2 \
    -Itests/host_gl_stub -Isource \
-   source/texture_pixels.c source/ds_texture_upload.c \
+   -c source/ds_texture_upload.c -o "$tmp/ds_texture_upload.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 \
+   -Itests/host_gl_stub -Isource \
+   "$tmp/texture_pixels.o" "$tmp/nitrofs_loader.o" "$tmp/lz77_decompress.o" "$tmp/ds_texture_upload.o" \
    tests/test_c107_native_texture_alpha.c -o "$tmp/c107"
 "$tmp/c107" "$tmp/texture_1.p3px" "$tmp/texture_2.p3px"

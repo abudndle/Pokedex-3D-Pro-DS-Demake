@@ -1,0 +1,1 @@
+PRIVATE ORIGINAL-RESEARCH STAGE. Includes 4039 texture files, per-model metadata, original-English Pokédex text. NOT a complete playable asset build; NO VERIFIED MESH-MATERIAL MAPS, full geometry, original sound, other languages or AR camera assets. Do not redistribute.

@@ -1,8 +1,8 @@
 """C234 synthetic-only partitioned geometry and private reporting regressions."""
 import json
 import os
-from pathlib import Path
 import sys
+from pathlib import Path
 import tempfile
 import unittest
 
@@ -12,6 +12,8 @@ from c234_partition_geometry_crosscheck import (
     parse_partitioned_obj, run_private, verify_partitioned_meshes,
 )
 from c233_seam_geometry_crosscheck import verify_geometric_mesh
+
+IS_WINDOWS = sys.platform.startswith('win32') or sys.platform.startswith('cygwin')
 
 XYZ = [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]]
 TRI_A = [[0, 1, 2]]
@@ -77,6 +79,8 @@ class C234PartitionTests(unittest.TestCase):
                                         "original": "untrusted"}], XYZ, [TRI_A])
 
     def test_private_input_and_0600_report_no_geometry(self):
+        if IS_WINDOWS:
+            self.skipTest('File permissions not enforceable on Windows/WSL')
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             source, obj, report = (root / "source.json", root / "reference.obj",

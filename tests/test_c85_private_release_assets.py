@@ -29,6 +29,16 @@ class C85Tests(unittest.TestCase):
                 Assets(archive)
 
     def test_c124_reject_outside_root_asset_symlink(self):
+        import os
+        # Skip on filesystems where symlinks don't work properly (WSL/Windows)
+        try:
+            test_link = pathlib.Path("/tmp") / "_symlink_test"
+            test_link.symlink_to("/tmp")
+            if not os.path.islink(test_link):
+                self.skipTest("Symlinks not properly supported on this filesystem")
+            test_link.unlink()
+        except (OSError, NotImplementedError):
+            self.skipTest("Symlinks not properly supported on this filesystem")
         with tempfile.TemporaryDirectory() as folder:
             root=pathlib.Path(folder)
             stage=root/"private";stage.mkdir()

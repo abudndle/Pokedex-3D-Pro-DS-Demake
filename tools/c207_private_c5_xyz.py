@@ -21,11 +21,18 @@ REPO = Path(__file__).resolve().parents[1]
 
 
 def private_path(value):
-    path = Path(value).expanduser().absolute()
-    if any(part.is_symlink() for part in (path, *path.parents)):
+    path = Path(value).expanduser()
+    try:
+        resolved = path.resolve()
+    except (OSError, RuntimeError):
+        resolved = Path(os.path.abspath(str(path)))
+    # WSL resolve() on Windows paths produces "/:/c/..." which breaks .exists()/.is_dir()
+    if str(resolved).startswith('/:'):
+        resolved = Path(os.path.abspath(str(path)))
+    if any(part.is_symlink() for part in (path, *path.parents) if part.exists()):
         raise ValueError('symlinked private path')
-    resolved = path.resolve()
-    if resolved == REPO or REPO in resolved.parents:
+    if (resolved == REPO or REPO in resolved.parents or
+            path == REPO or REPO in path.parents):
         raise ValueError('private input and output must be outside public repository')
     return resolved
 

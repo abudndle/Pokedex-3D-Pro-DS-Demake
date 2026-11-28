@@ -17,5 +17,13 @@ with open(sys.argv[1],'wb') as f:
     f.write(struct.pack('<560I',*offsets))
     for r in rows:f.write(r)
 PY
-cc -std=c11 -Wall -Wextra -Werror -O2 -Isource source/move_dex.c tests/test_move_dex_smoke.c -o "$tmp/test"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/move_dex.c -o "$tmp/move_dex.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/nitrofs_loader.c -o "$tmp/nitrofs_loader.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/lz77_decompress.c -o "$tmp/lz77_decompress.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -Isource \
+    "$tmp/move_dex.o" "$tmp/nitrofs_loader.o" "$tmp/lz77_decompress.o" \
+    tests/test_move_dex_smoke.c -o "$tmp/test"
 "$tmp/test" "$tmp/moves.p3dm"

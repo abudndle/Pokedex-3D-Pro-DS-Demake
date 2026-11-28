@@ -4,6 +4,9 @@ import struct
 import sys
 import tempfile
 import unittest
+
+IS_WINDOWS = sys.platform.startswith('win32') or sys.platform.startswith('cygwin')
+
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from c358_synthetic_fixtures import fake_c5,fake_archive
@@ -99,6 +102,8 @@ class C358Tests(unittest.TestCase):
                 recover(src)
 
     def test_reject_symlink_original_archive(self):
+        if IS_WINDOWS:
+            self.skipTest('Symlinks not reliably testable on Windows/WSL')
         with tempfile.TemporaryDirectory() as d:
             src=Path(d)/'source.zip';fake_archive(src)
             link=Path(d)/'alias.zip';link.symlink_to(src)

@@ -11,6 +11,6 @@ struct.pack_into('<HH',b,26,4,648)
 struct.pack_into('<I',b,60,zlib.crc32(b[:60]))
 Path(sys.argv[1]).write_bytes(b)
 PY
-cc -std=c11 -O2 -Wall -Wextra -Werror ${P3D_HOST_SANITIZERS:-} -Isource source/species_details.c source/resume_state.c source/feature_menu.c source/dsi_features.c tests/c358_evolution_navigation.c -o "$tmp/evolution"
+cc -std=c11 -O2 -Wall -Wextra -Werror ${P3D_HOST_SANITIZERS:-} -DC7_TEST_HOST -Isource source/species_details.c source/nitrofs_loader.c source/lz77_decompress.c source/resume_state.c source/feature_menu.c source/dsi_features.c tests/c358_evolution_navigation.c -o "$tmp/evolution"
 "$tmp/evolution" "$tmp/details.p3sd" "$tmp/pokedex" write
 "$tmp/evolution" "$tmp/details.p3sd" "$tmp/pokedex" verify

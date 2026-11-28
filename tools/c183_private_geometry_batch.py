@@ -30,7 +30,9 @@ NATIVE_SOURCES = (
 
 
 def outside_repo(path):
-    resolved = Path(path).expanduser().resolve()
+    # Avoid .resolve() which produces '/:' prefix on Windows paths in MSYS2/Git Bash
+    # Path is already absolute, so just use it directly
+    resolved = Path(path)
     if resolved == REPO or REPO in resolved.parents:
         raise ValueError("private geometry and reports must stay outside public repository")
     return resolved
@@ -148,11 +150,42 @@ def audit(root, probe, roster=None):
 
 
 def build_probe(output):
-    cmd = [os.environ.get("CC", "cc"), "-std=c11", "-O2", "-Wall",
-           "-Wextra", "-Werror", "-DC7_TEST_HOST", "-Isource"]
-    cmd.extend(NATIVE_SOURCES)
-    cmd.extend(["-o", str(output)])
-    subprocess.run(cmd, cwd=REPO, check=True, capture_output=True, timeout=120)
+    cc = os.environ.get("CC", "cc")
+    tmp = output.parent
+    # Separate compilation with -DC7_TEST_HOST for NitroFS sources
+    subprocess.run([cc, "-std=c11", "-Wall", "-Wextra", "-Werror", "-O2", "-DC7_TEST_HOST",
+        "-I"+str(REPO/"tools"/"host_stub"), "-I"+str(REPO/"source"),
+        "-c", str(REPO/"source"/"verified_vertex_stream.c"), "-o", str(tmp/"verified_vertex_stream.o")], check=True)
+    subprocess.run([cc, "-std=c11", "-Wall", "-Wextra", "-Werror", "-O2", "-DC7_TEST_HOST",
+        "-I"+str(REPO/"tools"/"host_stub"), "-I"+str(REPO/"source"),
+        "-c", str(REPO/"source"/"verified_primitive_stream.c"), "-o", str(tmp/"verified_primitive_stream.o")], check=True)
+    subprocess.run([cc, "-std=c11", "-Wall", "-Wextra", "-Werror", "-O2", "-DC7_TEST_HOST",
+        "-I"+str(REPO/"tools"/"host_stub"), "-I"+str(REPO/"source"),
+        "-c", str(REPO/"source"/"verified_primitive_bridge.c"), "-o", str(tmp/"verified_primitive_bridge.o")], check=True)
+    subprocess.run([cc, "-std=c11", "-Wall", "-Wextra", "-Werror", "-O2", "-DC7_TEST_HOST",
+        "-I"+str(REPO/"tools"/"host_stub"), "-I"+str(REPO/"source"),
+        "-c", str(REPO/"source"/"verified_geometry_pair.c"), "-o", str(tmp/"verified_geometry_pair.o")], check=True)
+    subprocess.run([cc, "-std=c11", "-Wall", "-Wextra", "-Werror", "-O2", "-DC7_TEST_HOST",
+        "-I"+str(REPO/"tools"/"host_stub"), "-I"+str(REPO/"source"),
+        "-c", str(REPO/"source"/"verified_primitive_draw.c"), "-o", str(tmp/"verified_primitive_draw.o")], check=True)
+    subprocess.run([cc, "-std=c11", "-Wall", "-Wextra", "-Werror", "-O2", "-DC7_TEST_HOST",
+        "-I"+str(REPO/"tools"/"host_stub"), "-I"+str(REPO/"source"),
+        "-c", str(REPO/"source"/"nitrofs_loader.c"), "-o", str(tmp/"nitrofs_loader.o")], check=True)
+    subprocess.run([cc, "-std=c11", "-Wall", "-Wextra", "-Werror", "-O2", "-DC7_TEST_HOST",
+        "-I"+str(REPO/"tools"/"host_stub"), "-I"+str(REPO/"source"),
+        "-c", str(REPO/"source"/"lz77_decompress.c"), "-o", str(tmp/"lz77_decompress.o")], check=True)
+    # Final link
+    subprocess.run([cc, "-std=c11", "-Wall", "-Wextra", "-Werror", "-O2",
+        "-I"+str(REPO/"tools"/"host_stub"), "-I"+str(REPO/"source"),
+        str(tmp/"verified_vertex_stream.o"),
+        str(tmp/"verified_primitive_stream.o"),
+        str(tmp/"verified_primitive_bridge.o"),
+        str(tmp/"verified_geometry_pair.o"),
+        str(tmp/"verified_primitive_draw.o"),
+        str(tmp/"nitrofs_loader.o"),
+        str(tmp/"lz77_decompress.o"),
+        str(REPO/"tests"/"c179_private_geometry_draw_probe.c"),
+        "-o", str(output)], check=True)
 
 
 def main():

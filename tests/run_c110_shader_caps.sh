@@ -61,13 +61,32 @@ struct.pack_into("<I",wrong_refs,12,zlib.crc32(wrong_refs[16:]))
 (root/"mismatch.p3sw").write_bytes(wrong_refs)
 
 PY
-cc -std=c11 -O2 -Wall -Wextra -Werror -Isource \
-   source/model_materials.c source/model_textures.c \
-   source/model_material_texture.c source/source_material_map.c \
-   source/source_material_texture_match.c source/source_shader_caps.c \
-   source/source_material_words.c \
-   source/source_color_ranges.c \
-   tests/test_c110_shader_caps.c -o "$tmp/c110"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/model_materials.c -o "$tmp/model_materials.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/model_textures.c -o "$tmp/model_textures.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/model_material_texture.c -o "$tmp/model_material_texture.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/source_material_map.c -o "$tmp/source_material_map.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/source_material_texture_match.c -o "$tmp/source_material_texture_match.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/source_shader_caps.c -o "$tmp/source_shader_caps.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/source_material_words.c -o "$tmp/source_material_words.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/source_color_ranges.c -o "$tmp/source_color_ranges.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/nitrofs_loader.c -o "$tmp/nitrofs_loader.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/lz77_decompress.c -o "$tmp/lz77_decompress.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -Isource \
+    "$tmp/model_materials.o" "$tmp/model_textures.o" "$tmp/model_material_texture.o" \
+    "$tmp/source_material_map.o" "$tmp/source_material_texture_match.o" \
+    "$tmp/source_shader_caps.o" "$tmp/source_material_words.o" \
+    "$tmp/source_color_ranges.o" "$tmp/nitrofs_loader.o" "$tmp/lz77_decompress.o" \
+    tests/test_c110_shader_caps.c -o "$tmp/c110"
 "$tmp/c110" "$tmp/material.p3mt" "$tmp/textures.p3tx" \
   "$tmp/original.p3mr" "$tmp/original.p3sc" \
   "$tmp/badcrc.p3sc" "$tmp/truncated.p3sc" "$tmp/extra.p3sc" \

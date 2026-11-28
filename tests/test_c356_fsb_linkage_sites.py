@@ -7,6 +7,8 @@ import zipfile
 import unittest
 import warnings
 
+IS_WINDOWS = sys.platform.startswith('win32') or sys.platform.startswith('cygwin')
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from c356_fsb_linkage_sites import linkage_record_table, recover
 
@@ -97,6 +99,8 @@ class C356SyntheticTests(unittest.TestCase):
                 recover(p)
 
     def test_reject_symlink_original_archive(self):
+        if IS_WINDOWS:
+            self.skipTest('Symlinks not reliably testable on Windows/WSL')
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp)/'source.zip';archive_fixture(p)
             alias=Path(tmp)/'alias.zip';alias.symlink_to(p)

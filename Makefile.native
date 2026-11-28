@@ -1,9 +1,10 @@
-# Recovered BlocksDS ARM9 port build rules, invoked only after source migration
-export BLOCKSDS ?= /opt/blocksds/core
-export BLOCKSDSEXT ?= /opt/blocksds/external
+BLOCKSDS ?= /opt/blocksds
+BLOCKSDSEXT ?= /opt/blocksds
 # Explicit opt-in: BlocksDS-native Nitro Engine 0.16 with bundled DSMA.
 # Default build remains independent and preserves the libnds renderer.
 P3D_NITRO_ENGINE ?= 0
+# Enable NitroFS LZ77 compression + streaming (reduces ROM size, loads on demand)
+NITROFS_STREAMING ?= 0
 export WONDERFUL_TOOLCHAIN ?= /opt/wonderful
 NAME := Pokedex3D_DS_BlocksDS
 GAME_TITLE := Pokedex 3D Pro DS
@@ -11,7 +12,7 @@ GAME_SUBTITLE := Homebrew demake
 GAME_AUTHOR := Fan project
 GAME_ICON := icon.gif
 NITROFSDIR ?= nitrofs
-ARM7ELF := $(BLOCKSDS)/sys/arm7/main_core/arm7_maxmod.elf
+ARM7ELF := $(BLOCKSDS)/core/libs/libnds/lib/arm7_maxmod.elf
 CC := $(WONDERFUL_TOOLCHAIN)/toolchain/gcc-arm-none-eabi/bin/arm-none-eabi-gcc
 CFILES := $(wildcard source/*.c)
 # BlocksDS supplies NitroFS and FatFS in libnds (no separate -lfat needed).
@@ -20,9 +21,9 @@ OBJS := $(patsubst source/%.c,build/%.o,$(CFILES))
 DEPS := $(OBJS:.o=.d)
 .DEFAULT_GOAL := rom
 ARCH := -mthumb -mcpu=arm946e-s+nofp
-SPECS := $(BLOCKSDS)/sys/crts/ds_arm9.specs
-CFLAGS := -MMD -MP -Wall -Wextra -O2 -ffunction-sections -fdata-sections $(ARCH) -specs=$(SPECS) -DARM9 -D__NDS__ -D__BLOCKSDS__ -DP3D_HAVE_FAT -Isource -I$(BLOCKSDS)/libs/libnds/include $(EXTRA_CFLAGS)
-LDFLAGS := $(ARCH) -L$(BLOCKSDS)/libs/libnds/lib -Wl,-Map,build/$(NAME).map -Wl,--gc-sections -Wl,--start-group -lnds9 -lc -Wl,--end-group -specs=$(SPECS)
+SPECS := $(BLOCKSDS)/core/calico/share/ds9.specs
+CFLAGS := -MMD -MP -Wall -Wextra -O2 -ffunction-sections -fdata-sections $(ARCH) -specs=$(SPECS) -DARM9 -D__NDS__ -D__BLOCKSDS__ -DP3D_HAVE_FAT -Isource -I$(BLOCKSDS)/core/libs/libnds/include -I$(BLOCKSDS)/core/calico/include $(EXTRA_CFLAGS)
+LDFLAGS := $(ARCH) -L$(BLOCKSDS)/core/libs/libnds/lib -L$(BLOCKSDS)/core/libs/libgba/lib -L$(BLOCKSDS)/core/calico/lib -Wl,-Map,build/$(NAME).map -Wl,--gc-sections -Wl,--start-group -lnds9 -lfat -lcalico_ds9 -lgba -lc -Wl,--end-group -specs=$(SPECS)
 ifeq ($(P3D_NITRO_ENGINE),1)
 NE_ROOT := $(BLOCKSDSEXT)/nitro-engine
 CFLAGS += -DP3D_USE_NITRO_ENGINE -DNE_BLOCKSDS -I$(NE_ROOT)/include
@@ -30,27 +31,64 @@ LDFLAGS := $(ARCH) -L$(NE_ROOT)/lib -L$(BLOCKSDS)/libs/libnds/lib \
     -Wl,-Map,build/$(NAME).map -Wl,--gc-sections \
     -Wl,--start-group -lNE -lnds9 -lm -lc -Wl,--end-group -specs=$(SPECS)
 endif
-.PHONY: rom verify-toolchain
+
+ifeq ($(NITROFS_STREAMING),1)
+CFLAGS += -DNITROFS_STREAMING=1
+# Compress NitroFS assets with LZ77 at build time
+NITROFS_COMPRESSED := build/nitrofs_compressed
+COMPRESS_SCRIPT := tools/lz77_compress.py
+COMPRESS_EXTENSIONS := .ds3m .p3cs .p3uv .p3vx .p3ix .p3vu .p3sk .p3tb .p3mt .p3tx .p3mr .p3sc .p3sw .p3dm .p3px .p3hm .p3ne .dl .dsm .dsa .p3dm
+# Asset directories to compress
+NITROFS_ASSET_DIRS := preview geometry skeleton track_bindings materials textures ui animations catalogs data
+endif
+
+.PHONY: rom verify-toolchain compress-nitrofs clean-nitrofs
 rom: verify-toolchain $(NAME).nds
+
 verify-toolchain:
 	@test -x "$(CC)" || { echo "ERROR: BlocksDS ARM9 compiler missing: $(CC)" >&2; exit 1; }
 	@test -f "$(SPECS)" || { echo "ERROR: BlocksDS ARM9 specs missing: $(SPECS)" >&2; exit 1; }
-	@test -f "$(BLOCKSDS)/libs/libnds/include/nds.h" || { echo "ERROR: BlocksDS libnds headers missing" >&2; exit 1; }
-	@test -x "$(BLOCKSDS)/tools/ndstool/ndstool" || { echo "ERROR: BlocksDS ndstool missing" >&2; exit 1; }
+	@test -f "$(BLOCKSDS)/core/libs/libnds/include/nds.h" || { echo "ERROR: BlocksDS libnds headers missing" >&2; exit 1; }
+	@test -x "$(BLOCKSDS)/core/tools/ndstool/ndstool" || { echo "ERROR: BlocksDS ndstool missing" >&2; exit 1; }
 ifeq ($(P3D_NITRO_ENGINE),1)
 	@test -f "$(NE_ROOT)/include/NEMain.h" && test -f "$(NE_ROOT)/lib/libNE.a" || { echo "ERROR: Nitro Engine missing; install blocksds-nitroengine under $(NE_ROOT)" >&2; exit 1; }
 endif
+
 build/%.o: source/%.c | verify-toolchain
 	@mkdir -p build
 	$(CC) $(CFLAGS) -c -o $@ $<
+
 build/$(NAME).elf: $(OBJS)
 	$(CC) -o $@ $(OBJS) $(LDFLAGS)
+
+# Compress NitroFS assets for streaming
+ifeq ($(NITROFS_STREAMING),1)
+compress-nitrofs: $(COMPRESS_SCRIPT)
+	@echo "Compressing NitroFS assets with LZ77..."
+	@mkdir -p $(NITROFS_COMPRESSED)
+	@for dir in $(NITROFS_ASSET_DIRS); do \
+	  if [ -d "$(NITROFSDIR)/$$dir" ]; then \
+	    echo "  Compressing $$dir..."; \
+	    python3 $(COMPRESS_SCRIPT) "$(NITROFSDIR)/$$dir" "$(NITROFS_COMPRESSED)/$$dir" --ext $(COMPRESS_EXTENSIONS); \
+	  fi; \
+	done
+	@echo "NitroFS compression complete."
+
+$(NAME).nds: build/$(NAME).elf compress-nitrofs
+	@test -f "$(ARM7ELF)" || { echo "ERROR: BlocksDS ARM7 core missing: $(ARM7ELF)" >&2; exit 1; }
+	@test -d "$(NITROFS_COMPRESSED)" || { echo "ERROR: Compressed NitroFS directory missing" >&2; exit 1; }
+	$(BLOCKSDS)/core/tools/ndstool/ndstool -c $@ -7 $(ARM7ELF) -9 $< -d $(NITROFS_COMPRESSED)
+
+clean-nitrofs:
+	@rm -rf $(NITROFS_COMPRESSED)
+else
 $(NAME).nds: build/$(NAME).elf $(if $(strip $(NITROFSDIR)),$(shell find $(NITROFSDIR) -type f 2>/dev/null),)
 	@test -f "$(ARM7ELF)" || { echo "ERROR: BlocksDS ARM7 core missing: $(ARM7ELF)" >&2; exit 1; }
 	@if [ -n "$(strip $(NITROFSDIR))" ]; then \
 	  test -d "$(NITROFSDIR)" || { echo "ERROR: required NitroFS asset directory missing: $(NITROFSDIR)" >&2; exit 1; }; \
 	fi
-	$(BLOCKSDS)/tools/ndstool/ndstool -c $@ -7 $(ARM7ELF) -9 $< $(if $(strip $(NITROFSDIR)),-d $(NITROFSDIR),)
+	$(BLOCKSDS)/core/tools/ndstool/ndstool -c $@ -7 $(ARM7ELF) -9 $< $(if $(strip $(NITROFSDIR)),-d $(NITROFSDIR),)
+endif
 
 # Recompile objects when included headers change, not just when .c files change.
 -include $(DEPS)

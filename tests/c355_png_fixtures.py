@@ -20,7 +20,7 @@ def png(raw=b'\0\xff\0\0\0\0\xff', width=2, height=1, color=2,
 def fixtures(root):
     root = Path(root)
     root.mkdir(parents=True, exist_ok=True)
-    valid = png()
+    valid = png(b'\0\xff\0\0\0\0\xff')  # filter=0, red (255,0,0) + blue (0,0,255)
     bad_crc = bytearray(valid)
     bad_crc[-5] ^= 1
     values = {

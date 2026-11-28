@@ -1,6 +1,7 @@
 #include "verified_vertex_uv.h"
 #include <stdio.h>
 #include <string.h>
+#include "nitrofs_loader.h"
 #define UV_HEADER 20u
 #define UV_ROW 8u
 static uint16_t rd16(const uint8_t *p){
@@ -59,31 +60,40 @@ static int validate(const P3DVerifiedVertexUv *uv,const P3DVerifiedGeometryPair 
     *vertex_count=cursor;
     return 1;
 }
+static int read_uv_file(const char *path, uint8_t *buf, size_t buf_size, size_t *out_size) {
+    if (!path || !buf || !out_size) return 0;
+    *out_size = 0;
+
+    P3DNitrofsFile handle;
+    if (!p3dNitrofsOpen(&handle, path, NULL, P3D_NITROFS_MODE_AUTO)) {
+        return 0;
+    }
+
+    long file_size = p3dNitrofsSize(&handle);
+    if (file_size <= 0 || (size_t)file_size > buf_size) {
+        p3dNitrofsClose(&handle);
+        return 0;
+    }
+
+    int result = p3dNitrofsReadAll(&handle, buf, file_size);
+    p3dNitrofsClose(&handle);
+
+    if (result != file_size) return 0;
+    *out_size = result;
+    return 1;
+}
 int p3dVerifiedVertexUvLoad(P3DVerifiedVertexUv *uv,const char *path,
                             const P3DVerifiedGeometryPair *geometry){
-    FILE *f;
-    int trailing,bad;
     if(!uv)return 0;
     p3dVerifiedVertexUvClear(uv);
     if(!path||!geometry||!geometry->ready)return 0;
-    f=fopen(path,"rb");
-    if(!f)return 0;
-    /* Header first: reject oversized and truncated input before a bulk read. */
-    uv->size=fread(uv->bytes,1,UV_HEADER,f);
-    if(uv->size!=UV_HEADER){fclose(f);p3dVerifiedVertexUvClear(uv);return 0;}
-    unsigned count=rd16(uv->bytes+8);
-    if(count==0||count>P3D_VERTEX_MAX_MESHES){
-        fclose(f);p3dVerifiedVertexUvClear(uv);return 0;
-    }
-    size_t remaining=sizeof(uv->bytes)-UV_HEADER;
-    uv->size+=fread(uv->bytes+UV_HEADER,1,remaining,f);
-    trailing=fgetc(f);
-    bad=ferror(f)||trailing!=EOF;
-    if(fclose(f)!=0)bad=1;
-    if(bad){
-        p3dVerifiedVertexUvClear(uv);
+
+    size_t read_size;
+    if (!read_uv_file(path, uv->bytes, sizeof(uv->bytes), &read_size)) {
         return 0;
     }
+    uv->size = read_size;
+
     if(!validate(uv,geometry,&uv->vertex_count)){
         p3dVerifiedVertexUvClear(uv);
         return 0;

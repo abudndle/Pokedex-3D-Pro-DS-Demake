@@ -8,6 +8,8 @@ import unittest
 import warnings
 import zipfile
 
+IS_WINDOWS = sys.platform.startswith('win32') or sys.platform.startswith('cygwin')
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from c351_gui_texture_atlases import (
     EXPECTED, TEXTURE_ENTRY, descriptors, decode_morton_abgr8,
@@ -138,6 +140,8 @@ class C351Tests(unittest.TestCase):
                 recover(source,root/'out')
 
     def test_reject_symlink_private_archive(self):
+        if IS_WINDOWS:
+            self.skipTest('Symlinks not reliably testable on Windows/WSL')
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);source=root/'source.zip';archive(source)
             alias=root/'alias.zip';alias.symlink_to(source)

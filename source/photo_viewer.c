@@ -1,17 +1,20 @@
 #include "photo_viewer.h"
 #include "photo_png.h"
+#include "photo_album.h"
 #include <string.h>
+#include <stdio.h>
 int p3dPhotoViewerOpen(P3DPhotoViewer *view,const P3DPhotoAlbum *album,const char *name){
     if(!view)return 0;
     memset(view,0,sizeof(*view));view->active=1;
     if(name&&strlen(name)==11)memcpy(view->name,name,12);
     for(unsigned i=0;i<P3D_PHOTO_PIXELS;i++)view->pixels[i]=0x8000;
-    FILE *file=p3dPhotoAlbumRead(album,name);
-    if(!file)return 0;
+
+    char path[256];
+    if (!p3dPhotoAlbumBuildPath(path, sizeof(path), album, name)) return 0;
+
     unsigned w=0,h=0;
     P3DPhotoIdentity identity;
-    int ok=p3dPhotoPngDecode(file,view->pixels,&w,&h,&identity);
-    if(fclose(file)!=0)ok=0;
+    int ok=p3dPhotoPngDecode(path,view->pixels,&w,&h,&identity);
     if(!ok){
         for(unsigned i=0;i<P3D_PHOTO_PIXELS;i++)view->pixels[i]=0x8000;
         return 0;

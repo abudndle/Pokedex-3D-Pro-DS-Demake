@@ -9,6 +9,8 @@ import tempfile
 import unittest
 import zlib
 
+IS_WINDOWS = sys.platform.startswith('win32') or sys.platform.startswith('cygwin')
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from c249_private_geometry_nitrofs import stage, parse_assignments
 
@@ -51,8 +53,9 @@ class C249PrivateGeometryNitroFsTests(unittest.TestCase):
             self.assertEqual(struct.unpack_from('<H', p3sm, 8 + 648 * 2)[0], 3)
             self.assertEqual({p.name for p in (dest / 'geometry').iterdir()},
                              {'p002.p3vx', 'p002.p3ix', 'p003.p3vx', 'p003.p3ix'})
-            for path in dest.rglob('*'):
-                self.assertEqual(stat.S_IMODE(path.stat().st_mode), 0o700 if path.is_dir() else 0o600)
+            if not IS_WINDOWS:
+                for path in dest.rglob('*'):
+                    self.assertEqual(stat.S_IMODE(path.stat().st_mode), 0o700 if path.is_dir() else 0o600)
             self.assertFalse(json.loads((dest / 'C249_PRIVATE_DIAGNOSTIC_REPORT.json').read_text())
                              ['original_game_release_ready'])
 
@@ -110,6 +113,8 @@ class C249PrivateGeometryNitroFsTests(unittest.TestCase):
             self.assertFalse(dest.exists())
 
     def test_symlinked_source_rejected(self):
+        if IS_WINDOWS:
+            self.skipTest('Symlinks not reliably testable on Windows/WSL')
         with tempfile.TemporaryDirectory() as tmp:
             source, mapping, dest = fixture(Path(tmp))
             original = source / 'p002.p3ix'

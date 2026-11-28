@@ -6,6 +6,9 @@ import tempfile
 import unittest
 import zipfile
 import sys
+
+IS_WINDOWS = sys.platform.startswith('win32') or sys.platform.startswith('cygwin')
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 
 from c357_gui_scene_transforms import recover, parse_scene_transforms
@@ -128,6 +131,8 @@ class C357Tests(unittest.TestCase):
                 recover(src)
 
     def test_reject_source_symlink(self):
+        if IS_WINDOWS:
+            self.skipTest('Symlinks not reliably testable on Windows/WSL')
         with tempfile.TemporaryDirectory() as d:
             src=Path(d)/'source.zip';write_source(src)
             link=Path(d)/'linked.zip';link.symlink_to(src)

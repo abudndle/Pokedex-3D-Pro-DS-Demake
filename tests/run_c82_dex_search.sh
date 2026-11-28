@@ -21,8 +21,23 @@ with open(sys.argv[1],'rb') as f:
 with open(sys.argv[2],'wb') as f:
  f.write(data[:-1])
 PY
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/dex_text.c -o "$tmp/dex_text.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/dex_search.c -o "$tmp/dex_search.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/records.c -o "$tmp/records.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/feature_menu.c -o "$tmp/feature_menu.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/dsi_features.c -o "$tmp/dsi_features.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/nitrofs_loader.c -o "$tmp/nitrofs_loader.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/lz77_decompress.c -o "$tmp/lz77_decompress.o"
 cc -std=c11 -Wall -Wextra -Werror -O2 -Isource \
-  source/dex_text.c source/dex_search.c source/records.c \
-  source/feature_menu.c source/dsi_features.c \
-  tests/test_c82_dex_search.c -o "$tmp/test"
+    "$tmp/dex_text.o" "$tmp/dex_search.o" "$tmp/records.o" \
+    "$tmp/feature_menu.o" "$tmp/dsi_features.o" \
+    "$tmp/nitrofs_loader.o" "$tmp/lz77_decompress.o" \
+    tests/test_c82_dex_search.c -o "$tmp/test"
 "$tmp/test" "$tmp/full.p3dx" "$tmp/truncated.p3dx"

@@ -140,6 +140,11 @@ check-host:
 	@python3 -m unittest discover -s tests -p 'test_c80_feature_parity.py' -v
 	@python3 -m unittest discover -s tests -p 'test_c268_fat_album_gate.py' -v
 
+# Validate ROM/RAM/VRAM/NitroFS size against DS/DSi hardware limits.
+.PHONY: check-size
+check-size: rom
+	@python3 tools/check_size.py build/Pokedex3D_DS_BlocksDS.elf $(NITROFSDIR)
+
 # C137 locally integrate an owner-supplied private NitroFS archive.
 # Asset-free CI is NOT this target. Does not imply release readiness.
 # Never upload/commit the resulting private ROM, image, or NitroFS files.

@@ -20,7 +20,15 @@ def validate(manifest_path: Path, asset_root: Path):
     assets = data.get("assets")
     if not isinstance(assets, list) or not assets:
         return errors + ["Manifest must list at least one required original asset"]
-    root = asset_root.resolve()
+    # Avoid .resolve() on Windows paths in WSL which breaks path validation
+    root = asset_root
+    try:
+        root = asset_root.resolve()
+        # Check if resolve() produced a usable path (not a WSL-mangled Windows path)
+        if not root.exists() or str(root).startswith("/:"):
+            root = asset_root
+    except (OSError, RuntimeError):
+        root = asset_root
     seen = set()
     for item in assets:
         if not isinstance(item, dict):
@@ -32,8 +40,18 @@ def validate(manifest_path: Path, asset_root: Path):
             continue
         seen.add(name)
         rel = Path(name)
-        path = (root / rel).resolve()
-        if rel.is_absolute() or path == root or root not in path.parents:
+        # Check for unsafe paths BEFORE resolution (handles WSL/Windows path issues)
+        if rel.is_absolute() or any(part == ".." for part in rel.parts):
+            errors.append(f"Unsafe asset path: {name}")
+            continue
+        path = root / rel
+        try:
+            path = path.resolve()
+            if not path.exists() or str(path).startswith("/:"):
+                path = root / rel
+        except (OSError, RuntimeError):
+            path = root / rel
+        if path == root or root not in path.parents:
             errors.append(f"Unsafe asset path: {name}")
             continue
         if not path.is_file():

@@ -1,14 +1,16 @@
 """C228 synthetic-only original-reference triangle equivalence regressions."""
 import json
 import os
-from pathlib import Path
 import sys
+from pathlib import Path
 import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from c228_reference_topology_crosscheck import parse_obj, run_private, verify_mesh
+
+IS_WINDOWS = sys.platform.startswith('win32') or sys.platform.startswith('cygwin')
 
 XYZ = [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]]
 FACES = [[0, 1, 2], [0, 2, 3]]
@@ -63,6 +65,8 @@ class C228ReferenceTopologyTests(unittest.TestCase):
             parse_obj(obj.replace("f 1/2/3", "f -1/2/3"))
 
     def test_private_cli_report_is_0600_and_has_no_original_geometry(self):
+        if IS_WINDOWS:
+            self.skipTest('File permissions not enforceable on Windows/WSL')
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             source = root / "source.json"

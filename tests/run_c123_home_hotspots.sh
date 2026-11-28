@@ -28,6 +28,13 @@ changed("outside.p3hm",3,(10,8,175,65,193))
 changed("unknown.p3hm",2,(5,142,8,199,43))
 changed("thin.p3hm",2,(6,142,8,145,43))
 PY
-cc -std=c11 -O2 -Wall -Wextra -Werror -Isource \
-  source/original_home_hotspots.c tests/test_c123_home_hotspots.c -o "$tmp/test"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/original_home_hotspots.c -o "$tmp/original_home_hotspots.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/nitrofs_loader.c -o "$tmp/nitrofs_loader.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/lz77_decompress.c -o "$tmp/lz77_decompress.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -Isource \
+    "$tmp/original_home_hotspots.o" "$tmp/nitrofs_loader.o" "$tmp/lz77_decompress.o" \
+    tests/test_c123_home_hotspots.c -o "$tmp/test"
 "$tmp/test" "$tmp"

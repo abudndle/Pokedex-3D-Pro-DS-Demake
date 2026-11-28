@@ -31,16 +31,49 @@ bad=bytearray(good);bad[-1]^=1
 (root/"badcrc.p3mr").write_bytes(bad)
 (root/"short.p3mr").write_bytes(good[:-1])
 PY
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/model_materials.c -o "$tmp/model_materials.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/model_textures.c -o "$tmp/model_textures.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/model_material_texture.c -o "$tmp/model_material_texture.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/source_material_map.c -o "$tmp/source_material_map.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/source_material_texture_match.c -o "$tmp/source_material_texture_match.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/source_shader_caps.c -o "$tmp/source_shader_caps.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/verified_primitive_uv_bridge.c -o "$tmp/verified_primitive_uv_bridge.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/verified_geometry_pair.c -o "$tmp/verified_geometry_pair.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/verified_primitive_bridge.c -o "$tmp/verified_primitive_bridge.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/verified_vertex_uv.c -o "$tmp/verified_vertex_uv.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/verified_vertex_stream.c -o "$tmp/verified_vertex_stream.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/verified_primitive_stream.c -o "$tmp/verified_primitive_stream.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/verified_material_uv_draw.c -o "$tmp/verified_material_uv_draw.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/source_color_ranges.c -o "$tmp/source_color_ranges.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/source_material_words.c -o "$tmp/source_material_words.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/nitrofs_loader.c -o "$tmp/nitrofs_loader.o"
+cc -std=c11 -Wall -Wextra -Werror -O2 -DC7_TEST_HOST -Isource \
+    -c source/lz77_decompress.c -o "$tmp/lz77_decompress.o"
 cc -std=c11 -Wall -Wextra -Werror -O2 -Isource \
-    source/model_materials.c source/model_textures.c \
-    source/model_material_texture.c source/source_material_map.c \
-    source/source_material_texture_match.c \
-    source/source_shader_caps.c source/verified_primitive_uv_bridge.c \
-    source/verified_geometry_pair.c source/verified_primitive_bridge.c \
-    source/verified_vertex_uv.c \
-    source/verified_vertex_stream.c source/verified_primitive_stream.c \
-    source/verified_material_uv_draw.c source/source_color_ranges.c \
-    source/source_material_words.c \
+    "$tmp/model_materials.o" "$tmp/model_textures.o" "$tmp/model_material_texture.o" \
+    "$tmp/source_material_map.o" "$tmp/source_material_texture_match.o" \
+    "$tmp/source_shader_caps.o" "$tmp/verified_primitive_uv_bridge.o" \
+    "$tmp/verified_geometry_pair.o" "$tmp/verified_primitive_bridge.o" \
+    "$tmp/verified_vertex_uv.o" "$tmp/verified_vertex_stream.o" \
+    "$tmp/verified_primitive_stream.o" "$tmp/verified_material_uv_draw.o" \
+    "$tmp/source_color_ranges.o" "$tmp/source_material_words.o" \
+    "$tmp/nitrofs_loader.o" "$tmp/lz77_decompress.o" \
     tests/test_c109_original_material_refs.c -o "$tmp/c109"
 "$tmp/c109" "$tmp/test.p3mt" "$tmp/test.p3tx" \
     "$tmp/good.p3mr" "$tmp/badcrc.p3mr" "$tmp/short.p3mr"

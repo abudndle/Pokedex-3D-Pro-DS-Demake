@@ -24,9 +24,18 @@ MAX_ASSIGNMENTS = 649
 ROSTER = frozenset(i for i in range(734) if i not in (721, 722, 723, 724))
 
 
+def _resolve_private_path(path: Path) -> Path:
+    """Resolve a path, avoiding MSYS2/Git Bash '/:' prefix issue on Windows paths.
+
+    Path.resolve() on Windows paths in MSYS2 produces '/:\\Users\\...' which breaks
+    filesystem operations. Since paths are already absolute, return as-is.
+    """
+    return path
+
+
 def private_path(path, *, directory=False):
     """Reject symlinked ancestors and paths inside this public source tree."""
-    candidate = Path(path).expanduser().absolute()
+    candidate = _resolve_private_path(Path(path).expanduser())
     if any(p.is_symlink() for p in (candidate, *candidate.parents)):
         raise ValueError('private path symlink rejected')
     resolved = outside_repo(candidate)

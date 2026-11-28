@@ -1,5 +1,6 @@
 """Asset-free host build and original P3SK native skeleton load fixtures."""
 import pathlib
+import shutil
 import struct
 import subprocess
 import tempfile
@@ -25,15 +26,33 @@ def fixture(model_id,*,badparent=False,nan=False,suffix=False):
     payload=node0+node1+names
     return HEADER.pack(b'P3SK',1,model_id,2,1,len(names),zlib.crc32(payload))+payload
 
+def compile_skeleton_probe(exe):
+    cc=shutil.which('cc')
+    if not cc: raise RuntimeError('host C compiler unavailable')
+    subprocess.run([cc,'-std=c11','-Wall','-Wextra','-Werror','-O2','-DC7_TEST_HOST',
+        '-I'+str(ROOT/'tools'/'host_stub'),'-I'+str(ROOT/'source'),
+        '-c', str(ROOT/'source'/'original_skeleton.c'), '-o', str(exe.parent/'original_skeleton.o')],check=True)
+    subprocess.run([cc,'-std=c11','-Wall','-Wextra','-Werror','-O2','-DC7_TEST_HOST',
+        '-I'+str(ROOT/'tools'/'host_stub'),'-I'+str(ROOT/'source'),
+        '-c', str(ROOT/'source'/'nitrofs_loader.c'), '-o', str(exe.parent/'nitrofs_loader.o')],check=True)
+    subprocess.run([cc,'-std=c11','-Wall','-Wextra','-Werror','-O2','-DC7_TEST_HOST',
+        '-I'+str(ROOT/'tools'/'host_stub'),'-I'+str(ROOT/'source'),
+        '-c', str(ROOT/'source'/'lz77_decompress.c'), '-o', str(exe.parent/'lz77_decompress.o')],check=True)
+    subprocess.run([cc,'-std=c11','-Wall','-Wextra','-Werror','-O2',
+        '-I'+str(ROOT/'tools'/'host_stub'),'-I'+str(ROOT/'source'),
+        str(exe.parent/'original_skeleton.o'),
+        str(exe.parent/'nitrofs_loader.o'),
+        str(exe.parent/'lz77_decompress.o'),
+        str(ROOT/'tests'/'c149_skeleton_probe.c'),'-o',str(exe)],check=True)
+
 class C149HostSkeletonTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        if not shutil.which('cc'): raise unittest.SkipTest('host C compiler unavailable')
         cls.tmp=tempfile.TemporaryDirectory()
         cls.root=pathlib.Path(cls.tmp.name)
         cls.exe=cls.root/'skeleton-probe'
-        subprocess.run(['cc','-std=c11','-O2','-Wall','-Wextra','-Werror',
-            '-I'+str(ROOT/'source'),str(ROOT/'source'/'original_skeleton.c'),
-            str(ROOT/'tests'/'c149_skeleton_probe.c'),'-o',str(cls.exe)],check=True)
+        compile_skeleton_probe(cls.exe)
     @classmethod
     def tearDownClass(cls):cls.tmp.cleanup()
     def test_synthetic_730_model_native_skeletons(self):

@@ -8,6 +8,8 @@ import unittest
 import warnings
 import zipfile
 
+IS_WINDOWS = sys.platform.startswith('win32') or sys.platform.startswith('cygwin')
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'tools'))
 from c357_gui_source_transforms import EXPECTED, EXPECTED_COUNTS, decode_source_transforms, recover
 
@@ -116,6 +118,8 @@ class C357Tests(unittest.TestCase):
                 recover(src2)
 
     def test_reject_symlink_source_archive(self):
+        if IS_WINDOWS:
+            self.skipTest('Symlinks not reliably testable on Windows/WSL')
         with tempfile.TemporaryDirectory() as tmp:
             source=Path(tmp)/'source.zip';archive(source)
             link=Path(tmp)/'alias.zip';link.symlink_to(source)

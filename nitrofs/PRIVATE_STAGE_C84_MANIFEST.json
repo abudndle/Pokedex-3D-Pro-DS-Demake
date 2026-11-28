@@ -1,0 +1,26 @@
+{
+  "private_research_assets": true,
+  "not_for_public_redistribution": true,
+  "added_original_gui_pages": 10,
+  "added_original_move_dex_records": 559,
+  "original_gui_sha256": {
+    "ui/pages/t0_00_home.rgb555": "e13bac40f49ddaaf3fad8aebd15e9840d1ab199cf354f0e13c829950cd2ab024",
+    "ui/pages/t0_01_dex.rgb555": "4893bd05f8fb43be82ecb60855d518e77a683d42a8fdda3830126ab457ee767b",
+    "ui/pages/t0_02_search.rgb555": "4bfc80687ebfaa0f3cacda9ea49672f7b9ebdc6a64cac24cfd074e12ab12674f",
+    "ui/pages/t0_03_moves.rgb555": "07c1cde1e879a1a3631d75ad948f28f975089f4b1abb4f14c9125c7e17f5bf60",
+    "ui/pages/t0_04_types.rgb555": "b0dafadf62027326830ccaf9b897b29c093e6a2be4bfa582bcd4bdc3aa3a1936",
+    "ui/pages/t0_05_favorites.rgb555": "f95e527d815d6bd41ef2759f8524c2772dff2f918786e0d00e80f1ea41257d1b",
+    "ui/pages/t0_06_challenge.rgb555": "c6e16360fdef7a479528c5e5e5b1b6ee9bef02d0640273652ab680f7e1453f64",
+    "ui/pages/t0_07_settings.rgb555": "10cd533b61351d629fc809da96369d7a0797e2fbdfb43f36045066505a78ad11",
+    "ui/pages/t0_08_album.rgb555": "e13bac40f49ddaaf3fad8aebd15e9840d1ab199cf354f0e13c829950cd2ab024",
+    "ui/pages/t0_09_ar.rgb555": "4893bd05f8fb43be82ecb60855d518e77a683d42a8fdda3830126ab457ee767b"
+  },
+  "moves_sha256": "19b5c447a7b2c3ebe2713475459ae6c011e306b7595dfea2d520ead00b12cb3c",
+  "limitations": [
+    "Original model mesh-to-texture bindings are not verified.",
+    "Texture pack exceeds DS 128KiB per-preview budget if all originals loaded.",
+    "This archive does not contain complete original DS geometry or animations.",
+    "DSi camera AR, audio, all 36 Challenge modes and multilingual text remain unfinished.",
+    "A native CI smoke ROM is not proof that an asset-bearing ROM renders correctly in melonDS or on hardware."
+  ]
+}
