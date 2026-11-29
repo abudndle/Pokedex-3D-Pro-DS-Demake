@@ -1,0 +1,4435 @@
+﻿Version DBTSF 100
+#
+Table "pokemodeldata"
+Attr "model_name" STRING 1
+Attr "evo_pattern" INT 1
+Attr "ar_scale" FLOAT 3
+#
+#
+# PID: 0 -- NAME: フシギダネ FORME: 
+Record
+S "model_name" "Fushigidane_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.86 0.00 0.70
+#
+# PID: 1 -- NAME: フシギソウ FORME: 
+Record
+S "model_name" "Fushigisou_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.77 0.00 1.20
+#
+# PID: 2 -- NAME: フシギバナ FORME: 
+Record
+S "model_name" "Fushigibana_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.55 0.00 1.80
+#
+# PID: 3 -- NAME: ヒトカゲ FORME: 
+Record
+S "model_name" "Hitokage_ctr"
+I "evo_pattern" 2
+F "ar_scale" 1.00 0.00 0.60
+#
+# PID: 4 -- NAME: リザード FORME: 
+Record
+S "model_name" "Lizardo_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.73 0.00 1.10
+#
+# PID: 5 -- NAME: リザードン FORME: 
+Record
+S "model_name" "Lizardon_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.66 2.60 1.50
+#
+# PID: 6 -- NAME: ゼニガメ FORME: 
+Record
+S "model_name" "Zenigame_ctr"
+I "evo_pattern" 2
+F "ar_scale" 1.20 0.00 0.50
+#
+# PID: 7 -- NAME: カメール FORME: 
+Record
+S "model_name" "Kameil_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.73 0.00 1.00
+#
+# PID: 8 -- NAME: カメックス FORME: 
+Record
+S "model_name" "Kamex_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.65 0.00 1.40
+#
+# PID: 9 -- NAME: キャタピー FORME: 
+Record
+S "model_name" "Caterpie_ctr"
+I "evo_pattern" 2
+F "ar_scale" 1.80 0.00 0.20
+#
+# PID: 10 -- NAME: トランセル FORME: 
+Record
+S "model_name" "Transel_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.85 0.00 0.60
+#
+# PID: 11 -- NAME: バタフリー FORME: 
+Record
+S "model_name" "Butterfree_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.75 0.00 1.10
+#
+# PID: 12 -- NAME: ビードル FORME: 
+Record
+S "model_name" "Beedle_ctr"
+I "evo_pattern" 2
+F "ar_scale" 2.00 0.00 0.20
+#
+# PID: 13 -- NAME: コクーン FORME: 
+Record
+S "model_name" "Cocoon_ctr"
+I "evo_pattern" 2
+F "ar_scale" 1.00 0.00 0.60
+#
+# PID: 14 -- NAME: スピアー FORME: 
+Record
+S "model_name" "Spear_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.80 0.00 1.50
+#
+# PID: 15 -- NAME: ポッポ FORME: 
+Record
+S "model_name" "Poppo_ctr"
+I "evo_pattern" 2
+F "ar_scale" 1.70 0.40 0.30
+#
+# PID: 16 -- NAME: ピジョン FORME: 
+Record
+S "model_name" "Pigeon_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.75 1.50 1.10
+#
+# PID: 17 -- NAME: ピジョット FORME: 
+Record
+S "model_name" "Pigeot_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.69 2.00 1.50
+#
+# PID: 18 -- NAME: コラッタ FORME: 
+Record
+S "model_name" "Koratta_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.48 0.00 0.30
+#
+# PID: 19 -- NAME: ラッタ FORME: 
+Record
+S "model_name" "Ratta_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.86 0.00 0.70
+#
+# PID: 20 -- NAME: オニスズメ FORME: 
+Record
+S "model_name" "Onisuzume_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.80 0.00 0.30
+#
+# PID: 21 -- NAME: オニドリル FORME: 
+Record
+S "model_name" "Onidrill_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.85 1.80 2.00
+#
+# PID: 22 -- NAME: アーボ FORME: 
+Record
+S "model_name" "Arbo_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.20 0.80 0.40
+#
+# PID: 23 -- NAME: アーボック FORME: 
+Record
+S "model_name" "Arbok_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.55 2.20 1.60
+#
+# PID: 24 -- NAME: ピカチュウ FORME: 
+Record
+S "model_name" "Pikachu_ctr"
+I "evo_pattern" 7
+F "ar_scale" 1.35 0.00 0.40
+#
+# PID: 25 -- NAME: ライチュウ FORME: 
+Record
+S "model_name" "Raichu_ctr"
+I "evo_pattern" 7
+F "ar_scale" 0.96 1.50 0.80
+#
+# PID: 26 -- NAME: サンド FORME: 
+Record
+S "model_name" "Sand_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.00 0.00 0.60
+#
+# PID: 27 -- NAME: サンドパン FORME: 
+Record
+S "model_name" "Sandpan_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.85 0.00 1.00
+#
+# PID: 28 -- NAME: ニドラン♀ FORME: 
+Record
+S "model_name" "NidoranF_ctr"
+I "evo_pattern" 4
+F "ar_scale" 1.36 0.00 0.40
+#
+# PID: 29 -- NAME: ニドリーナ FORME: 
+Record
+S "model_name" "Nidorina_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.97 0.00 0.80
+#
+# PID: 30 -- NAME: ニドクイン FORME: 
+Record
+S "model_name" "Nidoqueen_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.72 1.90 1.30
+#
+# PID: 31 -- NAME: ニドラン♂ FORME: 
+Record
+S "model_name" "NidoranM_ctr"
+I "evo_pattern" 4
+F "ar_scale" 1.19 0.00 0.50
+#
+# PID: 32 -- NAME: ニドリーノ FORME: 
+Record
+S "model_name" "Nidorino_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.88 0.00 0.90
+#
+# PID: 33 -- NAME: ニドキング FORME: 
+Record
+S "model_name" "Nidoking_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.72 2.30 1.40
+#
+# PID: 34 -- NAME: ピッピ FORME: 
+Record
+S "model_name" "Pippi_ctr"
+I "evo_pattern" 7
+F "ar_scale" 1.00 0.00 0.60
+#
+# PID: 35 -- NAME: ピクシー FORME: 
+Record
+S "model_name" "Pixy_ctr"
+I "evo_pattern" 7
+F "ar_scale" 0.70 0.00 1.30
+#
+# PID: 36 -- NAME: ロコン FORME: 
+Record
+S "model_name" "Rokon_ctr"
+I "evo_pattern" 3
+F "ar_scale" 1.00 0.00 0.60
+#
+# PID: 37 -- NAME: キュウコン FORME: 
+Record
+S "model_name" "Kyukon_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.84 2.30 1.10
+#
+# PID: 38 -- NAME: プリン FORME: 
+Record
+S "model_name" "Purin_ctr"
+I "evo_pattern" 7
+F "ar_scale" 1.15 0.00 0.50
+#
+# PID: 39 -- NAME: プクリン FORME: 
+Record
+S "model_name" "Pukurin_ctr"
+I "evo_pattern" 7
+F "ar_scale" 0.80 0.00 1.30
+#
+# PID: 40 -- NAME: ズバット FORME: 
+Record
+S "model_name" "Zubat_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.95 0.00 1.00
+#
+# PID: 41 -- NAME: ゴルバット FORME: 
+Record
+S "model_name" "Golbat_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.65 3.40 1.50
+#
+# PID: 42 -- NAME: ナゾノクサ FORME: 
+Record
+S "model_name" "Nazonokusa_ctr"
+I "evo_pattern" 19
+F "ar_scale" 1.13 0.00 0.50
+#
+# PID: 43 -- NAME: クサイハナ FORME: 
+Record
+S "model_name" "Kusaihana_ctr"
+I "evo_pattern" 19
+F "ar_scale" 0.95 0.00 0.80
+#
+# PID: 44 -- NAME: ラフレシア FORME: 
+Record
+S "model_name" "Ruffresia_ctr"
+I "evo_pattern" 19
+F "ar_scale" 0.72 0.00 1.20
+#
+# PID: 45 -- NAME: パラス FORME: 
+Record
+S "model_name" "Paras_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.50 0.00 0.30
+#
+# PID: 46 -- NAME: パラセクト FORME: 
+Record
+S "model_name" "Parasect_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.80 0.00 1.00
+#
+# PID: 47 -- NAME: コンパン FORME: 
+Record
+S "model_name" "Kongpang_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.75 0.00 1.20
+#
+# PID: 48 -- NAME: モルフォン FORME: 
+Record
+S "model_name" "Morphon_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.68 0.00 2.00
+#
+# PID: 49 -- NAME: ディグダ FORME: 
+Record
+S "model_name" "Digda_ctr"
+I "evo_pattern" 1
+F "ar_scale" 2.50 0.00 0.20
+#
+# PID: 50 -- NAME: ダグトリオ FORME: 
+Record
+S "model_name" "Dugtrio_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.05 0.00 0.70
+#
+# PID: 51 -- NAME: ニャース FORME: 
+Record
+S "model_name" "Nyarth_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.40 0.00 0.40
+#
+# PID: 52 -- NAME: ペルシアン FORME: 
+Record
+S "model_name" "Persian_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.80 0.00 1.00
+#
+# PID: 53 -- NAME: コダック FORME: 
+Record
+S "model_name" "Koduck_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.82 0.00 1.00
+#
+# PID: 54 -- NAME: ゴルダック FORME: 
+Record
+S "model_name" "Golduck_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.70 0.00 1.50
+#
+# PID: 55 -- NAME: マンキー FORME: 
+Record
+S "model_name" "Mankey_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.15 0.00 0.50
+#
+# PID: 56 -- NAME: オコリザル FORME: 
+Record
+S "model_name" "Okorizaru_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.80 0.00 1.20
+#
+# PID: 57 -- NAME: ガーディ FORME: 
+Record
+S "model_name" "Gardie_ctr"
+I "evo_pattern" 3
+F "ar_scale" 1.00 0.00 0.70
+#
+# PID: 58 -- NAME: ウインディ FORME: 
+Record
+S "model_name" "Windie_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.66 0.00 2.00
+#
+# PID: 59 -- NAME: ニョロモ FORME: 
+Record
+S "model_name" "Nyoromo_ctr"
+I "evo_pattern" 23
+F "ar_scale" 1.00 0.00 0.60
+#
+# PID: 60 -- NAME: ニョロゾ FORME: 
+Record
+S "model_name" "Nyorozo_ctr"
+I "evo_pattern" 23
+F "ar_scale" 0.80 0.00 1.00
+#
+# PID: 61 -- NAME: ニョロボン FORME: 
+Record
+S "model_name" "Nyorobon_ctr"
+I "evo_pattern" 23
+F "ar_scale" 0.70 2.80 1.30
+#
+# PID: 62 -- NAME: ケーシィ FORME: 
+Record
+S "model_name" "Casey_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.85 1.50 0.70
+#
+# PID: 63 -- NAME: ユンゲラー FORME: 
+Record
+S "model_name" "Yungerer_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.70 0.00 1.30
+#
+# PID: 64 -- NAME: フーディン FORME: 
+Record
+S "model_name" "Foodin_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.67 0.00 1.50
+#
+# PID: 65 -- NAME: ワンリキー FORME: 
+Record
+S "model_name" "Wanriky_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.95 0.00 0.80
+#
+# PID: 66 -- NAME: ゴーリキー FORME: 
+Record
+S "model_name" "Goriky_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.70 1.90 1.20
+#
+# PID: 67 -- NAME: カイリキー FORME: 
+Record
+S "model_name" "Kairiky_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.68 2.40 1.60
+#
+# PID: 68 -- NAME: マダツボミ FORME: 
+Record
+S "model_name" "Madatsubomi_ctr"
+I "evo_pattern" 4
+F "ar_scale" 1.00 0.00 0.60
+#
+# PID: 69 -- NAME: ウツドン FORME: 
+Record
+S "model_name" "Utsudon_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.80 0.00 1.50
+#
+# PID: 70 -- NAME: ウツボット FORME: 
+Record
+S "model_name" "Utsubot_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.71 2.70 2.10
+#
+# PID: 71 -- NAME: メノクラゲ FORME: 
+Record
+S "model_name" "Menokurage_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.87 0.00 1.10
+#
+# PID: 72 -- NAME: ドククラゲ FORME: 
+Record
+S "model_name" "Dokukurage_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.72 0.00 2.00
+#
+# PID: 73 -- NAME: イシツブテ FORME: 
+Record
+S "model_name" "Isitsubute_ctr"
+I "evo_pattern" 4
+F "ar_scale" 1.00 0.00 0.70
+#
+# PID: 74 -- NAME: ゴローン FORME: 
+Record
+S "model_name" "Golone_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.78 0.00 1.00
+#
+# PID: 75 -- NAME: ゴローニャ FORME: 
+Record
+S "model_name" "Golonya_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.72 0.00 1.40
+#
+# PID: 76 -- NAME: ポニータ FORME: 
+Record
+S "model_name" "Ponyta_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.80 0.00 1.00
+#
+# PID: 77 -- NAME: ギャロップ FORME: 
+Record
+S "model_name" "Gallop_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.71 0.00 2.00
+#
+# PID: 78 -- NAME: ヤドン FORME: 
+Record
+S "model_name" "Yadon_ctr"
+I "evo_pattern" 15
+F "ar_scale" 0.72 2.10 1.20
+#
+# PID: 79 -- NAME: ヤドラン FORME: 
+Record
+S "model_name" "Yadoran_ctr"
+I "evo_pattern" 15
+F "ar_scale" 0.72 0.00 1.50
+#
+# PID: 80 -- NAME: コイル FORME: 
+Record
+S "model_name" "Coil_ctr"
+I "evo_pattern" 4
+F "ar_scale" 1.00 0.00 0.70
+#
+# PID: 81 -- NAME: レアコイル FORME: 
+Record
+S "model_name" "Rarecoil_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.95 0.00 1.00
+#
+# PID: 82 -- NAME: カモネギ FORME: 
+Record
+S "model_name" "Kamonegi_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.95 0.00 0.80
+#
+# PID: 83 -- NAME: ドードー FORME: 
+Record
+S "model_name" "Dodo_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.70 0.00 1.40
+#
+# PID: 84 -- NAME: ドードリオ FORME: 
+Record
+S "model_name" "Dodorio_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.68 0.00 1.80
+#
+# PID: 85 -- NAME: パウワウ FORME: 
+Record
+S "model_name" "Pawou_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.90 0.00 0.50
+#
+# PID: 86 -- NAME: ジュゴン FORME: 
+Record
+S "model_name" "Jugon_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.95 1.40 0.80
+#
+# PID: 87 -- NAME: ベトベター FORME: 
+Record
+S "model_name" "Betbeter_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.85 0.00 1.20
+#
+# PID: 88 -- NAME: ベトベトン FORME: 
+Record
+S "model_name" "Betbeton_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.70 0.00 1.20
+#
+# PID: 89 -- NAME: シェルダー FORME: 
+Record
+S "model_name" "Shellder_ctr"
+I "evo_pattern" 3
+F "ar_scale" 1.65 0.00 0.30
+#
+# PID: 90 -- NAME: パルシェン FORME: 
+Record
+S "model_name" "Parshen_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.67 0.00 2.20
+#
+# PID: 91 -- NAME: ゴース FORME: 
+Record
+S "model_name" "Ghos_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.70 0.00 1.60
+#
+# PID: 92 -- NAME: ゴースト FORME: 
+Record
+S "model_name" "Ghost_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.66 0.00 1.80
+#
+# PID: 93 -- NAME: ゲンガー FORME: 
+Record
+S "model_name" "Gangar_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.69 0.00 1.50
+#
+# PID: 94 -- NAME: イワーク FORME: 
+Record
+S "model_name" "Iwark_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.45 5.00 3.00
+#
+# PID: 95 -- NAME: スリープ FORME: 
+Record
+S "model_name" "Sleepe_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.80 0.00 1.00
+#
+# PID: 96 -- NAME: スリーパー FORME: 
+Record
+S "model_name" "Sleeper_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.72 0.00 1.60
+#
+# PID: 97 -- NAME: クラブ FORME: 
+Record
+S "model_name" "Crab_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.00 0.00 0.60
+#
+# PID: 98 -- NAME: キングラー FORME: 
+Record
+S "model_name" "Kingler_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.70 0.00 1.30
+#
+# PID: 99 -- NAME: ビリリダマ FORME: 
+Record
+S "model_name" "Biriridama_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.10 0.00 0.50
+#
+# PID: 100 -- NAME: マルマイン FORME: 
+Record
+S "model_name" "Marumine_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.75 0.00 1.20
+#
+# PID: 101 -- NAME: タマタマ FORME: 
+Record
+S "model_name" "Tamatama_ctr"
+I "evo_pattern" 3
+F "ar_scale" 1.00 0.00 0.40
+#
+# PID: 102 -- NAME: ナッシー FORME: 
+Record
+S "model_name" "Nassy_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.65 0.00 1.70
+#
+# PID: 103 -- NAME: カラカラ FORME: 
+Record
+S "model_name" "Karakara_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.40 0.00 0.40
+#
+# PID: 104 -- NAME: ガラガラ FORME: 
+Record
+S "model_name" "Garagara_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.80 0.00 1.00
+#
+# PID: 105 -- NAME: サワムラー FORME: 
+Record
+S "model_name" "Sawamular_ctr"
+I "evo_pattern" 21
+F "ar_scale" 0.75 0.00 1.30
+#
+# PID: 106 -- NAME: エビワラー FORME: 
+Record
+S "model_name" "Ebiwalar_ctr"
+I "evo_pattern" 21
+F "ar_scale" 0.75 1.80 1.40
+#
+# PID: 107 -- NAME: ベロリンガ FORME: 
+Record
+S "model_name" "Beroringa_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.60 0.00 1.20
+#
+# PID: 108 -- NAME: ドガース FORME: 
+Record
+S "model_name" "Dogars_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.90 0.00 1.10
+#
+# PID: 109 -- NAME: マタドガス FORME: 
+Record
+S "model_name" "Matadogas_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.80 0.00 1.20
+#
+# PID: 110 -- NAME: サイホーン FORME: 
+Record
+S "model_name" "Sihorn_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.70 0.00 1.00
+#
+# PID: 111 -- NAME: サイドン FORME: 
+Record
+S "model_name" "Sidon_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.65 0.00 1.90
+#
+# PID: 112 -- NAME: ラッキー FORME: 
+Record
+S "model_name" "Lucky_ctr"
+I "evo_pattern" 18
+F "ar_scale" 0.76 0.00 1.10
+#
+# PID: 113 -- NAME: モンジャラ FORME: 
+Record
+S "model_name" "Monjara_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.80 0.00 1.00
+#
+# PID: 114 -- NAME: ガルーラ FORME: 
+Record
+S "model_name" "Garura_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.60 3.50 2.10
+#
+# PID: 115 -- NAME: タッツー FORME: 
+Record
+S "model_name" "Tattu_ctr"
+I "evo_pattern" 4
+F "ar_scale" 1.40 0.00 0.60
+#
+# PID: 116 -- NAME: シードラ FORME: 
+Record
+S "model_name" "Seadra_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.75 0.00 1.50
+#
+# PID: 117 -- NAME: トサキント FORME: 
+Record
+S "model_name" "Tosakinto_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.00 0.00 0.30
+#
+# PID: 118 -- NAME: アズマオウ FORME: 
+Record
+S "model_name" "Azumao_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.70 0.00 1.10
+#
+# PID: 119 -- NAME: ヒトデマン FORME: 
+Record
+S "model_name" "Hitodeman_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.95 0.00 0.80
+#
+# PID: 120 -- NAME: スターミー FORME: 
+Record
+S "model_name" "Starmie_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.77 0.00 1.10
+#
+# PID: 121 -- NAME: バリヤード FORME: 
+Record
+S "model_name" "Barrierd_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.70 1.90 1.30
+#
+# PID: 122 -- NAME: ストライク FORME: 
+Record
+S "model_name" "Strike_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.70 3.00 1.60
+#
+# PID: 123 -- NAME: ルージュラ FORME: 
+Record
+S "model_name" "Rougela_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.69 0.00 1.40
+#
+# PID: 124 -- NAME: エレブー FORME: 
+Record
+S "model_name" "Eleboo_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.75 1.90 1.10
+#
+# PID: 125 -- NAME: ブーバー FORME: 
+Record
+S "model_name" "Boober_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.70 2.40 1.30
+#
+# PID: 126 -- NAME: カイロス FORME: 
+Record
+S "model_name" "Kailios_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.67 2.20 1.20
+#
+# PID: 127 -- NAME: ケンタロス FORME: 
+Record
+S "model_name" "Kentaros_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.70 2.70 1.40
+#
+# PID: 128 -- NAME: コイキング FORME: 
+Record
+S "model_name" "Koiking_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.85 1.00 0.50
+#
+# PID: 129 -- NAME: ギャラドス FORME: 
+Record
+S "model_name" "Gyarados_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.70 4.70 3.30
+#
+# PID: 130 -- NAME: ラプラス FORME: 
+Record
+S "model_name" "Laplace_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.75 3.80 2.30
+#
+# PID: 131 -- NAME: メタモン FORME: 
+Record
+S "model_name" "Metamon_ctr"
+I "evo_pattern" 0
+F "ar_scale" 1.40 0.00 0.30
+#
+# PID: 132 -- NAME: イーブイ FORME: 
+Record
+S "model_name" "Eievui_ctr"
+I "evo_pattern" 22
+F "ar_scale" 1.40 0.00 0.30
+#
+# PID: 133 -- NAME: シャワーズ FORME: 
+Record
+S "model_name" "Showers_ctr"
+I "evo_pattern" 22
+F "ar_scale" 0.80 0.00 1.00
+#
+# PID: 134 -- NAME: サンダース FORME: 
+Record
+S "model_name" "Thunders_ctr"
+I "evo_pattern" 22
+F "ar_scale" 0.95 0.00 0.80
+#
+# PID: 135 -- NAME: ブースター FORME: 
+Record
+S "model_name" "Booster_ctr"
+I "evo_pattern" 22
+F "ar_scale" 0.85 1.70 0.90
+#
+# PID: 136 -- NAME: ポリゴン FORME: 
+Record
+S "model_name" "Porygon_ctr"
+I "evo_pattern" 7
+F "ar_scale" 0.60 1.70 1.40
+#
+# PID: 137 -- NAME: オムナイト FORME: 
+Record
+S "model_name" "Omnite_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.10 0.00 0.40
+#
+# PID: 138 -- NAME: オムスター FORME: 
+Record
+S "model_name" "Omstar_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.80 0.00 1.00
+#
+# PID: 139 -- NAME: カブト FORME: 
+Record
+S "model_name" "Kabuto_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.10 0.00 0.30
+#
+# PID: 140 -- NAME: カブトプス FORME: 
+Record
+S "model_name" "Kabutops_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.70 2.10 1.30
+#
+# PID: 141 -- NAME: プテラ FORME: 
+Record
+S "model_name" "Ptera_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.65 0.00 3.50
+#
+# PID: 142 -- NAME: カビゴン FORME: 
+Record
+S "model_name" "Kabigon_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.70 0.00 1.70
+#
+# PID: 143 -- NAME: フリーザー FORME: 
+Record
+S "model_name" "Freezer_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.75 0.00 1.70
+#
+# PID: 144 -- NAME: サンダー FORME: 
+Record
+S "model_name" "Thunder_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.90 0.00 1.20
+#
+# PID: 145 -- NAME: ファイヤー FORME: 
+Record
+S "model_name" "Fire_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.65 0.00 2.00
+#
+# PID: 146 -- NAME: ミニリュウ FORME: 
+Record
+S "model_name" "Miniryu_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.90 1.40 0.80
+#
+# PID: 147 -- NAME: ハクリュー FORME: 
+Record
+S "model_name" "Hakuryu_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.70 2.80 1.60
+#
+# PID: 148 -- NAME: カイリュー FORME: 
+Record
+S "model_name" "Kairyu_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.65 3.50 2.20
+#
+# PID: 149 -- NAME: ミュウツー FORME: 
+Record
+S "model_name" "MewTwo_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.67 0.00 2.20
+#
+# PID: 150 -- NAME: ミュウ FORME: 
+Record
+S "model_name" "Mew_ctr"
+I "evo_pattern" 0
+F "ar_scale" 1.35 1.00 0.60
+#
+# PID: 151 -- NAME: チコリータ FORME: 
+Record
+S "model_name" "Chicorita_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.85 0.00 0.50
+#
+# PID: 152 -- NAME: ベイリーフ FORME: 
+Record
+S "model_name" "Bayleaf_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.80 0.00 1.20
+#
+# PID: 153 -- NAME: メガニウム FORME: 
+Record
+S "model_name" "Meganium_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.70 2.40 2.00
+#
+# PID: 154 -- NAME: ヒノアラシ FORME: 
+Record
+S "model_name" "Hinoarashi_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.90 0.00 0.50
+#
+# PID: 155 -- NAME: マグマラシ FORME: 
+Record
+S "model_name" "Magmarashi_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.90 0.00 0.50
+#
+# PID: 156 -- NAME: バクフーン FORME: 
+Record
+S "model_name" "Bakphoon_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.70 0.00 1.70
+#
+# PID: 157 -- NAME: ワニノコ FORME: 
+Record
+S "model_name" "Waninoko_ctr"
+I "evo_pattern" 2
+F "ar_scale" 1.00 0.00 0.60
+#
+# PID: 158 -- NAME: アリゲイツ FORME: 
+Record
+S "model_name" "Alligates_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.85 0.00 1.10
+#
+# PID: 159 -- NAME: オーダイル FORME: 
+Record
+S "model_name" "Ordile_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.65 2.80 2.00
+#
+# PID: 160 -- NAME: オタチ FORME: 
+Record
+S "model_name" "Otachi_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.75 0.00 0.80
+#
+# PID: 161 -- NAME: オオタチ FORME: 
+Record
+S "model_name" "Ootachi_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.75 1.70 1.00
+#
+# PID: 162 -- NAME: ホーホー FORME: 
+Record
+S "model_name" "Hoho_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.90 0.00 0.70
+#
+# PID: 163 -- NAME: ヨルノズク FORME: 
+Record
+S "model_name" "Yorunozuku_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.70 2.70 1.60
+#
+# PID: 164 -- NAME: レディバ FORME: 
+Record
+S "model_name" "Rediba_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.55 0.00 1.50
+#
+# PID: 165 -- NAME: レディアン FORME: 
+Record
+S "model_name" "Redian_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.70 0.00 2.00
+#
+# PID: 166 -- NAME: イトマル FORME: 
+Record
+S "model_name" "Itomaru_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.90 0.00 0.30
+#
+# PID: 167 -- NAME: アリアドス FORME: 
+Record
+S "model_name" "Ariados_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.80 0.00 0.50
+#
+# PID: 168 -- NAME: クロバット FORME: 
+Record
+S "model_name" "Crobat_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.80 0.00 2.30
+#
+# PID: 169 -- NAME: チョンチー FORME: 
+Record
+S "model_name" "Chonchie_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.70 0.00 0.50
+#
+# PID: 170 -- NAME: ランターン FORME: 
+Record
+S "model_name" "Lantern_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.90 0.00 1.00
+#
+# PID: 171 -- NAME: ピチュー FORME: 
+Record
+S "model_name" "Pichu_ctr"
+I "evo_pattern" 7
+F "ar_scale" 1.20 0.00 0.30
+#
+# PID: 172 -- NAME: ピィ FORME: 
+Record
+S "model_name" "Py_ctr"
+I "evo_pattern" 7
+F "ar_scale" 1.20 0.00 0.30
+#
+# PID: 173 -- NAME: ププリン FORME: 
+Record
+S "model_name" "Pupurin_ctr"
+I "evo_pattern" 7
+F "ar_scale" 1.20 0.00 0.30
+#
+# PID: 174 -- NAME: トゲピー FORME: 
+Record
+S "model_name" "Togepy_ctr"
+I "evo_pattern" 7
+F "ar_scale" 1.20 0.00 0.30
+#
+# PID: 175 -- NAME: トゲチック FORME: 
+Record
+S "model_name" "Togechick_ctr"
+I "evo_pattern" 7
+F "ar_scale" 1.10 0.00 0.60
+#
+# PID: 176 -- NAME: ネイティ FORME: 
+Record
+S "model_name" "Naty_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.60 0.00 0.20
+#
+# PID: 177 -- NAME: ネイティオ FORME: 
+Record
+S "model_name" "Natio_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.75 0.00 1.50
+#
+# PID: 178 -- NAME: メリープ FORME: 
+Record
+S "model_name" "Merriep_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.70 0.00 0.60
+#
+# PID: 179 -- NAME: モココ FORME: 
+Record
+S "model_name" "Mokoko_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.90 0.00 0.80
+#
+# PID: 180 -- NAME: デンリュウ FORME: 
+Record
+S "model_name" "Denryu_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.70 0.00 1.40
+#
+# PID: 181 -- NAME: キレイハナ FORME: 
+Record
+S "model_name" "Kireihana_ctr"
+I "evo_pattern" 19
+F "ar_scale" 0.90 0.00 0.40
+#
+# PID: 182 -- NAME: マリル FORME: 
+Record
+S "model_name" "Maril_ctr"
+I "evo_pattern" 5
+F "ar_scale" 0.90 0.00 0.40
+#
+# PID: 183 -- NAME: マリルリ FORME: 
+Record
+S "model_name" "Marilli_ctr"
+I "evo_pattern" 5
+F "ar_scale" 0.90 0.00 0.80
+#
+# PID: 184 -- NAME: ウソッキー FORME: 
+Record
+S "model_name" "Usokkie_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.90 0.00 1.20
+#
+# PID: 185 -- NAME: ニョロトノ FORME: 
+Record
+S "model_name" "Nyorotono_ctr"
+I "evo_pattern" 23
+F "ar_scale" 0.85 0.00 1.10
+#
+# PID: 186 -- NAME: ハネッコ FORME: 
+Record
+S "model_name" "Hanecco_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.90 0.00 0.70
+#
+# PID: 187 -- NAME: ポポッコ FORME: 
+Record
+S "model_name" "Popocco_ctr"
+I "evo_pattern" 2
+F "ar_scale" 1.10 0.00 0.60
+#
+# PID: 188 -- NAME: ワタッコ FORME: 
+Record
+S "model_name" "Watacco_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.90 0.00 1.00
+#
+# PID: 189 -- NAME: エイパム FORME: 
+Record
+S "model_name" "Eipam_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.85 1.40 0.80
+#
+# PID: 190 -- NAME: ヒマナッツ FORME: 
+Record
+S "model_name" "Himanuts_ctr"
+I "evo_pattern" 3
+F "ar_scale" 1.20 0.00 0.30
+#
+# PID: 191 -- NAME: キマワリ FORME: 
+Record
+S "model_name" "Kimawari_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.90 0.00 0.80
+#
+# PID: 192 -- NAME: ヤンヤンマ FORME: 
+Record
+S "model_name" "Yanyanma_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.78 0.00 1.20
+#
+# PID: 193 -- NAME: ウパー FORME: 
+Record
+S "model_name" "Upah_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.90 0.00 0.40
+#
+# PID: 194 -- NAME: ヌオー FORME: 
+Record
+S "model_name" "Nuoh_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.72 2.20 1.40
+#
+# PID: 195 -- NAME: エーフィ FORME: 
+Record
+S "model_name" "Eifie_ctr"
+I "evo_pattern" 22
+F "ar_scale" 0.85 0.00 0.70
+#
+# PID: 196 -- NAME: ブラッキー FORME: 
+Record
+S "model_name" "Blacky_ctr"
+I "evo_pattern" 22
+F "ar_scale" 0.80 0.00 0.70
+#
+# PID: 197 -- NAME: ヤミカラス FORME: 
+Record
+S "model_name" "Yamikarasu_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.90 0.00 0.50
+#
+# PID: 198 -- NAME: ヤドキング FORME: 
+Record
+S "model_name" "Yadoking_ctr"
+I "evo_pattern" 15
+F "ar_scale" 0.63 0.00 2.00
+#
+# PID: 199 -- NAME: ムウマ FORME: 
+Record
+S "model_name" "Muma_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.80 0.00 0.70
+#
+# PID: 200 -- NAME: アンノーン FORME: una
+Record
+S "model_name" "UnknownA_ctr"
+I "evo_pattern" 34
+F "ar_scale" 1.10 0.00 0.80
+#
+# PID: 201 -- NAME: ソーナンス FORME: 
+Record
+S "model_name" "Sonans_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.76 0.00 1.30
+#
+# PID: 202 -- NAME: キリンリキ FORME: 
+Record
+S "model_name" "Kirinriki_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.70 0.00 1.50
+#
+# PID: 203 -- NAME: クヌギダマ FORME: 
+Record
+S "model_name" "Kunugidama_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.90 0.00 0.60
+#
+# PID: 204 -- NAME: フォレトス FORME: 
+Record
+S "model_name" "Foretos_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.78 0.00 1.60
+#
+# PID: 205 -- NAME: ノコッチ FORME: 
+Record
+S "model_name" "Nokocchi_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.70 0.00 0.50
+#
+# PID: 206 -- NAME: グライガー FORME: 
+Record
+S "model_name" "Gliger_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.78 1.30 1.10
+#
+# PID: 207 -- NAME: ハガネール FORME: 
+Record
+S "model_name" "Haganeil_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.40 7.20 3.50
+#
+# PID: 208 -- NAME: ブルー FORME: 
+Record
+S "model_name" "Bulu_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.90 0.00 0.60
+#
+# PID: 209 -- NAME: グランブル FORME: 
+Record
+S "model_name" "Granbulu_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.74 0.00 1.40
+#
+# PID: 210 -- NAME: ハリーセン FORME: 
+Record
+S "model_name" "Harysen_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.90 0.00 1.00
+#
+# PID: 211 -- NAME: ハッサム FORME: 
+Record
+S "model_name" "Hassam_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.70 0.00 1.80
+#
+# PID: 212 -- NAME: ツボツボ FORME: 
+Record
+S "model_name" "Tsubotsubo_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.80 0.00 0.60
+#
+# PID: 213 -- NAME: ヘラクロス FORME: 
+Record
+S "model_name" "Heracros_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.70 0.00 1.30
+#
+# PID: 214 -- NAME: ニューラ FORME: 
+Record
+S "model_name" "Nyula_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.85 1.40 0.80
+#
+# PID: 215 -- NAME: ヒメグマ FORME: 
+Record
+S "model_name" "Himeguma_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.10 0.00 0.60
+#
+# PID: 216 -- NAME: リングマ FORME: 
+Record
+S "model_name" "Ringuma_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.67 2.60 1.80
+#
+# PID: 217 -- NAME: マグマッグ FORME: 
+Record
+S "model_name" "Magmag_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.70 0.00 0.70
+#
+# PID: 218 -- NAME: マグカルゴ FORME: 
+Record
+S "model_name" "Magcargot_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.70 0.00 0.80
+#
+# PID: 219 -- NAME: ウリムー FORME: 
+Record
+S "model_name" "Urimoo_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.80 0.00 0.40
+#
+# PID: 220 -- NAME: イノムー FORME: 
+Record
+S "model_name" "Inomoo_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.79 0.00 1.10
+#
+# PID: 221 -- NAME: サニーゴ FORME: 
+Record
+S "model_name" "Sunnygo_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.80 0.00 0.60
+#
+# PID: 222 -- NAME: テッポウオ FORME: 
+Record
+S "model_name" "Teppouo_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.10 0.00 0.50
+#
+# PID: 223 -- NAME: オクタン FORME: 
+Record
+S "model_name" "Okutank_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.80 0.00 0.90
+#
+# PID: 224 -- NAME: デリバード FORME: 
+Record
+S "model_name" "Delibird_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.80 0.00 0.90
+#
+# PID: 225 -- NAME: マンタイン FORME: 
+Record
+S "model_name" "Mantain_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.80 0.00 1.10
+#
+# PID: 226 -- NAME: エアームド FORME: 
+Record
+S "model_name" "Airmd_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.69 0.00 1.70
+#
+# PID: 227 -- NAME: デルビル FORME: 
+Record
+S "model_name" "Delvil_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.10 0.00 0.60
+#
+# PID: 228 -- NAME: ヘルガー FORME: 
+Record
+S "model_name" "Hellgar_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.72 2.10 1.30
+#
+# PID: 229 -- NAME: キングドラ FORME: 
+Record
+S "model_name" "Kingdra_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.67 0.00 2.00
+#
+# PID: 230 -- NAME: ゴマゾウ FORME: 
+Record
+S "model_name" "Gomazou_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.10 0.00 0.50
+#
+# PID: 231 -- NAME: ドンファン FORME: 
+Record
+S "model_name" "Donfan_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.78 0.00 1.10
+#
+# PID: 232 -- NAME: ポリゴン２ FORME: 
+Record
+S "model_name" "Porygon2_ctr"
+I "evo_pattern" 7
+F "ar_scale" 0.70 0.00 1.10
+#
+# PID: 233 -- NAME: オドシシ FORME: 
+Record
+S "model_name" "Odoshishi_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.78 0.00 1.40
+#
+# PID: 234 -- NAME: ドーブル FORME: 
+Record
+S "model_name" "Doble_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.70 1.70 1.20
+#
+# PID: 235 -- NAME: バルキー FORME: 
+Record
+S "model_name" "Balkie_ctr"
+I "evo_pattern" 21
+F "ar_scale" 0.95 0.00 0.70
+#
+# PID: 236 -- NAME: カポエラー FORME: 
+Record
+S "model_name" "Kapoerer_ctr"
+I "evo_pattern" 21
+F "ar_scale" 0.75 0.00 1.40
+#
+# PID: 237 -- NAME: ムチュール FORME: 
+Record
+S "model_name" "Muchul_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.00 0.00 0.40
+#
+# PID: 238 -- NAME: エレキッド FORME: 
+Record
+S "model_name" "Elekid_ctr"
+I "evo_pattern" 4
+F "ar_scale" 1.10 0.00 0.60
+#
+# PID: 239 -- NAME: ブビィ FORME: 
+Record
+S "model_name" "Buby_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.95 0.00 0.70
+#
+# PID: 240 -- NAME: ミルタンク FORME: 
+Record
+S "model_name" "Miltank_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.76 0.00 1.20
+#
+# PID: 241 -- NAME: ハピナス FORME: 
+Record
+S "model_name" "Happinas_ctr"
+I "evo_pattern" 18
+F "ar_scale" 0.70 0.00 1.50
+#
+# PID: 242 -- NAME: ライコウ FORME: 
+Record
+S "model_name" "Raikou_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.66 2.90 1.60
+#
+# PID: 243 -- NAME: エンテイ FORME: 
+Record
+S "model_name" "Entei_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.65 3.30 2.10
+#
+# PID: 244 -- NAME: スイクン FORME: 
+Record
+S "model_name" "Suicune_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.65 3.10 2.00
+#
+# PID: 245 -- NAME: ヨーギラス FORME: 
+Record
+S "model_name" "Yogiras_ctr"
+I "evo_pattern" 2
+F "ar_scale" 1.00 0.00 0.50
+#
+# PID: 246 -- NAME: サナギラス FORME: 
+Record
+S "model_name" "Sanagiras_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.60 0.00 1.20
+#
+# PID: 247 -- NAME: バンギラス FORME: 
+Record
+S "model_name" "Bangiras_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.65 0.00 2.00
+#
+# PID: 248 -- NAME: ルギア FORME: 
+Record
+S "model_name" "Lugia_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.54 6.60 5.00
+#
+# PID: 249 -- NAME: ホウオウ FORME: 
+Record
+S "model_name" "Houou_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.68 0.00 3.80
+#
+# PID: 250 -- NAME: セレビィ FORME: 
+Record
+S "model_name" "Celebi_ctr"
+I "evo_pattern" 0
+F "ar_scale" 1.10 1.20 0.70
+#
+# PID: 251 -- NAME: キモリ FORME: 
+Record
+S "model_name" "Kimori_ctr"
+I "evo_pattern" 2
+F "ar_scale" 1.00 0.00 0.50
+#
+# PID: 252 -- NAME: ジュプトル FORME: 
+Record
+S "model_name" "Juptile_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.90 1.40 0.90
+#
+# PID: 253 -- NAME: ジュカイン FORME: 
+Record
+S "model_name" "Jukain_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.70 2.30 1.70
+#
+# PID: 254 -- NAME: アチャモ FORME: 
+Record
+S "model_name" "Achamo_ctr"
+I "evo_pattern" 2
+F "ar_scale" 1.20 0.00 0.40
+#
+# PID: 255 -- NAME: ワカシャモ FORME: 
+Record
+S "model_name" "Wakasyamo_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.85 1.20 0.90
+#
+# PID: 256 -- NAME: バシャーモ FORME: 
+Record
+S "model_name" "Bursyamo_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.65 2.20 1.60
+#
+# PID: 257 -- NAME: ミズゴロウ FORME: 
+Record
+S "model_name" "Mizugorou_ctr"
+I "evo_pattern" 2
+F "ar_scale" 1.20 0.00 0.40
+#
+# PID: 258 -- NAME: ヌマクロー FORME: 
+Record
+S "model_name" "Numacraw_ctr"
+I "evo_pattern" 2
+F "ar_scale" 1.10 0.00 0.70
+#
+# PID: 259 -- NAME: ラグラージ FORME: 
+Record
+S "model_name" "Laglarge_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.70 2.40 1.50
+#
+# PID: 260 -- NAME: ポチエナ FORME: 
+Record
+S "model_name" "Pochiena_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.90 0.00 0.50
+#
+# PID: 261 -- NAME: グラエナ FORME: 
+Record
+S "model_name" "Graena_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.80 0.00 1.10
+#
+# PID: 262 -- NAME: ジグザグマ FORME: 
+Record
+S "model_name" "Jiguzaguma_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.70 0.00 0.50
+#
+# PID: 263 -- NAME: マッスグマ FORME: 
+Record
+S "model_name" "Massuguma_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.00 0.00 0.60
+#
+# PID: 264 -- NAME: ケムッソ FORME: 
+Record
+S "model_name" "Kemusso_ctr"
+I "evo_pattern" 20
+F "ar_scale" 1.45 0.00 0.30
+#
+# PID: 265 -- NAME: カラサリス FORME: 
+Record
+S "model_name" "Karasalis_ctr"
+I "evo_pattern" 20
+F "ar_scale" 1.10 0.00 0.60
+#
+# PID: 266 -- NAME: アゲハント FORME: 
+Record
+S "model_name" "Agehunt_ctr"
+I "evo_pattern" 20
+F "ar_scale" 0.80 0.00 1.50
+#
+# PID: 267 -- NAME: マユルド FORME: 
+Record
+S "model_name" "Mayuld_ctr"
+I "evo_pattern" 20
+F "ar_scale" 0.95 0.00 0.70
+#
+# PID: 268 -- NAME: ドクケイル FORME: 
+Record
+S "model_name" "Dokucale_ctr"
+I "evo_pattern" 20
+F "ar_scale" 0.76 1.90 1.40
+#
+# PID: 269 -- NAME: ハスボー FORME: 
+Record
+S "model_name" "Hassboh_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.80 0.00 0.50
+#
+# PID: 270 -- NAME: ハスブレロ FORME: 
+Record
+S "model_name" "Hasubrero_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.60 0.00 1.20
+#
+# PID: 271 -- NAME: ルンパッパ FORME: 
+Record
+S "model_name" "Runpappa_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.80 0.00 1.50
+#
+# PID: 272 -- NAME: タネボー FORME: 
+Record
+S "model_name" "Taneboh_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.90 0.00 0.50
+#
+# PID: 273 -- NAME: コノハナ FORME: 
+Record
+S "model_name" "Konohana_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.80 0.00 1.00
+#
+# PID: 274 -- NAME: ダーテング FORME: 
+Record
+S "model_name" "Dirteng_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.75 2.10 1.30
+#
+# PID: 275 -- NAME: スバメ FORME: 
+Record
+S "model_name" "Subame_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.10 0.70 0.30
+#
+# PID: 276 -- NAME: オオスバメ FORME: 
+Record
+S "model_name" "Ohsubame_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.95 1.40 0.70
+#
+# PID: 277 -- NAME: キャモメ FORME: 
+Record
+S "model_name" "Camome_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.10 0.00 0.80
+#
+# PID: 278 -- NAME: ペリッパー FORME: 
+Record
+S "model_name" "Pelipper_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.76 0.00 1.20
+#
+# PID: 279 -- NAME: ラルトス FORME: 
+Record
+S "model_name" "Ralts_ctr"
+I "evo_pattern" 24
+F "ar_scale" 0.90 0.00 0.40
+#
+# PID: 280 -- NAME: キルリア FORME: 
+Record
+S "model_name" "Kirlia_ctr"
+I "evo_pattern" 24
+F "ar_scale" 0.90 0.00 0.80
+#
+# PID: 281 -- NAME: サーナイト FORME: 
+Record
+S "model_name" "Sirnight_ctr"
+I "evo_pattern" 24
+F "ar_scale" 0.70 0.00 1.50
+#
+# PID: 282 -- NAME: アメタマ FORME: 
+Record
+S "model_name" "Ametama_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.90 0.00 0.50
+#
+# PID: 283 -- NAME: アメモース FORME: 
+Record
+S "model_name" "Amemoth_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.90 0.00 1.10
+#
+# PID: 284 -- NAME: キノココ FORME: 
+Record
+S "model_name" "Kinococo_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.90 0.00 0.40
+#
+# PID: 285 -- NAME: キノガッサ FORME: 
+Record
+S "model_name" "Kinogassa_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.76 0.00 1.20
+#
+# PID: 286 -- NAME: ナマケロ FORME: 
+Record
+S "model_name" "Namakero_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.90 0.00 0.50
+#
+# PID: 287 -- NAME: ヤルキモノ FORME: 
+Record
+S "model_name" "Yarukimono_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.72 2.10 1.40
+#
+# PID: 288 -- NAME: ケッキング FORME: 
+Record
+S "model_name" "Kekking_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.65 3.10 1.40
+#
+# PID: 289 -- NAME: ツチニン FORME: 
+Record
+S "model_name" "Tutinin_ctr"
+I "evo_pattern" 17
+F "ar_scale" 1.10 0.00 0.30
+#
+# PID: 290 -- NAME: テッカニン FORME: 
+Record
+S "model_name" "Tekkanin_ctr"
+I "evo_pattern" 17
+F "ar_scale" 0.90 1.00 1.00
+#
+# PID: 291 -- NAME: ヌケニン FORME: 
+Record
+S "model_name" "Nukenin_ctr"
+I "evo_pattern" 17
+F "ar_scale" 0.80 0.00 1.00
+#
+# PID: 292 -- NAME: ゴニョニョ FORME: 
+Record
+S "model_name" "Gonyonyo_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.90 0.00 0.60
+#
+# PID: 293 -- NAME: ドゴーム FORME: 
+Record
+S "model_name" "Dogohmb_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.80 0.00 1.00
+#
+# PID: 294 -- NAME: バクオング FORME: 
+Record
+S "model_name" "Bakuong_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.70 0.00 1.50
+#
+# PID: 295 -- NAME: マクノシタ FORME: 
+Record
+S "model_name" "Makunoshita_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.80 0.00 1.00
+#
+# PID: 296 -- NAME: ハリテヤマ FORME: 
+Record
+S "model_name" "Hariteyama_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.65 4.20 2.30
+#
+# PID: 297 -- NAME: ルリリ FORME: 
+Record
+S "model_name" "Ruriri_ctr"
+I "evo_pattern" 5
+F "ar_scale" 0.90 0.00 0.50
+#
+# PID: 298 -- NAME: ノズパス FORME: 
+Record
+S "model_name" "Nosepass_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.80 0.00 1.00
+#
+# PID: 299 -- NAME: エネコ FORME: 
+Record
+S "model_name" "Eneco_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.90 0.00 0.60
+#
+# PID: 300 -- NAME: エネコロロ FORME: 
+Record
+S "model_name" "Enekororo_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.78 1.60 1.10
+#
+# PID: 301 -- NAME: ヤミラミ FORME: 
+Record
+S "model_name" "Yamirami_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.90 0.00 0.50
+#
+# PID: 302 -- NAME: クチート FORME: 
+Record
+S "model_name" "Kucheat_ctr"
+I "evo_pattern" 0
+F "ar_scale" 1.10 0.00 0.60
+#
+# PID: 303 -- NAME: ココドラ FORME: 
+Record
+S "model_name" "Cokodora_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.90 0.00 0.40
+#
+# PID: 304 -- NAME: コドラ FORME: 
+Record
+S "model_name" "Kodora_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.85 0.00 0.90
+#
+# PID: 305 -- NAME: ボスゴドラ FORME: 
+Record
+S "model_name" "Bossgodora_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.65 3.70 2.10
+#
+# PID: 306 -- NAME: アサナン FORME: 
+Record
+S "model_name" "Asanan_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.90 0.00 0.60
+#
+# PID: 307 -- NAME: チャーレム FORME: 
+Record
+S "model_name" "Charem_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.74 0.00 1.30
+#
+# PID: 308 -- NAME: ラクライ FORME: 
+Record
+S "model_name" "Rakurai_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.70 0.00 0.60
+#
+# PID: 309 -- NAME: ライボルト FORME: 
+Record
+S "model_name" "Livolt_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.70 0.00 1.40
+#
+# PID: 310 -- NAME: プラスル FORME: 
+Record
+S "model_name" "Prasle_ctr"
+I "evo_pattern" 0
+F "ar_scale" 1.00 0.00 0.40
+#
+# PID: 311 -- NAME: マイナン FORME: 
+Record
+S "model_name" "Minun_ctr"
+I "evo_pattern" 0
+F "ar_scale" 1.00 0.00 0.40
+#
+# PID: 312 -- NAME: バルビート FORME: 
+Record
+S "model_name" "Barubeat_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.90 0.00 0.70
+#
+# PID: 313 -- NAME: イルミーゼ FORME: 
+Record
+S "model_name" "Illumise_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.90 0.00 0.60
+#
+# PID: 314 -- NAME: ロゼリア FORME: 
+Record
+S "model_name" "Roselia_ctr"
+I "evo_pattern" 7
+F "ar_scale" 1.20 0.40 0.30
+#
+# PID: 315 -- NAME: ゴクリン FORME: 
+Record
+S "model_name" "Gokulin_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.20 0.00 0.40
+#
+# PID: 316 -- NAME: マルノーム FORME: 
+Record
+S "model_name" "Marunoom_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.69 0.00 1.70
+#
+# PID: 317 -- NAME: キバニア FORME: 
+Record
+S "model_name" "Kibanha_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.90 0.00 1.00
+#
+# PID: 318 -- NAME: サメハダー FORME: 
+Record
+S "model_name" "Samehader_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.69 0.00 2.30
+#
+# PID: 319 -- NAME: ホエルコ FORME: 
+Record
+S "model_name" "Hoeruko_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.65 0.00 2.50
+#
+# PID: 320 -- NAME: ホエルオー FORME: 
+Record
+S "model_name" "Whaloh_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.30 0.00 6.00
+#
+# PID: 321 -- NAME: ドンメル FORME: 
+Record
+S "model_name" "Donmel_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.95 0.00 0.70
+#
+# PID: 322 -- NAME: バクーダ FORME: 
+Record
+S "model_name" "Bakuuda_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.65 0.00 1.80
+#
+# PID: 323 -- NAME: コータス FORME: 
+Record
+S "model_name" "Cotoise_ctr"
+I "evo_pattern" 0
+F "ar_scale" 1.10 0.00 0.50
+#
+# PID: 324 -- NAME: バネブー FORME: 
+Record
+S "model_name" "Baneboo_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.95 0.00 1.10
+#
+# PID: 325 -- NAME: ブーピッグ FORME: 
+Record
+S "model_name" "Boopig_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.85 1.20 0.90
+#
+# PID: 326 -- NAME: パッチール FORME: 
+Record
+S "model_name" "Patcheel_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.78 0.00 1.10
+#
+# PID: 327 -- NAME: ナックラー FORME: 
+Record
+S "model_name" "Nuckrar_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.80 0.00 0.50
+#
+# PID: 328 -- NAME: ビブラーバ FORME: 
+Record
+S "model_name" "Vibrava_ctr"
+I "evo_pattern" 2
+F "ar_scale" 1.00 0.00 0.30
+#
+# PID: 329 -- NAME: フライゴン FORME: 
+Record
+S "model_name" "Flygon_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.65 3.60 2.00
+#
+# PID: 330 -- NAME: サボネア FORME: 
+Record
+S "model_name" "Sabonea_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.90 0.00 0.40
+#
+# PID: 331 -- NAME: ノクタス FORME: 
+Record
+S "model_name" "Noctus_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.74 0.00 1.30
+#
+# PID: 332 -- NAME: チルット FORME: 
+Record
+S "model_name" "Tyltto_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.90 1.50 0.50
+#
+# PID: 333 -- NAME: チルタリス FORME: 
+Record
+S "model_name" "Tyltalis_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.78 2.20 1.20
+#
+# PID: 334 -- NAME: ザングース FORME: 
+Record
+S "model_name" "Zangoose_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.74 2.10 1.30
+#
+# PID: 335 -- NAME: ハブネーク FORME: 
+Record
+S "model_name" "Habunake_ctr"
+I "evo_pattern" 0
+F "ar_scale" 1.00 1.50 0.80
+#
+# PID: 336 -- NAME: ルナトーン FORME: 
+Record
+S "model_name" "Lunatone_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.80 0.00 1.40
+#
+# PID: 337 -- NAME: ソルロック FORME: 
+Record
+S "model_name" "Solrock_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.76 0.00 1.50
+#
+# PID: 338 -- NAME: ドジョッチ FORME: 
+Record
+S "model_name" "Dojoach_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.20 0.00 0.40
+#
+# PID: 339 -- NAME: ナマズン FORME: 
+Record
+S "model_name" "Namazun_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.80 2.20 0.60
+#
+# PID: 340 -- NAME: ヘイガニ FORME: 
+Record
+S "model_name" "Heigani_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.90 0.00 0.60
+#
+# PID: 341 -- NAME: シザリガー FORME: 
+Record
+S "model_name" "Shizariger_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.78 0.00 1.10
+#
+# PID: 342 -- NAME: ヤジロン FORME: 
+Record
+S "model_name" "Yajilon_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.10 0.00 0.50
+#
+# PID: 343 -- NAME: ネンドール FORME: 
+Record
+S "model_name" "Nendoll_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.70 0.00 1.50
+#
+# PID: 344 -- NAME: リリーラ FORME: 
+Record
+S "model_name" "Lilyla_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.80 0.00 1.00
+#
+# PID: 345 -- NAME: ユレイドル FORME: 
+Record
+S "model_name" "Yuradle_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.80 2.60 1.50
+#
+# PID: 346 -- NAME: アノプス FORME: 
+Record
+S "model_name" "Anopth_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.80 0.00 0.30
+#
+# PID: 347 -- NAME: アーマルド FORME: 
+Record
+S "model_name" "Armaldo_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.70 0.00 1.40
+#
+# PID: 348 -- NAME: ヒンバス FORME: 
+Record
+S "model_name" "Hinbass_ctr"
+I "evo_pattern" 3
+F "ar_scale" 1.10 0.00 0.80
+#
+# PID: 349 -- NAME: ミロカロス FORME: 
+Record
+S "model_name" "Milokaross_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.50 3.40 2.30
+#
+# PID: 350 -- NAME: ポワルン FORME: normal
+Record
+S "model_name" "PowalenNor_ctr"
+I "evo_pattern" 26
+F "ar_scale" 1.20 0.00 0.40
+#
+# PID: 351 -- NAME: カクレオン FORME: 
+Record
+S "model_name" "Kakureon_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.80 1.70 1.00
+#
+# PID: 352 -- NAME: カゲボウズ FORME: 
+Record
+S "model_name" "Kagebouzu_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.90 0.00 0.90
+#
+# PID: 353 -- NAME: ジュペッタ FORME: 
+Record
+S "model_name" "Juppeta_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.78 1.70 1.10
+#
+# PID: 354 -- NAME: ヨマワル FORME: 
+Record
+S "model_name" "Yomawaru_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.90 0.00 0.90
+#
+# PID: 355 -- NAME: サマヨール FORME: 
+Record
+S "model_name" "Samayouru_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.70 2.60 1.60
+#
+# PID: 356 -- NAME: トロピウス FORME: 
+Record
+S "model_name" "Tropius_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.80 4.00 2.00
+#
+# PID: 357 -- NAME: チリーン FORME: 
+Record
+S "model_name" "chirean_ctr"
+I "evo_pattern" 3
+F "ar_scale" 1.10 0.00 0.70
+#
+# PID: 358 -- NAME: アブソル FORME: 
+Record
+S "model_name" "Absol_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.76 0.00 1.20
+#
+# PID: 359 -- NAME: ソーナノ FORME: 
+Record
+S "model_name" "Sohnano_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.90 0.00 0.60
+#
+# PID: 360 -- NAME: ユキワラシ FORME: 
+Record
+S "model_name" "Yukiwarashi_ctr"
+I "evo_pattern" 16
+F "ar_scale" 0.80 0.00 0.70
+#
+# PID: 361 -- NAME: オニゴーリ FORME: 
+Record
+S "model_name" "Onigohri_ctr"
+I "evo_pattern" 16
+F "ar_scale" 0.70 0.00 1.50
+#
+# PID: 362 -- NAME: タマザラシ FORME: 
+Record
+S "model_name" "Tamazarashi_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.70 0.00 0.80
+#
+# PID: 363 -- NAME: トドグラー FORME: 
+Record
+S "model_name" "Todoggler_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.78 2.70 1.10
+#
+# PID: 364 -- NAME: トドゼルガ FORME: 
+Record
+S "model_name" "Todoseruga_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.90 2.80 1.30
+#
+# PID: 365 -- NAME: パールル FORME: 
+Record
+S "model_name" "Pearlulu_ctr"
+I "evo_pattern" 14
+F "ar_scale" 0.80 0.00 0.40
+#
+# PID: 366 -- NAME: ハンテール FORME: 
+Record
+S "model_name" "Huntail_ctr"
+I "evo_pattern" 14
+F "ar_scale" 0.69 0.00 1.00
+#
+# PID: 367 -- NAME: サクラビス FORME: 
+Record
+S "model_name" "Sakurabyss_ctr"
+I "evo_pattern" 14
+F "ar_scale" 0.67 1.20 1.00
+#
+# PID: 368 -- NAME: ジーランス FORME: 
+Record
+S "model_name" "Glanth_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.80 0.00 1.20
+#
+# PID: 369 -- NAME: ラブカス FORME: 
+Record
+S "model_name" "Lovecus_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.90 0.00 0.70
+#
+# PID: 370 -- NAME: タツベイ FORME: 
+Record
+S "model_name" "Tatsubay_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.80 0.00 0.60
+#
+# PID: 371 -- NAME: コモルー FORME: 
+Record
+S "model_name" "Komoruu_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.60 0.00 1.10
+#
+# PID: 372 -- NAME: ボーマンダ FORME: 
+Record
+S "model_name" "Bohmander_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.70 3.90 1.80
+#
+# PID: 373 -- NAME: ダンバル FORME: 
+Record
+S "model_name" "Dumbber_ctr"
+I "evo_pattern" 2
+F "ar_scale" 1.00 0.00 0.60
+#
+# PID: 374 -- NAME: メタング FORME: 
+Record
+S "model_name" "Metang_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.60 0.00 1.60
+#
+# PID: 375 -- NAME: メタグロス FORME: 
+Record
+S "model_name" "Metagross_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.69 0.00 1.60
+#
+# PID: 376 -- NAME: レジロック FORME: 
+Record
+S "model_name" "Regirock_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.68 0.00 1.70
+#
+# PID: 377 -- NAME: レジアイス FORME: 
+Record
+S "model_name" "Regice_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.67 0.00 1.80
+#
+# PID: 378 -- NAME: レジスチル FORME: 
+Record
+S "model_name" "Registeel_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.66 3.40 1.90
+#
+# PID: 379 -- NAME: ラティアス FORME: 
+Record
+S "model_name" "Latias_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.65 0.00 1.40
+#
+# PID: 380 -- NAME: ラティオス FORME: 
+Record
+S "model_name" "Latios_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.58 0.00 1.60
+#
+# PID: 381 -- NAME: カイオーガ FORME: 
+Record
+S "model_name" "Kyogre_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.68 0.00 2.00
+#
+# PID: 382 -- NAME: グラードン FORME: 
+Record
+S "model_name" "Groudon_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.60 7.00 3.10
+#
+# PID: 383 -- NAME: レックウザ FORME: 
+Record
+S "model_name" "Rayquaza_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.60 4.50 4.00
+#
+# PID: 384 -- NAME: ジラーチ FORME: 
+Record
+S "model_name" "Jirachi_ctr"
+I "evo_pattern" 0
+F "ar_scale" 1.20 0.00 0.50
+#
+# PID: 385 -- NAME: デオキシス FORME: normal
+Record
+S "model_name" "DeoxysNor_ctr"
+I "evo_pattern" 28
+F "ar_scale" 0.60 2.10 1.70
+#
+# PID: 386 -- NAME: ナエトル FORME: 
+Record
+S "model_name" "Naetle_ctr"
+I "evo_pattern" 2
+F "ar_scale" 1.20 0.00 0.40
+#
+# PID: 387 -- NAME: ハヤシガメ FORME: 
+Record
+S "model_name" "Hayashigame_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.78 0.00 1.10
+#
+# PID: 388 -- NAME: ドダイトス FORME: 
+Record
+S "model_name" "Dodaitose_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.67 0.00 2.00
+#
+# PID: 389 -- NAME: ヒコザル FORME: 
+Record
+S "model_name" "Hikozaru_ctr"
+I "evo_pattern" 2
+F "ar_scale" 1.10 0.00 0.50
+#
+# PID: 390 -- NAME: モウカザル FORME: 
+Record
+S "model_name" "Moukazaru_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.85 0.00 0.90
+#
+# PID: 391 -- NAME: ゴウカザル FORME: 
+Record
+S "model_name" "Goukazaru_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.76 0.00 1.50
+#
+# PID: 392 -- NAME: ポッチャマ FORME: 
+Record
+S "model_name" "Pochama_ctr"
+I "evo_pattern" 2
+F "ar_scale" 1.20 0.00 0.40
+#
+# PID: 393 -- NAME: ポッタイシ FORME: 
+Record
+S "model_name" "Pottaishi_ctr"
+I "evo_pattern" 2
+F "ar_scale" 1.00 0.00 0.80
+#
+# PID: 394 -- NAME: エンペルト FORME: 
+Record
+S "model_name" "Emperte_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.70 2.10 1.70
+#
+# PID: 395 -- NAME: ムックル FORME: 
+Record
+S "model_name" "Mukkuru_ctr"
+I "evo_pattern" 2
+F "ar_scale" 1.45 0.70 0.30
+#
+# PID: 396 -- NAME: ムクバード FORME: 
+Record
+S "model_name" "Mukubird_ctr"
+I "evo_pattern" 2
+F "ar_scale" 1.20 1.10 0.60
+#
+# PID: 397 -- NAME: ムクホーク FORME: 
+Record
+S "model_name" "Mukuhawk_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.76 2.10 1.20
+#
+# PID: 398 -- NAME: ビッパ FORME: 
+Record
+S "model_name" "Bippa_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.10 0.00 0.30
+#
+# PID: 399 -- NAME: ビーダル FORME: 
+Record
+S "model_name" "Beadaru_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.80 0.00 0.70
+#
+# PID: 400 -- NAME: コロボーシ FORME: 
+Record
+S "model_name" "Korobohshi_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.45 0.00 0.30
+#
+# PID: 401 -- NAME: コロトック FORME: 
+Record
+S "model_name" "Korotock_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.80 0.00 1.00
+#
+# PID: 402 -- NAME: コリンク FORME: 
+Record
+S "model_name" "Kolink_ctr"
+I "evo_pattern" 2
+F "ar_scale" 1.10 0.70 0.30
+#
+# PID: 403 -- NAME: ルクシオ FORME: 
+Record
+S "model_name" "Luxio_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.85 1.30 0.90
+#
+# PID: 404 -- NAME: レントラー FORME: 
+Record
+S "model_name" "Rentorar_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.72 1.90 1.40
+#
+# PID: 405 -- NAME: スボミー FORME: 
+Record
+S "model_name" "Subomie_ctr"
+I "evo_pattern" 7
+F "ar_scale" 1.00 0.00 0.20
+#
+# PID: 406 -- NAME: ロズレイド FORME: 
+Record
+S "model_name" "Roserade_ctr"
+I "evo_pattern" 7
+F "ar_scale" 0.85 0.00 0.90
+#
+# PID: 407 -- NAME: ズガイドス FORME: 
+Record
+S "model_name" "Zugaidos_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.85 0.00 0.90
+#
+# PID: 408 -- NAME: ラムパルド FORME: 
+Record
+S "model_name" "Rampald_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.70 0.00 1.60
+#
+# PID: 409 -- NAME: タテトプス FORME: 
+Record
+S "model_name" "Tatetops_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.10 0.00 0.50
+#
+# PID: 410 -- NAME: トリデプス FORME: 
+Record
+S "model_name" "Torideps_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.74 2.20 1.30
+#
+# PID: 411 -- NAME: ミノムッチ FORME: kusa
+Record
+S "model_name" "Minomucchi_ctr"
+I "evo_pattern" 25
+F "ar_scale" 1.50 0.00 0.60
+#
+# PID: 412 -- NAME: ミノマダム FORME: kusa
+Record
+S "model_name" "Minomadam_ctr"
+I "evo_pattern" 25
+F "ar_scale" 1.20 0.00 0.60
+#
+# PID: 413 -- NAME: ガーメイル FORME: 
+Record
+S "model_name" "Gamale_ctr"
+I "evo_pattern" 25
+F "ar_scale" 0.85 0.00 1.00
+#
+# PID: 414 -- NAME: ミツハニー FORME: 
+Record
+S "model_name" "Mitsuhoney_ctr"
+I "evo_pattern" 40
+F "ar_scale" 1.25 0.00 0.60
+#
+# PID: 415 -- NAME: ビークイン FORME: 
+Record
+S "model_name" "Beequen_ctr"
+I "evo_pattern" 40
+F "ar_scale" 0.76 0.00 1.50
+#
+# PID: 416 -- NAME: パチリス FORME: 
+Record
+S "model_name" "Pachirisu_ctr"
+I "evo_pattern" 0
+F "ar_scale" 1.20 0.80 0.40
+#
+# PID: 417 -- NAME: ブイゼル FORME: 
+Record
+S "model_name" "Buoysel_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.85 0.00 0.70
+#
+# PID: 418 -- NAME: フローゼル FORME: 
+Record
+S "model_name" "Floazel_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.78 0.00 1.10
+#
+# PID: 419 -- NAME: チェリンボ FORME: 
+Record
+S "model_name" "Cherinbo_ctr"
+I "evo_pattern" 29
+F "ar_scale" 1.05 0.00 0.40
+#
+# PID: 420 -- NAME: チェリム FORME: nega
+Record
+S "model_name" "Cherrim_ctr"
+I "evo_pattern" 29
+F "ar_scale" 1.10 0.00 0.50
+#
+# PID: 421 -- NAME: カラナクシ FORME: west
+Record
+S "model_name" "Karanakushi_ctr"
+I "evo_pattern" 30
+F "ar_scale" 1.45 0.00 0.30
+#
+# PID: 422 -- NAME: トリトドン FORME: west
+Record
+S "model_name" "Tritodon_ctr"
+I "evo_pattern" 30
+F "ar_scale" 0.85 0.00 1.00
+#
+# PID: 423 -- NAME: エテボース FORME: 
+Record
+S "model_name" "Eteboth_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.76 0.00 1.20
+#
+# PID: 424 -- NAME: フワンテ FORME: 
+Record
+S "model_name" "Fuwante_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.20 0.80 0.80
+#
+# PID: 425 -- NAME: フワライド FORME: 
+Record
+S "model_name" "Fuwaride_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.76 0.00 1.70
+#
+# PID: 426 -- NAME: ミミロル FORME: 
+Record
+S "model_name" "Mimirol_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.60 0.00 0.40
+#
+# PID: 427 -- NAME: ミミロップ FORME: 
+Record
+S "model_name" "Mimilop_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.76 1.50 1.20
+#
+# PID: 428 -- NAME: ムウマージ FORME: 
+Record
+S "model_name" "Mumargi_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.85 0.00 1.20
+#
+# PID: 429 -- NAME: ドンカラス FORME: 
+Record
+S "model_name" "Dongkarasu_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.85 1.80 1.10
+#
+# PID: 430 -- NAME: ニャルマー FORME: 
+Record
+S "model_name" "Nyarmar_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.90 0.00 0.50
+#
+# PID: 431 -- NAME: ブニャット FORME: 
+Record
+S "model_name" "Bunyatto_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.80 0.00 1.00
+#
+# PID: 432 -- NAME: リーシャン FORME: 
+Record
+S "model_name" "Lisyan_ctr"
+I "evo_pattern" 3
+F "ar_scale" 1.00 0.00 0.30
+#
+# PID: 433 -- NAME: スカンプー FORME: 
+Record
+S "model_name" "Skunpuu_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.60 0.00 0.50
+#
+# PID: 434 -- NAME: スカタンク FORME: 
+Record
+S "model_name" "Skutank_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.80 0.00 1.00
+#
+# PID: 435 -- NAME: ドーミラー FORME: 
+Record
+S "model_name" "Dohmirror_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.90 0.00 0.80
+#
+# PID: 436 -- NAME: ドータクン FORME: 
+Record
+S "model_name" "Dohtakun_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.74 0.00 1.70
+#
+# PID: 437 -- NAME: ウソハチ FORME: 
+Record
+S "model_name" "Usohachi_ctr"
+I "evo_pattern" 3
+F "ar_scale" 1.10 0.00 0.50
+#
+# PID: 438 -- NAME: マネネ FORME: 
+Record
+S "model_name" "Manene_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.75 0.00 0.80
+#
+# PID: 439 -- NAME: ピンプク FORME: 
+Record
+S "model_name" "Pinpuku_ctr"
+I "evo_pattern" 18
+F "ar_scale" 1.00 0.00 0.60
+#
+# PID: 440 -- NAME: ペラップ FORME: 
+Record
+S "model_name" "Perap_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.90 0.70 0.50
+#
+# PID: 441 -- NAME: ミカルゲ FORME: 
+Record
+S "model_name" "Mikaruge_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.80 0.00 1.50
+#
+# PID: 442 -- NAME: フカマル FORME: 
+Record
+S "model_name" "Fukamaru_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.80 0.00 0.70
+#
+# PID: 443 -- NAME: ガバイト FORME: 
+Record
+S "model_name" "Gabite_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.72 0.00 1.40
+#
+# PID: 444 -- NAME: ガブリアス FORME: 
+Record
+S "model_name" "Gaburias_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.67 0.00 1.90
+#
+# PID: 445 -- NAME: ゴンベ FORME: 
+Record
+S "model_name" "Gonbe_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.90 0.00 0.60
+#
+# PID: 446 -- NAME: リオル FORME: 
+Record
+S "model_name" "Riolu_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.80 0.00 0.70
+#
+# PID: 447 -- NAME: ルカリオ FORME: 
+Record
+S "model_name" "Lucario_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.80 0.00 1.20
+#
+# PID: 448 -- NAME: ヒポポタス FORME: 
+Record
+S "model_name" "Hippopotas_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.80 0.00 0.80
+#
+# PID: 449 -- NAME: カバルドン FORME: 
+Record
+S "model_name" "Kabaldon_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.67 0.00 1.60
+#
+# PID: 450 -- NAME: スコルピ FORME: 
+Record
+S "model_name" "Scorupi_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.80 1.50 0.70
+#
+# PID: 451 -- NAME: ドラピオン FORME: 
+Record
+S "model_name" "Dorapion_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.74 3.10 1.30
+#
+# PID: 452 -- NAME: グレッグル FORME: 
+Record
+S "model_name" "Gureggru_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.95 0.00 0.70
+#
+# PID: 453 -- NAME: ドクロッグ FORME: 
+Record
+S "model_name" "Dokurog_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.74 2.10 1.30
+#
+# PID: 454 -- NAME: マスキッパ FORME: 
+Record
+S "model_name" "Muskippa_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.72 0.00 1.60
+#
+# PID: 455 -- NAME: ケイコウオ FORME: 
+Record
+S "model_name" "Keikouo_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.20 0.00 0.40
+#
+# PID: 456 -- NAME: ネオラント FORME: 
+Record
+S "model_name" "Neolant_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.76 0.00 1.20
+#
+# PID: 457 -- NAME: タマンタ FORME: 
+Record
+S "model_name" "Tamanta_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.80 0.00 0.80
+#
+# PID: 458 -- NAME: ユキカブリ FORME: 
+Record
+S "model_name" "Yukikaburi_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.80 0.00 1.00
+#
+# PID: 459 -- NAME: ユキノオー FORME: 
+Record
+S "model_name" "Yukinooh_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.67 0.00 2.20
+#
+# PID: 460 -- NAME: マニューラ FORME: 
+Record
+S "model_name" "Manyula_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.78 0.00 1.10
+#
+# PID: 461 -- NAME: ジバコイル FORME: 
+Record
+S "model_name" "Jibacoil_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.70 2.80 1.80
+#
+# PID: 462 -- NAME: ベロベルト FORME: 
+Record
+S "model_name" "Berobelt_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.68 0.00 1.70
+#
+# PID: 463 -- NAME: ドサイドン FORME: 
+Record
+S "model_name" "Dosidon_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.68 0.00 2.40
+#
+# PID: 464 -- NAME: モジャンボ FORME: 
+Record
+S "model_name" "Mojumbo_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.67 3.50 2.00
+#
+# PID: 465 -- NAME: エレキブル FORME: 
+Record
+S "model_name" "Elekible_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.68 0.00 1.60
+#
+# PID: 466 -- NAME: ブーバーン FORME: 
+Record
+S "model_name" "Booburn_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.69 0.00 1.60
+#
+# PID: 467 -- NAME: トゲキッス FORME: 
+Record
+S "model_name" "Togekiss_ctr"
+I "evo_pattern" 7
+F "ar_scale" 0.70 0.00 1.10
+#
+# PID: 468 -- NAME: メガヤンマ FORME: 
+Record
+S "model_name" "Megayanma_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.68 0.00 1.30
+#
+# PID: 469 -- NAME: リーフィア FORME: 
+Record
+S "model_name" "Leafia_ctr"
+I "evo_pattern" 22
+F "ar_scale" 0.80 0.00 0.80
+#
+# PID: 470 -- NAME: グレイシア FORME: 
+Record
+S "model_name" "Glacia_ctr"
+I "evo_pattern" 22
+F "ar_scale" 0.90 1.40 0.70
+#
+# PID: 471 -- NAME: グライオン FORME: 
+Record
+S "model_name" "Glion_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.67 0.00 2.00
+#
+# PID: 472 -- NAME: マンムー FORME: 
+Record
+S "model_name" "Mammoo_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.63 0.00 2.50
+#
+# PID: 473 -- NAME: ポリゴンＺ FORME: 
+Record
+S "model_name" "PorygonZ_ctr"
+I "evo_pattern" 7
+F "ar_scale" 0.85 0.00 0.90
+#
+# PID: 474 -- NAME: エルレイド FORME: 
+Record
+S "model_name" "Erureido_ctr"
+I "evo_pattern" 24
+F "ar_scale" 0.70 0.00 1.60
+#
+# PID: 475 -- NAME: ダイノーズ FORME: 
+Record
+S "model_name" "Dainose_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.80 0.00 2.00
+#
+# PID: 476 -- NAME: ヨノワール FORME: 
+Record
+S "model_name" "Yonoir_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.66 0.00 2.20
+#
+# PID: 477 -- NAME: ユキメノコ FORME: 
+Record
+S "model_name" "Yukimenoko_ctr"
+I "evo_pattern" 16
+F "ar_scale" 0.74 0.00 1.50
+#
+# PID: 478 -- NAME: ロトム FORME: normal
+Record
+S "model_name" "Rotom_ctr"
+I "evo_pattern" 27
+F "ar_scale" 1.45 0.00 0.40
+#
+# PID: 479 -- NAME: ユクシー FORME: 
+Record
+S "model_name" "Yuxie_ctr"
+I "evo_pattern" 0
+F "ar_scale" 1.45 0.60 0.60
+#
+# PID: 480 -- NAME: エムリット FORME: 
+Record
+S "model_name" "Emrit_ctr"
+I "evo_pattern" 0
+F "ar_scale" 1.45 0.60 0.60
+#
+# PID: 481 -- NAME: アグノム FORME: 
+Record
+S "model_name" "Agnome_ctr"
+I "evo_pattern" 0
+F "ar_scale" 1.45 0.60 0.60
+#
+# PID: 482 -- NAME: ディアルガ FORME: 
+Record
+S "model_name" "Dialga_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.50 7.00 5.40
+#
+# PID: 483 -- NAME: パルキア FORME: 
+Record
+S "model_name" "Palkia_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.56 6.30 3.60
+#
+# PID: 484 -- NAME: ヒードラン FORME: 
+Record
+S "model_name" "Heatran_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.69 4.70 1.70
+#
+# PID: 485 -- NAME: レジギガス FORME: 
+Record
+S "model_name" "Regigigas_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.63 6.10 3.50
+#
+# PID: 486 -- NAME: ギラティナ FORME: another
+Record
+S "model_name" "Giratina_ctr"
+I "evo_pattern" 31
+F "ar_scale" 0.65 6.80 4.20
+#
+# PID: 487 -- NAME: クレセリア FORME: 
+Record
+S "model_name" "Cresselia_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.70 0.00 2.10
+#
+# PID: 488 -- NAME: フィオネ FORME: 
+Record
+S "model_name" "Phione_ctr"
+I "evo_pattern" 0
+F "ar_scale" 1.20 0.00 0.40
+#
+# PID: 489 -- NAME: マナフィ FORME: 
+Record
+S "model_name" "Manaphy_ctr"
+I "evo_pattern" 0
+F "ar_scale" 1.35 0.80 0.30
+#
+# PID: 490 -- NAME: ダークライ FORME: 
+Record
+S "model_name" "Darkrai_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.70 2.40 1.60
+#
+# PID: 491 -- NAME: シェイミ FORME: land
+Record
+S "model_name" "Shaymin_ctr"
+I "evo_pattern" 32
+F "ar_scale" 1.45 0.00 0.20
+#
+# PID: 492 -- NAME: アルセウス FORME: normal
+Record
+S "model_name" "Arceus_ctr"
+I "evo_pattern" 33
+F "ar_scale" 0.60 0.00 3.20
+#
+# PID: 493 -- NAME: ビクティニ FORME: 
+Record
+S "model_name" "Victini_ctr"
+I "evo_pattern" 0
+F "ar_scale" 1.35 0.00 0.40
+#
+# PID: 494 -- NAME: ツタージャ FORME: 
+Record
+S "model_name" "Tsutarja_ctr"
+I "evo_pattern" 2
+F "ar_scale" 1.00 0.00 0.60
+#
+# PID: 495 -- NAME: ジャノビー FORME: 
+Record
+S "model_name" "Janovy_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.90 0.00 0.80
+#
+# PID: 496 -- NAME: ジャローダ FORME: 
+Record
+S "model_name" "Jalorda_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.85 2.00 1.00
+#
+# PID: 497 -- NAME: ポカブ FORME: 
+Record
+S "model_name" "Pokabu_ctr"
+I "evo_pattern" 2
+F "ar_scale" 1.10 0.00 0.50
+#
+# PID: 498 -- NAME: チャオブー FORME: 
+Record
+S "model_name" "Chaoboo_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.80 1.40 1.00
+#
+# PID: 499 -- NAME: エンブオー FORME: 
+Record
+S "model_name" "Enbuoh_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.72 0.00 1.60
+#
+# PID: 500 -- NAME: ミジュマル FORME: 
+Record
+S "model_name" "Mijumaru_ctr"
+I "evo_pattern" 2
+F "ar_scale" 1.10 0.00 0.50
+#
+# PID: 501 -- NAME: フタチマル FORME: 
+Record
+S "model_name" "Futachimaru_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.95 0.00 0.80
+#
+# PID: 502 -- NAME: ダイケンキ FORME: 
+Record
+S "model_name" "daikenki_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.80 0.00 1.50
+#
+# PID: 503 -- NAME: ミネズミ FORME: 
+Record
+S "model_name" "Minezumi_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.07 0.00 0.50
+#
+# PID: 504 -- NAME: ミルホッグ FORME: 
+Record
+S "model_name" "Miruhog_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.77 0.00 1.10
+#
+# PID: 505 -- NAME: ヨーテリー FORME: 
+Record
+S "model_name" "yorterrie_ctr"
+I "evo_pattern" 2
+F "ar_scale" 1.10 0.00 0.40
+#
+# PID: 506 -- NAME: ハーデリア FORME: 
+Record
+S "model_name" "herderrie_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.70 0.00 0.90
+#
+# PID: 507 -- NAME: ムーランド FORME: 
+Record
+S "model_name" "Mooland_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.72 0.00 1.20
+#
+# PID: 508 -- NAME: チョロネコ FORME: 
+Record
+S "model_name" "Choroneko_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.35 0.00 0.30
+#
+# PID: 509 -- NAME: レパルダス FORME: 
+Record
+S "model_name" "Lepardas_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.74 0.00 1.50
+#
+# PID: 510 -- NAME: ヤナップ FORME: 
+Record
+S "model_name" "Yanappu_ctr"
+I "evo_pattern" 3
+F "ar_scale" 1.00 0.00 0.60
+#
+# PID: 511 -- NAME: ヤナッキー FORME: 
+Record
+S "model_name" "Yanakkie_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.75 0.00 1.30
+#
+# PID: 512 -- NAME: バオップ FORME: 
+Record
+S "model_name" "baoppu_ctr"
+I "evo_pattern" 3
+F "ar_scale" 1.00 0.00 0.60
+#
+# PID: 513 -- NAME: バオッキー FORME: 
+Record
+S "model_name" "Baokkie_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.80 0.00 1.10
+#
+# PID: 514 -- NAME: ヒヤップ FORME: 
+Record
+S "model_name" "Hiyappu_ctr"
+I "evo_pattern" 3
+F "ar_scale" 1.00 0.00 0.60
+#
+# PID: 515 -- NAME: ヒヤッキー FORME: 
+Record
+S "model_name" "Hiyakkie_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.80 0.00 1.10
+#
+# PID: 516 -- NAME: ムンナ FORME: 
+Record
+S "model_name" "munna_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.95 0.00 1.00
+#
+# PID: 517 -- NAME: ムシャーナ FORME: 
+Record
+S "model_name" "musharna_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.80 0.00 1.50
+#
+# PID: 518 -- NAME: マメパト FORME: 
+Record
+S "model_name" "Mamepato_ctr"
+I "evo_pattern" 9
+F "ar_scale" 1.42 0.00 0.30
+#
+# PID: 519 -- NAME: ハトーボー FORME: 
+Record
+S "model_name" "Hatoboh_ctr"
+I "evo_pattern" 9
+F "ar_scale" 1.00 0.00 0.60
+#
+# PID: 520 -- NAME: ケンホロウ FORME: 
+Record
+S "model_name" "KenhallowM_ctr"
+I "evo_pattern" 9
+F "ar_scale" 0.70 1.50 1.20
+#
+# PID: 521 -- NAME: シママ FORME: 
+Record
+S "model_name" "Shimama_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.90 0.00 0.80
+#
+# PID: 522 -- NAME: ゼブライカ FORME: 
+Record
+S "model_name" "Zebraika_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.75 0.00 1.60
+#
+# PID: 523 -- NAME: ダンゴロ FORME: 
+Record
+S "model_name" "Dangoro_ctr"
+I "evo_pattern" 4
+F "ar_scale" 1.15 0.00 0.40
+#
+# PID: 524 -- NAME: ガントル FORME: 
+Record
+S "model_name" "Gantle_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.85 0.00 0.90
+#
+# PID: 525 -- NAME: ギガイアス FORME: 
+Record
+S "model_name" "Gigaiath_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.71 0.00 1.70
+#
+# PID: 526 -- NAME: コロモリ FORME: 
+Record
+S "model_name" "koromori_ctr"
+I "evo_pattern" 3
+F "ar_scale" 1.05 0.00 0.60
+#
+# PID: 527 -- NAME: ココロモリ FORME: 
+Record
+S "model_name" "Kokoromori_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.88 0.90 1.30
+#
+# PID: 528 -- NAME: モグリュー FORME: 
+Record
+S "model_name" "Mogurew_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.40 0.00 0.30
+#
+# PID: 529 -- NAME: ドリュウズ FORME: 
+Record
+S "model_name" "Doryuzu_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.02 0.00 0.60
+#
+# PID: 530 -- NAME: タブンネ FORME: 
+Record
+S "model_name" "tabunne_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.75 0.00 1.10
+#
+# PID: 531 -- NAME: ドッコラー FORME: 
+Record
+S "model_name" "Dokkorer_ctr"
+I "evo_pattern" 4
+F "ar_scale" 1.00 0.00 0.60
+#
+# PID: 532 -- NAME: ドテッコツ FORME: 
+Record
+S "model_name" "Dotekkotsu_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.75 0.00 1.20
+#
+# PID: 533 -- NAME: ローブシン FORME: 
+Record
+S "model_name" "Roubushin_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.70 0.00 1.40
+#
+# PID: 534 -- NAME: オタマロ FORME: 
+Record
+S "model_name" "Otamaro_ctr"
+I "evo_pattern" 2
+F "ar_scale" 1.08 0.00 0.50
+#
+# PID: 535 -- NAME: ガマガル FORME: 
+Record
+S "model_name" "Gamagaru_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.95 0.00 0.80
+#
+# PID: 536 -- NAME: ガマゲロゲ FORME: 
+Record
+S "model_name" "Gamageroge_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.75 0.00 1.50
+#
+# PID: 537 -- NAME: ナゲキ FORME: 
+Record
+S "model_name" "Nageki_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.67 0.00 1.30
+#
+# PID: 538 -- NAME: ダゲキ FORME: 
+Record
+S "model_name" "Dageki_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.76 1.50 1.30
+#
+# PID: 539 -- NAME: クルミル FORME: 
+Record
+S "model_name" "Kurumiru_ctr"
+I "evo_pattern" 4
+F "ar_scale" 1.50 0.00 0.30
+#
+# PID: 540 -- NAME: クルマユ FORME: 
+Record
+S "model_name" "Kurumayu_ctr"
+I "evo_pattern" 4
+F "ar_scale" 1.10 0.00 0.50
+#
+# PID: 541 -- NAME: ハハコモリ FORME: 
+Record
+S "model_name" "Hahakomori_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.75 0.00 1.20
+#
+# PID: 542 -- NAME: フシデ FORME: 
+Record
+S "model_name" "Fushide_ctr"
+I "evo_pattern" 2
+F "ar_scale" 1.25 0.00 0.40
+#
+# PID: 543 -- NAME: ホイーガ FORME: 
+Record
+S "model_name" "wheega_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.75 0.00 1.20
+#
+# PID: 544 -- NAME: ペンドラー FORME: 
+Record
+S "model_name" "Pendror_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.60 0.00 2.20
+#
+# PID: 545 -- NAME: モンメン FORME: 
+Record
+S "model_name" "Monmen_ctr"
+I "evo_pattern" 3
+F "ar_scale" 1.50 0.00 0.50
+#
+# PID: 546 -- NAME: エルフーン FORME: 
+Record
+S "model_name" "Elfuun_ctr"
+I "evo_pattern" 3
+F "ar_scale" 1.00 0.00 0.70
+#
+# PID: 547 -- NAME: チュリネ FORME: 
+Record
+S "model_name" "churine_ctr"
+I "evo_pattern" 3
+F "ar_scale" 1.10 0.00 0.50
+#
+# PID: 548 -- NAME: ドレディア FORME: 
+Record
+S "model_name" "Dredear_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.80 0.00 1.10
+#
+# PID: 549 -- NAME: バスラオ FORME: black
+Record
+S "model_name" "BassraoBlack_ctr"
+I "evo_pattern" 10
+F "ar_scale" 0.80 0.00 0.80
+#
+# PID: 550 -- NAME: メグロコ FORME: 
+Record
+S "model_name" "meguroco_ctr"
+I "evo_pattern" 2
+F "ar_scale" 1.10 0.00 0.30
+#
+# PID: 551 -- NAME: ワルビル FORME: 
+Record
+S "model_name" "waruvile_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.80 0.00 1.00
+#
+# PID: 552 -- NAME: ワルビアル FORME: 
+Record
+S "model_name" "waruvial_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.70 0.00 1.50
+#
+# PID: 553 -- NAME: ダルマッカ FORME: 
+Record
+S "model_name" "Darumakka_ctr"
+I "evo_pattern" 12
+F "ar_scale" 1.00 0.00 0.80
+#
+# PID: 554 -- NAME: ヒヒダルマ FORME: action
+Record
+S "model_name" "HihidarumaNormal_ctr"
+I "evo_pattern" 12
+F "ar_scale" 0.70 2.00 1.30
+#
+# PID: 555 -- NAME: マラカッチ FORME: 
+Record
+S "model_name" "Maracacchi_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.80 0.00 1.00
+#
+# PID: 556 -- NAME: イシズマイ FORME: 
+Record
+S "model_name" "Ishizumai_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.50 0.00 0.30
+#
+# PID: 557 -- NAME: イワパレス FORME: 
+Record
+S "model_name" "Iwapalace_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.70 0.00 1.50
+#
+# PID: 558 -- NAME: ズルッグ FORME: 
+Record
+S "model_name" "Zuruggu_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.00 0.00 0.60
+#
+# PID: 559 -- NAME: ズルズキン FORME: 
+Record
+S "model_name" "Zuruzukin_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.76 0.00 1.10
+#
+# PID: 560 -- NAME: シンボラー FORME: 
+Record
+S "model_name" "Symboler_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.72 0.00 1.50
+#
+# PID: 561 -- NAME: デスマス FORME: 
+Record
+S "model_name" "Desumasu_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.10 0.00 0.50
+#
+# PID: 562 -- NAME: デスカーン FORME: 
+Record
+S "model_name" "Desukarn_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.70 1.90 2.00
+#
+# PID: 563 -- NAME: プロトーガ FORME: 
+Record
+S "model_name" "Protoga_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.90 0.00 0.20
+#
+# PID: 564 -- NAME: アバゴーラ FORME: 
+Record
+S "model_name" "Abagoura_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.74 0.00 1.20
+#
+# PID: 565 -- NAME: アーケン FORME: 
+Record
+S "model_name" "archen_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.10 0.00 0.50
+#
+# PID: 566 -- NAME: アーケオス FORME: 
+Record
+S "model_name" "Archeos_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.72 0.00 1.40
+#
+# PID: 567 -- NAME: ヤブクロン FORME: 
+Record
+S "model_name" "Yabukuron_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.00 0.00 0.60
+#
+# PID: 568 -- NAME: ダストダス FORME: 
+Record
+S "model_name" "Dustdus_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.66 2.75 1.90
+#
+# PID: 569 -- NAME: ゾロア FORME: 
+Record
+S "model_name" "Zorua_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.94 0.00 0.70
+#
+# PID: 570 -- NAME: ゾロアーク FORME: 
+Record
+S "model_name" "Zoroark_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.70 2.10 1.30
+#
+# PID: 571 -- NAME: チラーミィ FORME: 
+Record
+S "model_name" "Chillarmy_ctr"
+I "evo_pattern" 3
+F "ar_scale" 1.20 0.00 0.40
+#
+# PID: 572 -- NAME: チラチーノ FORME: 
+Record
+S "model_name" "Chilaccino_ctr"
+I "evo_pattern" 3
+F "ar_scale" 1.20 0.00 0.50
+#
+# PID: 573 -- NAME: ゴチム FORME: 
+Record
+S "model_name" "Gothimu_ctr"
+I "evo_pattern" 2
+F "ar_scale" 1.20 0.00 0.40
+#
+# PID: 574 -- NAME: ゴチミル FORME: 
+Record
+S "model_name" "Gothimiru_ctr"
+I "evo_pattern" 2
+F "ar_scale" 1.00 0.00 0.70
+#
+# PID: 575 -- NAME: ゴチルゼル FORME: 
+Record
+S "model_name" "Gothiruselle_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.70 0.00 1.50
+#
+# PID: 576 -- NAME: ユニラン FORME: 
+Record
+S "model_name" "Uniran_ctr"
+I "evo_pattern" 2
+F "ar_scale" 1.50 0.00 0.50
+#
+# PID: 577 -- NAME: ダブラン FORME: 
+Record
+S "model_name" "Doublan_ctr"
+I "evo_pattern" 2
+F "ar_scale" 1.00 0.00 0.90
+#
+# PID: 578 -- NAME: ランクルス FORME: 
+Record
+S "model_name" "Lanculus_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.80 0.00 1.30
+#
+# PID: 579 -- NAME: コアルヒー FORME: 
+Record
+S "model_name" "Koaruhie_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.13 0.00 0.50
+#
+# PID: 580 -- NAME: スワンナ FORME: 
+Record
+S "model_name" "Swanna_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.75 0.00 1.30
+#
+# PID: 581 -- NAME: バニプッチ FORME: 
+Record
+S "model_name" "Vanipeti_ctr"
+I "evo_pattern" 2
+F "ar_scale" 1.15 0.00 0.50
+#
+# PID: 582 -- NAME: バニリッチ FORME: 
+Record
+S "model_name" "Vanirich_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.77 0.00 1.30
+#
+# PID: 583 -- NAME: バイバニラ FORME: 
+Record
+S "model_name" "Baivanilla_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.75 0.00 1.30
+#
+# PID: 584 -- NAME: シキジカ FORME: spring
+Record
+S "model_name" "ShikijikaSpring_ctr"
+I "evo_pattern" 8
+F "ar_scale" 1.00 0.00 0.60
+#
+# PID: 585 -- NAME: メブキジカ FORME: spring
+Record
+S "model_name" "MebukijikaSpring_ctr"
+I "evo_pattern" 8
+F "ar_scale" 0.70 0.00 1.90
+#
+# PID: 586 -- NAME: エモンガ FORME: 
+Record
+S "model_name" "Emonga_ctr"
+I "evo_pattern" 0
+F "ar_scale" 1.15 0.00 0.40
+#
+# PID: 587 -- NAME: カブルモ FORME: 
+Record
+S "model_name" "kaburumo_ctr"
+I "evo_pattern" 3
+F "ar_scale" 1.15 0.00 0.50
+#
+# PID: 588 -- NAME: シュバルゴ FORME: 
+Record
+S "model_name" "Chevargo_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.80 0.00 1.20
+#
+# PID: 589 -- NAME: タマゲタケ FORME: 
+Record
+S "model_name" "Tamagetake_ctr"
+I "evo_pattern" 1
+F "ar_scale" 2.00 0.00 0.20
+#
+# PID: 590 -- NAME: モロバレル FORME: 
+Record
+S "model_name" "Morobareru_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.00 0.00 0.60
+#
+# PID: 591 -- NAME: プルリル FORME: male
+Record
+S "model_name" "pururillM_ctr"
+I "evo_pattern" 13
+F "ar_scale" 0.74 0.00 1.20
+#
+# PID: 592 -- NAME: ブルンゲル FORME: 
+Record
+S "model_name" "BurungelM_ctr"
+I "evo_pattern" 13
+F "ar_scale" 0.62 0.00 2.50
+#
+# PID: 593 -- NAME: ママンボウ FORME: 
+Record
+S "model_name" "mamanbou_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.75 0.00 1.20
+#
+# PID: 594 -- NAME: バチュル FORME: 
+Record
+S "model_name" "Bachuru_ctr"
+I "evo_pattern" 1
+F "ar_scale" 3.50 0.00 0.10
+#
+# PID: 595 -- NAME: デンチュラ FORME: 
+Record
+S "model_name" "Dentula_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.95 0.00 0.80
+#
+# PID: 596 -- NAME: テッシード FORME: 
+Record
+S "model_name" "Teseed_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.00 0.00 0.60
+#
+# PID: 597 -- NAME: ナットレイ FORME: 
+Record
+S "model_name" "Nutrey_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.80 3.75 1.20
+#
+# PID: 598 -- NAME: ギアル FORME: 
+Record
+S "model_name" "Giaru_ctr"
+I "evo_pattern" 2
+F "ar_scale" 1.20 0.00 0.60
+#
+# PID: 599 -- NAME: ギギアル FORME: 
+Record
+S "model_name" "Gigiaru_ctr"
+I "evo_pattern" 2
+F "ar_scale" 1.20 0.00 0.70
+#
+# PID: 600 -- NAME: ギギギアル FORME: 
+Record
+S "model_name" "Gigigiaru_ctr"
+I "evo_pattern" 2
+F "ar_scale" 1.20 0.00 0.70
+#
+# PID: 601 -- NAME: シビシラス FORME: 
+Record
+S "model_name" "shibisirasu_ctr"
+I "evo_pattern" 4
+F "ar_scale" 2.00 0.00 0.30
+#
+# PID: 602 -- NAME: シビビール FORME: 
+Record
+S "model_name" "shibibeel_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.75 0.90 0.80
+#
+# PID: 603 -- NAME: シビルドン FORME: 
+Record
+S "model_name" "shibirudon_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.66 1.55 0.90
+#
+# PID: 604 -- NAME: リグレー FORME: 
+Record
+S "model_name" "Ligray_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.10 0.00 0.60
+#
+# PID: 605 -- NAME: オーベム FORME: 
+Record
+S "model_name" "Ohbem_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.80 0.00 1.20
+#
+# PID: 606 -- NAME: ヒトモシ FORME: 
+Record
+S "model_name" "HitomoshiA_ctr"
+I "evo_pattern" 4
+F "ar_scale" 1.60 0.00 0.40
+#
+# PID: 607 -- NAME: ランプラー FORME: 
+Record
+S "model_name" "Lampler_ctr"
+I "evo_pattern" 4
+F "ar_scale" 1.15 0.00 0.80
+#
+# PID: 608 -- NAME: シャンデラ FORME: 
+Record
+S "model_name" "Chandela_ctr"
+I "evo_pattern" 4
+F "ar_scale" 0.80 2.50 2.50
+#
+# PID: 609 -- NAME: キバゴ FORME: 
+Record
+S "model_name" "Kibago_ctr"
+I "evo_pattern" 2
+F "ar_scale" 1.00 0.00 0.60
+#
+# PID: 610 -- NAME: オノンド FORME: 
+Record
+S "model_name" "Onondo_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.80 0.00 1.00
+#
+# PID: 611 -- NAME: オノノクス FORME: 
+Record
+S "model_name" "Ononokus_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.70 0.00 1.50
+#
+# PID: 612 -- NAME: クマシュン FORME: 
+Record
+S "model_name" "kumasyun_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.15 0.00 0.50
+#
+# PID: 613 -- NAME: ツンベアー FORME: 
+Record
+S "model_name" "tunbear_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.60 0.00 2.60
+#
+# PID: 614 -- NAME: フリージオ FORME: 
+Record
+S "model_name" "Freegeo_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.77 0.00 1.40
+#
+# PID: 615 -- NAME: チョボマキ FORME: 
+Record
+S "model_name" "Chobomaki_ctr"
+I "evo_pattern" 3
+F "ar_scale" 1.20 0.00 0.40
+#
+# PID: 616 -- NAME: アギルダー FORME: 
+Record
+S "model_name" "Agilder_ctr"
+I "evo_pattern" 3
+F "ar_scale" 0.95 0.00 0.80
+#
+# PID: 617 -- NAME: マッギョ FORME: 
+Record
+S "model_name" "Maggyo_ctr"
+I "evo_pattern" 0
+F "ar_scale" 1.00 0.00 0.20
+#
+# PID: 618 -- NAME: コジョフー FORME: 
+Record
+S "model_name" "kojofu_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.90 0.00 0.90
+#
+# PID: 619 -- NAME: コジョンド FORME: 
+Record
+S "model_name" "Kojondo_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.77 0.00 1.40
+#
+# PID: 620 -- NAME: クリムガン FORME: 
+Record
+S "model_name" "Crimgan_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.72 0.00 1.30
+#
+# PID: 621 -- NAME: ゴビット FORME: 
+Record
+S "model_name" "Gobit_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.80 0.00 1.00
+#
+# PID: 622 -- NAME: ゴルーグ FORME: 
+Record
+S "model_name" "Goloog_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.60 0.00 2.80
+#
+# PID: 623 -- NAME: コマタナ FORME: 
+Record
+S "model_name" "Komatana_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.15 0.00 0.50
+#
+# PID: 624 -- NAME: キリキザン FORME: 
+Record
+S "model_name" "Kirikizan_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.72 0.00 1.60
+#
+# PID: 625 -- NAME: バッフロン FORME: 
+Record
+S "model_name" "Buffron_crt"
+I "evo_pattern" 0
+F "ar_scale" 0.72 0.00 1.60
+#
+# PID: 626 -- NAME: ワシボン FORME: 
+Record
+S "model_name" "Washibon_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.10 0.00 0.50
+#
+# PID: 627 -- NAME: ウォーグル FORME: 
+Record
+S "model_name" "Warrgle_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.74 0.00 2.80
+#
+# PID: 628 -- NAME: バルチャイ FORME: 
+Record
+S "model_name" "valchai_ctr"
+I "evo_pattern" 1
+F "ar_scale" 1.15 0.00 0.50
+#
+# PID: 629 -- NAME: バルジーナ FORME: 
+Record
+S "model_name" "Vulgina_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.75 0.00 1.20
+#
+# PID: 630 -- NAME: クイタラン FORME: 
+Record
+S "model_name" "Kuitaran_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.75 1.50 1.20
+#
+# PID: 631 -- NAME: アイアント FORME: 
+Record
+S "model_name" "Aiant_ctr"
+I "evo_pattern" 0
+F "ar_scale" 1.20 0.00 0.30
+#
+# PID: 632 -- NAME: モノズ FORME: 
+Record
+S "model_name" "Monozu_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.95 0.00 0.80
+#
+# PID: 633 -- NAME: ジヘッド FORME: 
+Record
+S "model_name" "Dihead_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.70 0.00 1.40
+#
+# PID: 634 -- NAME: サザンドラ FORME: 
+Record
+S "model_name" "Sazandora_ctr"
+I "evo_pattern" 2
+F "ar_scale" 0.67 2.60 2.30
+#
+# PID: 635 -- NAME: メラルバ FORME: 
+Record
+S "model_name" "Merlarva_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.75 0.00 0.80
+#
+# PID: 636 -- NAME: ウルガモス FORME: 
+Record
+S "model_name" "Ulgamoth_ctr"
+I "evo_pattern" 1
+F "ar_scale" 0.72 1.70 1.60
+#
+# PID: 637 -- NAME: コバルオン FORME: 
+Record
+S "model_name" "Cobalon_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.63 0.00 2.20
+#
+# PID: 638 -- NAME: テラキオン FORME: 
+Record
+S "model_name" "Terrakion_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.63 0.00 1.90
+#
+# PID: 639 -- NAME: ビリジオン FORME: 
+Record
+S "model_name" "Virizion_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.63 0.00 2.00
+#
+# PID: 640 -- NAME: トルネロス FORME: 
+Record
+S "model_name" "tornelos_ctr"
+I "evo_pattern" 35
+F "ar_scale" 0.67 2.00 1.50
+#
+# PID: 641 -- NAME: ボルトロス FORME: 
+Record
+S "model_name" "Voltolos_ctr"
+I "evo_pattern" 36
+F "ar_scale" 0.67 2.00 1.50
+#
+# PID: 642 -- NAME: レシラム FORME: 
+Record
+S "model_name" "Reshiram_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.60 4.50 3.20
+#
+# PID: 643 -- NAME: ゼクロム FORME: 
+Record
+S "model_name" "Zekrom_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.60 4.80 2.90
+#
+# PID: 644 -- NAME: ランドロス FORME: 
+Record
+S "model_name" "Landlos_ctr"
+I "evo_pattern" 37
+F "ar_scale" 0.67 2.00 1.50
+#
+# PID: 645 -- NAME: キュレム FORME: a
+Record
+S "model_name" "Kyurem_ctr"
+I "evo_pattern" 38
+F "ar_scale" 0.56 0.00 1.80
+#
+# PID: 646 -- NAME: ケルディオ FORME: 
+Record
+S "model_name" "Keldeo_ctr"
+I "evo_pattern" 39
+F "ar_scale" 0.70 1.50 1.40
+#
+# PID: 647 -- NAME: メロエッタ FORME: voice
+Record
+S "model_name" "meloettaV_ctr"
+I "evo_pattern" 11
+F "ar_scale" 1.00 0.00 0.60
+#
+# PID: 648 -- NAME: ゲノセクト FORME: normal
+Record
+S "model_name" "Genesect_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.67 0.00 1.50
+#
+# PID: 649 -- NAME: デオキシス FORME: attack
+Record
+S "model_name" "DeoxysAtt_ctr"
+I "evo_pattern" 28
+F "ar_scale" 0.60 2.10 1.70
+#
+# PID: 650 -- NAME: デオキシス FORME: defence
+Record
+S "model_name" "DeoxysDef_ctr"
+I "evo_pattern" 28
+F "ar_scale" 0.60 2.20 1.70
+#
+# PID: 651 -- NAME: デオキシス FORME: speed
+Record
+S "model_name" "DeoxysSp_ctr"
+I "evo_pattern" 28
+F "ar_scale" 0.60 2.00 1.70
+#
+# PID: 652 -- NAME: ミノマダム FORME: jimen
+Record
+S "model_name" "MinomadamJimen_ctr"
+I "evo_pattern" 25
+F "ar_scale" 1.20 0.00 0.60
+#
+# PID: 653 -- NAME: ミノマダム FORME: hagane
+Record
+S "model_name" "MinomadamHagane_ctr"
+I "evo_pattern" 25
+F "ar_scale" 1.20 0.00 0.60
+#
+# PID: 654 -- NAME: シェイミ FORME: sky
+Record
+S "model_name" "ShayminSky_ctr"
+I "evo_pattern" 32
+F "ar_scale" 1.20 0.00 0.40
+#
+# PID: 655 -- NAME: ギラティナ FORME: origin
+Record
+S "model_name" "GiratinaOrigin_ctr"
+I "evo_pattern" 31
+F "ar_scale" 0.65 6.80 4.20
+#
+# PID: 656 -- NAME: ロトム FORME: hot
+Record
+S "model_name" "RotomHot_ctr"
+I "evo_pattern" 27
+F "ar_scale" 1.45 0.00 0.40
+#
+# PID: 657 -- NAME: ロトム FORME: wash
+Record
+S "model_name" "RotomWash_ctr"
+I "evo_pattern" 27
+F "ar_scale" 1.45 0.00 0.40
+#
+# PID: 658 -- NAME: ロトム FORME: cold
+Record
+S "model_name" "RotomCold_ctr"
+I "evo_pattern" 27
+F "ar_scale" 1.45 0.00 0.40
+#
+# PID: 659 -- NAME: ロトム FORME: fan
+Record
+S "model_name" "RotomFan_ctr"
+I "evo_pattern" 27
+F "ar_scale" 1.45 0.00 0.40
+#
+# PID: 660 -- NAME: ロトム FORME: cut
+Record
+S "model_name" "RotomCut_ctr"
+I "evo_pattern" 27
+F "ar_scale" 1.45 0.00 0.40
+#
+# PID: 661 -- NAME: ポワルン FORME: sun
+Record
+S "model_name" "PowalenSun_ctr"
+I "evo_pattern" 26
+F "ar_scale" 1.20 0.00 0.50
+#
+# PID: 662 -- NAME: ポワルン FORME: rain
+Record
+S "model_name" "PowalenRain_ctr"
+I "evo_pattern" 26
+F "ar_scale" 1.20 0.00 0.50
+#
+# PID: 663 -- NAME: ポワルン FORME: snow
+Record
+S "model_name" "PowalenSnow_ctr"
+I "evo_pattern" 26
+F "ar_scale" 1.20 0.00 0.50
+#
+# PID: 664 -- NAME: ミノムッチ FORME: suna
+Record
+S "model_name" "MinomucchiSuna_ctr"
+I "evo_pattern" 25
+F "ar_scale" 1.50 0.00 0.60
+#
+# PID: 665 -- NAME: ミノムッチ FORME: gomi
+Record
+S "model_name" "MinomucchiGomi_ctr"
+I "evo_pattern" 25
+F "ar_scale" 1.50 0.00 0.60
+#
+# PID: 666 -- NAME: チェリム FORME: posi
+Record
+S "model_name" "CherrimPosi_ctr"
+I "evo_pattern" 29
+F "ar_scale" 1.10 0.00 0.50
+#
+# PID: 667 -- NAME: カラナクシ FORME: east
+Record
+S "model_name" "KaranakushiEast_ctr"
+I "evo_pattern" 30
+F "ar_scale" 1.45 0.00 0.30
+#
+# PID: 668 -- NAME: トリトドン FORME: east
+Record
+S "model_name" "TritodonEast_ctr"
+I "evo_pattern" 30
+F "ar_scale" 0.85 0.00 1.00
+#
+# PID: 669 -- NAME: アルセウス FORME: battle
+Record
+S "model_name" "ArceusBattle_ctr"
+I "evo_pattern" 33
+F "ar_scale" 0.60 0.00 3.20
+#
+# PID: 670 -- NAME: アルセウス FORME: hikou
+Record
+S "model_name" "ArceusHikou_ctr"
+I "evo_pattern" 33
+F "ar_scale" 0.60 0.00 3.20
+#
+# PID: 671 -- NAME: アルセウス FORME: poison
+Record
+S "model_name" "ArceusPoison_ctr"
+I "evo_pattern" 33
+F "ar_scale" 0.60 0.00 3.20
+#
+# PID: 672 -- NAME: アルセウス FORME: jimen
+Record
+S "model_name" "ArceusJimen_ctr"
+I "evo_pattern" 33
+F "ar_scale" 0.60 0.00 3.20
+#
+# PID: 673 -- NAME: アルセウス FORME: iwa
+Record
+S "model_name" "ArceusIwa_ctr"
+I "evo_pattern" 33
+F "ar_scale" 0.60 0.00 3.20
+#
+# PID: 674 -- NAME: アルセウス FORME: mushi
+Record
+S "model_name" "ArceusMushi_ctr"
+I "evo_pattern" 33
+F "ar_scale" 0.60 0.00 3.20
+#
+# PID: 675 -- NAME: アルセウス FORME: ghost
+Record
+S "model_name" "ArceusGhost_ctr"
+I "evo_pattern" 33
+F "ar_scale" 0.60 0.00 3.20
+#
+# PID: 676 -- NAME: アルセウス FORME: metal
+Record
+S "model_name" "ArceusMetal_ctr"
+I "evo_pattern" 33
+F "ar_scale" 0.60 0.00 3.20
+#
+# PID: 677 -- NAME: アルセウス FORME: fire
+Record
+S "model_name" "ArceusFire_ctr"
+I "evo_pattern" 33
+F "ar_scale" 0.60 0.00 3.20
+#
+# PID: 678 -- NAME: アルセウス FORME: water
+Record
+S "model_name" "ArceusWater_ctr"
+I "evo_pattern" 33
+F "ar_scale" 0.60 0.00 3.20
+#
+# PID: 679 -- NAME: アルセウス FORME: kusa
+Record
+S "model_name" "ArceusKusa_ctr"
+I "evo_pattern" 33
+F "ar_scale" 0.60 0.00 3.20
+#
+# PID: 680 -- NAME: アルセウス FORME: electric
+Record
+S "model_name" "ArceusElectric_ctr"
+I "evo_pattern" 33
+F "ar_scale" 0.60 0.00 3.20
+#
+# PID: 681 -- NAME: アルセウス FORME: esper
+Record
+S "model_name" "ArceusEsper_ctr"
+I "evo_pattern" 33
+F "ar_scale" 0.60 0.00 3.20
+#
+# PID: 682 -- NAME: アルセウス FORME: koori
+Record
+S "model_name" "ArceusKoori_ctr"
+I "evo_pattern" 33
+F "ar_scale" 0.60 0.00 3.20
+#
+# PID: 683 -- NAME: アルセウス FORME: dragon
+Record
+S "model_name" "ArceusDragon_ctr"
+I "evo_pattern" 33
+F "ar_scale" 0.60 0.00 3.20
+#
+# PID: 684 -- NAME: アルセウス FORME: aku
+Record
+S "model_name" "ArceusAku_ctr"
+I "evo_pattern" 33
+F "ar_scale" 0.60 0.00 3.20
+#
+# PID: 685 -- NAME: アンノーン FORME: unb
+Record
+S "model_name" "UnknownB_ctr"
+I "evo_pattern" 34
+F "ar_scale" 1.10 0.00 1.00
+#
+# PID: 686 -- NAME: アンノーン FORME: unc
+Record
+S "model_name" "UnknownC_ctr"
+I "evo_pattern" 34
+F "ar_scale" 1.10 0.00 1.00
+#
+# PID: 687 -- NAME: アンノーン FORME: und
+Record
+S "model_name" "UnknownD_ctr"
+I "evo_pattern" 34
+F "ar_scale" 1.10 0.00 1.00
+#
+# PID: 688 -- NAME: アンノーン FORME: une
+Record
+S "model_name" "UnknownE_ctr"
+I "evo_pattern" 34
+F "ar_scale" 1.10 0.00 0.80
+#
+# PID: 689 -- NAME: アンノーン FORME: unf
+Record
+S "model_name" "UnknownF_ctr"
+I "evo_pattern" 34
+F "ar_scale" 1.10 0.00 0.70
+#
+# PID: 690 -- NAME: アンノーン FORME: ung
+Record
+S "model_name" "UnknownG_ctr"
+I "evo_pattern" 34
+F "ar_scale" 1.10 0.00 0.80
+#
+# PID: 691 -- NAME: アンノーン FORME: unh
+Record
+S "model_name" "UnknownH_ctr"
+I "evo_pattern" 34
+F "ar_scale" 1.10 0.00 0.80
+#
+# PID: 692 -- NAME: アンノーン FORME: uni
+Record
+S "model_name" "UnknownI_ctr"
+I "evo_pattern" 34
+F "ar_scale" 1.10 0.00 0.90
+#
+# PID: 693 -- NAME: アンノーン FORME: unj
+Record
+S "model_name" "UnknownJ_ctr"
+I "evo_pattern" 34
+F "ar_scale" 1.10 0.00 0.70
+#
+# PID: 694 -- NAME: アンノーン FORME: unk
+Record
+S "model_name" "UnknownK_ctr"
+I "evo_pattern" 34
+F "ar_scale" 1.10 0.00 0.80
+#
+# PID: 695 -- NAME: アンノーン FORME: unl
+Record
+S "model_name" "UnknownL_ctr"
+I "evo_pattern" 34
+F "ar_scale" 1.10 0.00 0.70
+#
+# PID: 696 -- NAME: アンノーン FORME: unm
+Record
+S "model_name" "UnknownM_ctr"
+I "evo_pattern" 34
+F "ar_scale" 1.10 0.00 0.80
+#
+# PID: 697 -- NAME: アンノーン FORME: unn
+Record
+S "model_name" "UnknownN_ctr"
+I "evo_pattern" 34
+F "ar_scale" 1.10 0.00 0.80
+#
+# PID: 698 -- NAME: アンノーン FORME: uno
+Record
+S "model_name" "UnknownO_ctr"
+I "evo_pattern" 34
+F "ar_scale" 1.10 0.00 0.70
+#
+# PID: 699 -- NAME: アンノーン FORME: unp
+Record
+S "model_name" "UnknownP_ctr"
+I "evo_pattern" 34
+F "ar_scale" 1.10 0.00 0.70
+#
+# PID: 700 -- NAME: アンノーン FORME: unq
+Record
+S "model_name" "UnknownQ_ctr"
+I "evo_pattern" 34
+F "ar_scale" 1.10 0.00 0.70
+#
+# PID: 701 -- NAME: アンノーン FORME: unr
+Record
+S "model_name" "UnknownR_ctr"
+I "evo_pattern" 34
+F "ar_scale" 1.10 0.00 0.80
+#
+# PID: 702 -- NAME: アンノーン FORME: uns
+Record
+S "model_name" "UnknownS_ctr"
+I "evo_pattern" 34
+F "ar_scale" 1.10 0.00 0.80
+#
+# PID: 703 -- NAME: アンノーン FORME: unt
+Record
+S "model_name" "UnknownT_ctr"
+I "evo_pattern" 34
+F "ar_scale" 1.10 0.00 0.80
+#
+# PID: 704 -- NAME: アンノーン FORME: unu
+Record
+S "model_name" "UnknownU_ctr"
+I "evo_pattern" 34
+F "ar_scale" 1.10 0.00 0.80
+#
+# PID: 705 -- NAME: アンノーン FORME: unv
+Record
+S "model_name" "UnknownV_ctr"
+I "evo_pattern" 34
+F "ar_scale" 1.10 0.00 0.80
+#
+# PID: 706 -- NAME: アンノーン FORME: unw
+Record
+S "model_name" "UnknownW_ctr"
+I "evo_pattern" 34
+F "ar_scale" 1.10 0.00 0.80
+#
+# PID: 707 -- NAME: アンノーン FORME: unx
+Record
+S "model_name" "UnknownX_ctr"
+I "evo_pattern" 34
+F "ar_scale" 1.10 0.00 0.80
+#
+# PID: 708 -- NAME: アンノーン FORME: uny
+Record
+S "model_name" "UnknownY_ctr"
+I "evo_pattern" 34
+F "ar_scale" 1.10 0.00 0.70
+#
+# PID: 709 -- NAME: アンノーン FORME: unz
+Record
+S "model_name" "UnknownZ_ctr"
+I "evo_pattern" 34
+F "ar_scale" 1.10 0.00 1.00
+#
+# PID: 710 -- NAME: アンノーン FORME: exc
+Record
+S "model_name" "UnknownExc_ctr"
+I "evo_pattern" 34
+F "ar_scale" 1.10 0.00 1.00
+#
+# PID: 711 -- NAME: アンノーン FORME: que
+Record
+S "model_name" "UnknownQue_ctr"
+I "evo_pattern" 34
+F "ar_scale" 1.10 0.00 0.80
+#
+# PID: 712 -- NAME: バスラオ FORME: white
+Record
+S "model_name" "BassraoWhite_ctr"
+I "evo_pattern" 10
+F "ar_scale" 0.80 0.00 0.80
+#
+# PID: 713 -- NAME: ヒヒダルマ FORME: meditation
+Record
+S "model_name" "HihidarumaMeditation_ctr"
+I "evo_pattern" 12
+F "ar_scale" 0.70 0.00 1.00
+#
+# PID: 714 -- NAME: シキジカ FORME: summer
+Record
+S "model_name" "ShikijikaSummer_ctr"
+I "evo_pattern" 8
+F "ar_scale" 1.00 0.00 0.60
+#
+# PID: 715 -- NAME: シキジカ FORME: autumn
+Record
+S "model_name" "ShikijikaAutumn_ctr"
+I "evo_pattern" 8
+F "ar_scale" 1.00 0.00 0.60
+#
+# PID: 716 -- NAME: シキジカ FORME: winter
+Record
+S "model_name" "ShikijikaWinter_ctr"
+I "evo_pattern" 8
+F "ar_scale" 1.00 0.00 0.60
+#
+# PID: 717 -- NAME: メブキジカ FORME: summer
+Record
+S "model_name" "MebukijikaSummer_ctr"
+I "evo_pattern" 8
+F "ar_scale" 0.70 0.00 1.90
+#
+# PID: 718 -- NAME: メブキジカ FORME: autumn
+Record
+S "model_name" "MebukijikaAutumn_ctr"
+I "evo_pattern" 8
+F "ar_scale" 0.70 0.00 1.90
+#
+# PID: 719 -- NAME: メブキジカ FORME: winter
+Record
+S "model_name" "MebukijikaWinter_ctr"
+I "evo_pattern" 8
+F "ar_scale" 0.70 0.00 1.90
+#
+# PID: 720 -- NAME: メロエッタ FORME: step
+Record
+S "model_name" "meloettaS_ctr"
+I "evo_pattern" 11
+F "ar_scale" 1.00 0.00 0.60
+#
+# PID: 721 -- NAME: ゲノセクト FORME: aqua
+Record
+S "model_name" "bassraoA_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.67 0.00 1.50
+#
+# PID: 722 -- NAME: ゲノセクト FORME: inazuma
+Record
+S "model_name" "bassraoA_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.67 0.00 1.50
+#
+# PID: 723 -- NAME: ゲノセクト FORME: blaze
+Record
+S "model_name" "bassraoA_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.67 0.00 1.50
+#
+# PID: 724 -- NAME: ゲノセクト FORME: freeze
+Record
+S "model_name" "bassraoA_ctr"
+I "evo_pattern" 0
+F "ar_scale" 0.67 0.00 1.50
+#
+# PID: 725 -- NAME: ケンホロウ FORME: female
+Record
+S "model_name" "KenhallowF_ctr"
+I "evo_pattern" 9
+F "ar_scale" 0.70 1.50 1.20
+#
+# PID: 726 -- NAME: プルリル FORME: female
+Record
+S "model_name" "PururillF_ctr"
+I "evo_pattern" 13
+F "ar_scale" 0.74 0.00 1.20
+#
+# PID: 727 -- NAME: ブルンゲル FORME: female
+Record
+S "model_name" "BurungelF_ctr"
+I "evo_pattern" 13
+F "ar_scale" 0.62 0.00 2.50
+#
+# PID: 728 -- NAME: キュレム FORME: white
+Record
+S "model_name" "Whitekyurem_ctr"
+I "evo_pattern" 38
+F "ar_scale" 0.56 4.80 3.00
+#
+# PID: 729 -- NAME: キュレム FORME: black
+Record
+S "model_name" "Blackkyurem_ctr"
+I "evo_pattern" 38
+F "ar_scale" 0.56 5.20 3.30
+#
+# PID: 730 -- NAME: ケルディオ FORME: sword
+Record
+S "model_name" "Keldeokakugo_ctr"
+I "evo_pattern" 39
+F "ar_scale" 0.70 2.10 1.40
+#
+# PID: 731 -- NAME: トルネロス FORME: ar
+Record
+S "model_name" "TornelosRei_ctr"
+I "evo_pattern" 35
+F "ar_scale" 0.67 3.10 2.30
+#
+# PID: 732 -- NAME: ボルトロス FORME: ar
+Record
+S "model_name" "VoltolosRei_ctr"
+I "evo_pattern" 36
+F "ar_scale" 0.67 0.00 2.70
+#
+# PID: 733 -- NAME: ランドロス FORME: ar
+Record
+S "model_name" "LandlosRei_ctr"
+I "evo_pattern" 37
+F "ar_scale" 0.67 0.00 1.80
+#
+# PID: 734 -- NAME: バスラオ FORME: placeholder_0
+Record
+S "model_name" "BassraoBlack_ctr"
+I "evo_pattern" 10
+F "ar_scale" 0.80 0.00 1.00
+#
+# PID: 735 -- NAME: バスラオ FORME: placeholder_1
+Record
+S "model_name" "BassraoBlack_ctr"
+I "evo_pattern" 10
+F "ar_scale" 0.80 0.00 1.00
+#
+# PID: 736 -- NAME: バスラオ FORME: placeholder_2
+Record
+S "model_name" "BassraoBlack_ctr"
+I "evo_pattern" 10
+F "ar_scale" 0.80 0.00 1.00
+#
+# PID: 737 -- NAME: バスラオ FORME: placeholder_3
+Record
+S "model_name" "BassraoBlack_ctr"
+I "evo_pattern" 10
+F "ar_scale" 0.80 0.00 1.00

@@ -25,20 +25,23 @@ static int read_form_names_file(const char *path, unsigned char *buf, size_t buf
     *out_size = result;
     return 1;
 }
+/* Static buffers to avoid large stack allocations */
+static unsigned char s_form_names_buf[28 * P3D_FORM_LABELS_MAX];
+
 int p3dFormNamesLoad(P3DFormNames *names,const char *path){
-    unsigned char h[8], raw[28 * P3D_FORM_LABELS_MAX];
+    unsigned char h[8];
     P3DFormNames tmp={0};
     if(!names)return 0;
     names->ready=0;
     if(!path)return 0;
 
     size_t read_size;
-    if (!read_form_names_file(path, raw, sizeof(raw), &read_size)) {
+    if (!read_form_names_file(path, s_form_names_buf, sizeof(s_form_names_buf), &read_size)) {
         return 0;
     }
 
     if (read_size < 8) return 0;
-    memcpy(h, raw, 8);
+    memcpy(h, s_form_names_buf, 8);
     if (memcmp(h, "P3FN", 4) != 0 || rd16(h+4) != 1 ||
         rd16(h+6) > P3D_FORM_LABELS_MAX) return 0;
     tmp.count = rd16(h+6);
@@ -46,9 +49,9 @@ int p3dFormNamesLoad(P3DFormNames *names,const char *path){
         size_t offset = 8 + i * 28;
         if (offset + 28 > read_size) return 0;
         P3DFormLabel *e = &tmp.entries[i];
-        e->species = (uint16_t)rd16(raw + offset);
-        e->form = (uint16_t)rd16(raw + offset + 2);
-        memcpy(e->label, raw + offset + 4, P3D_FORM_NAME_BYTES);
+        e->species = (uint16_t)rd16(s_form_names_buf + offset);
+        e->form = (uint16_t)rd16(s_form_names_buf + offset + 2);
+        memcpy(e->label, s_form_names_buf + offset + 4, P3D_FORM_NAME_BYTES);
         if (e->species >= 649 || !e->form || e->label[0] == 0 ||
             !memchr(e->label, 0, P3D_FORM_NAME_BYTES)) return 0;
         for (unsigned j = 0; e->label[j]; j++)

@@ -1,0 +1,649 @@
+{
+  "source": "Owner-uploaded decrypted Pokédex 3D Pro CCI",
+  "romfs_file_count": 5564,
+  "selected_files": 101,
+  "selected_categories": {
+    "AR": 10,
+    "bg": 16,
+    "data_shared": 1,
+    "font": 4,
+    "gui": 16,
+    "scripts": 25,
+    "scripts_en": 25,
+    "system": 2,
+    "Config.txt": 1,
+    "save.icn": 1
+  },
+  "gui_resource_count": 16,
+  "source_scripts": 25,
+  "english_scripts": 25,
+  "gui_paths": [
+    "/gui/en/gui01.z5",
+    "/gui/en/gui02.z5",
+    "/gui/en/gui03.z5",
+    "/gui/en/gui04.z5",
+    "/gui/en/gui05.z5",
+    "/gui/en/gui06.z5",
+    "/gui/en/gui_title.z5",
+    "/gui/jp/gui01.z5",
+    "/gui/jp/gui02.z5",
+    "/gui/jp/gui03.z5",
+    "/gui/jp/gui04.z5",
+    "/gui/jp/gui05.z5",
+    "/gui/jp/gui06.z5",
+    "/gui/jp/gui_title.z5",
+    "/gui/gui_common.z5",
+    "/gui/gui_title.z5"
+  ],
+  "title_and_ui_sources_recovered": true,
+  "release_bitmaps_generated": false,
+  "final_original_touch_map_generated": false,
+  "note": "Native 3DS GUI C5 containers and FSB scripts are original sources, not DS-ready 256x192 page images. Do not relabel development UI as original.",
+  "errors": [],
+  "files": [
+    {
+      "romfs_path": "/AR/ar9999.z5",
+      "bytes": 732,
+      "sha256": "e06f8bf95a3d4212222b8d6fe8825c07943ec74778d8698e4490e4fc54ab413a",
+      "decoded_c5_bytes": 1824,
+      "decoded_c5_sha256": "a41a7dea7a4ace6abfc5ea144e1fd62accc030ee728fc127598cbdcc7cc567b9",
+      "decoded_c5_path": "decoded_c5/AR/ar9999.c5"
+    },
+    {
+      "romfs_path": "/AR/AR_ballA.z5",
+      "bytes": 7620,
+      "sha256": "30c89f28eaf1e61e882f753fb6f50aa56a9e02b4c4999b666f8ab0d8ed67596a",
+      "decoded_c5_bytes": 16324,
+      "decoded_c5_sha256": "f9861f04d1c214697561c80c5b4432b6cdfb0245cfaf1636708c282333e2468f",
+      "decoded_c5_path": "decoded_c5/AR/AR_ballA.c5"
+    },
+    {
+      "romfs_path": "/AR/AR_ballB.z5",
+      "bytes": 29476,
+      "sha256": "e2f43c5309a4da28feed33a08c158a890136c8edfa8b51379da5e06d2b79e578",
+      "decoded_c5_bytes": 168292,
+      "decoded_c5_sha256": "e8704f04602190f9ddf33e44640891ce7ae81e5bce9b411e3b9bdfa721e9f8e8",
+      "decoded_c5_path": "decoded_c5/AR/AR_ballB.c5"
+    },
+    {
+      "romfs_path": "/AR/AR_ballC.z5",
+      "bytes": 17112,
+      "sha256": "7fbfd94853668c7f9e0eae67136809a2edcaf8fafb9e6f721815f6f6a641d9d1",
+      "decoded_c5_bytes": 31676,
+      "decoded_c5_sha256": "911f429decbf9e45fe5cbdab8e66b664a39a3a175945d007e9cfb6e8a330c854",
+      "decoded_c5_path": "decoded_c5/AR/AR_ballC.c5"
+    },
+    {
+      "romfs_path": "/AR/AR_ballD.z5",
+      "bytes": 25060,
+      "sha256": "e4c2a5f3e543b42e441f193928513485c9a8315892b03ea44b325c1ea1f76cb0",
+      "decoded_c5_bytes": 59892,
+      "decoded_c5_sha256": "2ab58d7ae44e5fce67121729dbcc587476cf217b63c1dec99ec6c81d78e01cdf",
+      "decoded_c5_path": "decoded_c5/AR/AR_ballD.c5"
+    },
+    {
+      "romfs_path": "/AR/AR_StatusCheck.z5",
+      "bytes": 15800,
+      "sha256": "a7a8b05da4cb683894369e4ec604fea43092580264f332f442cc8c6fe33b17a8",
+      "decoded_c5_bytes": 51904,
+      "decoded_c5_sha256": "62c840cf16b57ce97a47e7d760dc33e4a441c9532ec928356c684ec7779164f5",
+      "decoded_c5_path": "decoded_c5/AR/AR_StatusCheck.c5"
+    },
+    {
+      "romfs_path": "/AR/AR_TypeCheck.z5",
+      "bytes": 105588,
+      "sha256": "a30dfcfd3f25d64b5cb63ef417ad0ffb614d8d3e6f0a7db416ae05de3fbfbc24",
+      "decoded_c5_bytes": 359728,
+      "decoded_c5_sha256": "95d212dbf0486d01b9fdc258af5315e91b24f82431b6da97bd7fbf76df351d97",
+      "decoded_c5_path": "decoded_c5/AR/AR_TypeCheck.c5"
+    },
+    {
+      "romfs_path": "/AR/copyright_photo",
+      "bytes": 6472,
+      "sha256": "86673566ac283a3a3a7c0d09b208404f25208912926a37966258b38f96ea8930"
+    },
+    {
+      "romfs_path": "/AR/EfAppearane_ctr.z5",
+      "bytes": 12768,
+      "sha256": "d0dc6efff048e390106ad30f71760a7b21945a2916e13e75485131f4d6b22c82",
+      "decoded_c5_bytes": 28396,
+      "decoded_c5_sha256": "d2b096b6794fc7385caa997202140ccb20671d6a0a4a523857002f1a7e3d9f9f",
+      "decoded_c5_path": "decoded_c5/AR/EfAppearane_ctr.c5"
+    },
+    {
+      "romfs_path": "/AR/floorA.z5",
+      "bytes": 1496,
+      "sha256": "e097d580bb49673a57684b757ed9754823d0f772e88552ba402cf9188eb5109a",
+      "decoded_c5_bytes": 3672,
+      "decoded_c5_sha256": "825e4f894a8dd7009df9186712d0092a809d0d5b9c920b5ce5a5f265d554716b",
+      "decoded_c5_path": "decoded_c5/AR/floorA.c5"
+    },
+    {
+      "romfs_path": "/bg/bg_blue.z5",
+      "bytes": 460300,
+      "sha256": "0bc87bb7603e45b79932503ece6faef0fe079a7cdd150dfd6750cb8062dbcb97",
+      "decoded_c5_bytes": 838888,
+      "decoded_c5_sha256": "f8659c6dd53e562ae765cd2531d2918f70d5fb84350e497c966a1af4e845e96f",
+      "decoded_c5_path": "decoded_c5/bg/bg_blue.c5"
+    },
+    {
+      "romfs_path": "/bg/bg_c.z5",
+      "bytes": 345044,
+      "sha256": "91040d879e449f53a0618e10ff0734e3dc2356b3b96ffed1f50baf74a04c9f5b",
+      "decoded_c5_bytes": 1106840,
+      "decoded_c5_sha256": "cd6f4399bedaa411982266212cfdcf289992b31ad8e71782eafaf25e9b8e0a6d",
+      "decoded_c5_path": "decoded_c5/bg/bg_c.c5"
+    },
+    {
+      "romfs_path": "/bg/bg_iron.z5",
+      "bytes": 166556,
+      "sha256": "4e8415c54ff9da84ceecec584ef50b0cccfcd614e55e4fb434ee5edc511c9e2a",
+      "decoded_c5_bytes": 684424,
+      "decoded_c5_sha256": "8ff4b5a8113d4353b1de4c7f92edee267e7f9bae46ad627bc111a667fdce8edf",
+      "decoded_c5_path": "decoded_c5/bg/bg_iron.c5"
+    },
+    {
+      "romfs_path": "/bg/bg_measure.z5",
+      "bytes": 350452,
+      "sha256": "c83009000dae2a8c34c6d35d5900552766e7f930f5a18fbddaf331b9dd736170",
+      "decoded_c5_bytes": 1181420,
+      "decoded_c5_sha256": "1311c171d596ff6aeeada30d40e539c8bce97a01984964ddba2792e0681e5503",
+      "decoded_c5_path": "decoded_c5/bg/bg_measure.c5"
+    },
+    {
+      "romfs_path": "/bg/bg_skycloud.z5",
+      "bytes": 486296,
+      "sha256": "2ce1b5432137e753efc0fa7ce0d095214528d855ec81dd1cc45e21b11478aa02",
+      "decoded_c5_bytes": 761188,
+      "decoded_c5_sha256": "95fdb73387481177060807217db36401b110734509ac291dd39d561bf15b544c",
+      "decoded_c5_path": "decoded_c5/bg/bg_skycloud.c5"
+    },
+    {
+      "romfs_path": "/bg/bg_universe.z5",
+      "bytes": 744116,
+      "sha256": "b2ba0d143feeb383a9f708a8ff5109fe757c96dc68a54edb36bc6f7f8282b706",
+      "decoded_c5_bytes": 1743476,
+      "decoded_c5_sha256": "03440cab6f7308bf2327b0bc3221d16e488d2f1163511d960ac7cf688c3946bc",
+      "decoded_c5_path": "decoded_c5/bg/bg_universe.c5"
+    },
+    {
+      "romfs_path": "/bg/bg_wallpaper.z5",
+      "bytes": 400,
+      "sha256": "d6892a97400ac57baf3f6bde395048ef9479e53488a888003e105ebb795fae55",
+      "decoded_c5_bytes": 552,
+      "decoded_c5_sha256": "04256e094bfb73341799fdadf0049c899b5fd3a89d5e792a8e298d03fe9c578d",
+      "decoded_c5_path": "decoded_c5/bg/bg_wallpaper.c5"
+    },
+    {
+      "romfs_path": "/bg/bg_water.z5",
+      "bytes": 192168,
+      "sha256": "cc3f589da8ab505b355442f48efe3a1c555e7fb6d587f14d53a096e664174589",
+      "decoded_c5_bytes": 423688,
+      "decoded_c5_sha256": "c1892a5bd675e50724f926c552f425d8a09e5ee12431e55e700e5891ba144ca8",
+      "decoded_c5_path": "decoded_c5/bg/bg_water.c5"
+    },
+    {
+      "romfs_path": "/bg/light_blue.a5",
+      "bytes": 17780,
+      "sha256": "358c3ecbff26bb8856d252a374486132996431bbd5ffa08709ba646824415e3b"
+    },
+    {
+      "romfs_path": "/bg/light_c.a5",
+      "bytes": 13325,
+      "sha256": "73eb627b54a63e02a4595b384b982306ac549d811004b2eb8beb93d3d6f933a3"
+    },
+    {
+      "romfs_path": "/bg/light_iron.a5",
+      "bytes": 13302,
+      "sha256": "28626ffbca51c7a6796385eb1c06adaddb8fe76172c19e292dd8940ce16d70f0"
+    },
+    {
+      "romfs_path": "/bg/light_measure.a5",
+      "bytes": 13325,
+      "sha256": "73eb627b54a63e02a4595b384b982306ac549d811004b2eb8beb93d3d6f933a3"
+    },
+    {
+      "romfs_path": "/bg/light_skycloud.a5",
+      "bytes": 13309,
+      "sha256": "a1a8963e7e1af176b45cce339f0f2d0588b3da37e059011b8715c3b9df2145bb"
+    },
+    {
+      "romfs_path": "/bg/light_universe.a5",
+      "bytes": 10191,
+      "sha256": "348dcdda2874f0455e50634255c21bb2198a4e56a396cbecd1c88d1783f77b3c"
+    },
+    {
+      "romfs_path": "/bg/light_wallpaper.a5",
+      "bytes": 13325,
+      "sha256": "73eb627b54a63e02a4595b384b982306ac549d811004b2eb8beb93d3d6f933a3"
+    },
+    {
+      "romfs_path": "/bg/light_water.a5",
+      "bytes": 29277,
+      "sha256": "771eeb36d9c11878eeebbd3bf5011ea4df379077d4abf9492fdeafa9f9b7395f"
+    },
+    {
+      "romfs_path": "/data_shared/pokemodeldata.txt",
+      "bytes": 99055,
+      "sha256": "181c42053c230079eff58af66d957a64ea0eff483d389b7c5c430e7bbf87ff41"
+    },
+    {
+      "romfs_path": "/font/font_eu.bcfna",
+      "bytes": 78684,
+      "sha256": "6db65c1dcd7c220e0cff4342efea9e5709a473f77113ec15294f7b419bdaf721"
+    },
+    {
+      "romfs_path": "/font/font_jp.bcfna",
+      "bytes": 231524,
+      "sha256": "7034cf5ea7bcd000fd6ba79d7fe09814c531e797bf729cea9fbf4994fd7c7351"
+    },
+    {
+      "romfs_path": "/font/sub.bcfna",
+      "bytes": 416672,
+      "sha256": "79802ecbca946b7b67ed239454458a3c7b065061ce2bebcb0fe9a0f082b81754"
+    },
+    {
+      "romfs_path": "/font/sub_eu.bcfna",
+      "bytes": 40620,
+      "sha256": "2e81f595d3adcf89e1576bf64acdb66682b3118ee415699266760fcd43d73fe6"
+    },
+    {
+      "romfs_path": "/gui/en/gui01.z5",
+      "bytes": 300264,
+      "sha256": "c8fae0a9621b457d989339c9d5d3ca648fc896058ef17e6810c75df7b914a0b2",
+      "decoded_c5_bytes": 1467780,
+      "decoded_c5_sha256": "55a4edb203e8a09ed71966079412dc23a8f49c5f862b27569445a5b74b9139b1",
+      "decoded_c5_path": "decoded_c5/gui/en/gui01.c5"
+    },
+    {
+      "romfs_path": "/gui/en/gui02.z5",
+      "bytes": 237252,
+      "sha256": "030a398490cef2fb50617770aa3cd88c65ccbe3c04a5dd14888a434a6ff87771",
+      "decoded_c5_bytes": 1421624,
+      "decoded_c5_sha256": "6d593978540107c0ef95cb28124bbd6fc0e89a8219b3a07a2ef86a16ecef40a1",
+      "decoded_c5_path": "decoded_c5/gui/en/gui02.c5"
+    },
+    {
+      "romfs_path": "/gui/en/gui03.z5",
+      "bytes": 241176,
+      "sha256": "054fba71a803f1ae723d08df84e6e45059c817b4b03d212bf05926cfdb7ea723",
+      "decoded_c5_bytes": 1355784,
+      "decoded_c5_sha256": "6c250a552b6719fa39651c455b88f9ebdc8a67d7d44896313ee0318ce1f2bc09",
+      "decoded_c5_path": "decoded_c5/gui/en/gui03.c5"
+    },
+    {
+      "romfs_path": "/gui/en/gui04.z5",
+      "bytes": 335076,
+      "sha256": "4c6f1ef4b5550f6d1f2e3bd2780133a57df8465264352d46842da4149f52059e",
+      "decoded_c5_bytes": 1540856,
+      "decoded_c5_sha256": "1c1f9600b32845e3f49c74a19de6c080d6ba31a415c2decad6c8afd2699463f3",
+      "decoded_c5_path": "decoded_c5/gui/en/gui04.c5"
+    },
+    {
+      "romfs_path": "/gui/en/gui05.z5",
+      "bytes": 272804,
+      "sha256": "1a4b0ba3d678ba44026aa08fcfacafb3eba936022f37d5cdba4f445f6d3e98cb",
+      "decoded_c5_bytes": 1355924,
+      "decoded_c5_sha256": "bb08f756e4ab42a1745184d61c5fc734d2b09b3b9827156d4fb04a969f1e04d1",
+      "decoded_c5_path": "decoded_c5/gui/en/gui05.c5"
+    },
+    {
+      "romfs_path": "/gui/en/gui06.z5",
+      "bytes": 254880,
+      "sha256": "78d7a59e30cabaebe40d1ac35d235239169268320e5cfedf507906fafc1d7a2d",
+      "decoded_c5_bytes": 1396736,
+      "decoded_c5_sha256": "f63f929ec7411c57edf3ee0a36090afd7fe78d1f16fc15ab325ee11e45b6443c",
+      "decoded_c5_path": "decoded_c5/gui/en/gui06.c5"
+    },
+    {
+      "romfs_path": "/gui/en/gui_title.z5",
+      "bytes": 68344,
+      "sha256": "d733296476132ed03f1da3dfd7d8d13f1313007136293a404018fd3bea66c2b1",
+      "decoded_c5_bytes": 274704,
+      "decoded_c5_sha256": "2d86a0ff169ab81048d31e87b7d3a7cd36ac966e4601eda211fbb7013b956f77",
+      "decoded_c5_path": "decoded_c5/gui/en/gui_title.c5"
+    },
+    {
+      "romfs_path": "/gui/jp/gui01.z5",
+      "bytes": 300240,
+      "sha256": "9f8a341d764dbebb94a6466792ad222cb62e50be21de84938688860cb1327e34",
+      "decoded_c5_bytes": 1468260,
+      "decoded_c5_sha256": "c8f37249d56ebbcb698f0d42164aced448e2282e5033345f1b17d53e8e1e6543",
+      "decoded_c5_path": "decoded_c5/gui/jp/gui01.c5"
+    },
+    {
+      "romfs_path": "/gui/jp/gui02.z5",
+      "bytes": 237300,
+      "sha256": "1c1ccc642e5f2e906b6733f2487e3fe76ec280f4fd87718553d90a3f7783d983",
+      "decoded_c5_bytes": 1422232,
+      "decoded_c5_sha256": "2a42f65819bcefb79b08d76a927f9a9978b41aee7a682681c135bc73057301e4",
+      "decoded_c5_path": "decoded_c5/gui/jp/gui02.c5"
+    },
+    {
+      "romfs_path": "/gui/jp/gui03.z5",
+      "bytes": 241216,
+      "sha256": "6cd085e6fadc9fd8db2d245b21e15b745df14f9aca9397cfe67dcf17453ed367",
+      "decoded_c5_bytes": 1356396,
+      "decoded_c5_sha256": "664bd9ec340e579cc8661665bec93b8a653636386c3cfc3ac30e019a351e6c26",
+      "decoded_c5_path": "decoded_c5/gui/jp/gui03.c5"
+    },
+    {
+      "romfs_path": "/gui/jp/gui04.z5",
+      "bytes": 335108,
+      "sha256": "6c8a296a5d501e8cdd6fbbb670cfebca5ded2a749df9a422a3dbf09eab61de5b",
+      "decoded_c5_bytes": 1541460,
+      "decoded_c5_sha256": "92373cc79efea6d9acd207b8439bec40fce4af4fc53a07984c24f1c196c34130",
+      "decoded_c5_path": "decoded_c5/gui/jp/gui04.c5"
+    },
+    {
+      "romfs_path": "/gui/jp/gui05.z5",
+      "bytes": 272808,
+      "sha256": "3b7c2c6d894e0ef567c92804f5bfb92556d374ec944f27f4b7fcec8b03baa84b",
+      "decoded_c5_bytes": 1356528,
+      "decoded_c5_sha256": "b0c4d9ca5c3b6cb637732ff287018de8a0e95fa072de6e57fcd733685b094f13",
+      "decoded_c5_path": "decoded_c5/gui/jp/gui05.c5"
+    },
+    {
+      "romfs_path": "/gui/jp/gui06.z5",
+      "bytes": 254932,
+      "sha256": "611e2d39259bd242afb4c311dc3bd8ffafcfa90ef315998d67beceb623e29c0f",
+      "decoded_c5_bytes": 1397400,
+      "decoded_c5_sha256": "93ad5c3449ed8b12980213c9e0921bb0381ce0ca422e8c4a3094ee1b6281afe1",
+      "decoded_c5_path": "decoded_c5/gui/jp/gui06.c5"
+    },
+    {
+      "romfs_path": "/gui/jp/gui_title.z5",
+      "bytes": 74828,
+      "sha256": "ee0641803219ccda26618f6b5b64b0ee16e427039bf9124861de8efac2f07595",
+      "decoded_c5_bytes": 536332,
+      "decoded_c5_sha256": "c7b4b585607846de4b8ec876cdb455904944f0efde50d3b9312a5e6ba6109a75",
+      "decoded_c5_path": "decoded_c5/gui/jp/gui_title.c5"
+    },
+    {
+      "romfs_path": "/gui/gui_common.z5",
+      "bytes": 661564,
+      "sha256": "1dca8fc2b447d7ec3565e5ab756124b374643c3082c11f0e314da2bbcb9df540",
+      "decoded_c5_bytes": 2512916,
+      "decoded_c5_sha256": "b85c14fa8bce23527d30ff32e1f8c1dc73f298134643f409de8321827674588a",
+      "decoded_c5_path": "decoded_c5/gui/gui_common.c5"
+    },
+    {
+      "romfs_path": "/gui/gui_title.z5",
+      "bytes": 154308,
+      "sha256": "a8ebb658623d3d4b693af69dd2c9a02213a329ae5b5021d6aca313fed6228b8e",
+      "decoded_c5_bytes": 588148,
+      "decoded_c5_sha256": "e091213089a4105df631b7cdf2402c5f0537d13fe7d81ab7b2de61d314d0a80a",
+      "decoded_c5_path": "decoded_c5/gui/gui_title.c5"
+    },
+    {
+      "romfs_path": "/scripts/change_lang.fsb",
+      "bytes": 1099,
+      "sha256": "983259d41971853aafa73808d10cec370b6a8d72a22e3bd01c7202a27c55c0a2"
+    },
+    {
+      "romfs_path": "/scripts/clocktest.fsb",
+      "bytes": 4119,
+      "sha256": "e3e331c1139b529dd67044e19237de1d418e0951a3b305d392ddba490d5dca9d"
+    },
+    {
+      "romfs_path": "/scripts/pageskill.fsb",
+      "bytes": 62881,
+      "sha256": "4f0c8be10d4ab115a3dcd299edbed6907400a71f2f98d0452654a14146669511"
+    },
+    {
+      "romfs_path": "/scripts/page_album.fsb",
+      "bytes": 24829,
+      "sha256": "673b1991c038a4ec30ef8d139de4f5bafccaa60f16ea3c7b3b8af91a2b841566"
+    },
+    {
+      "romfs_path": "/scripts/page_ar3d.fsb",
+      "bytes": 140775,
+      "sha256": "da19c9a336c608d4fa6deebb31ab13f7520b25baf7047c23d8e9d16ed0510c04"
+    },
+    {
+      "romfs_path": "/scripts/page_bg.fsb",
+      "bytes": 5597,
+      "sha256": "d8259cfd113261d09e631ac88766f38a63737337fb5f23f97c4efc1c0ab79895"
+    },
+    {
+      "romfs_path": "/scripts/page_clock.fsb",
+      "bytes": 2674,
+      "sha256": "03408fa88154bb7daf1951984b9427760d4a73179b7afe0cf5b4967db938218c"
+    },
+    {
+      "romfs_path": "/scripts/page_dialog.fsb",
+      "bytes": 11970,
+      "sha256": "2f1e8a69b730aab065abbbb4bdedc1c75c050c60628c2f19f073d0712bbb9720"
+    },
+    {
+      "romfs_path": "/scripts/page_kb.fsb",
+      "bytes": 20969,
+      "sha256": "25f221686830cb740c848f0c89f9a0a3c37783fc1d997ea7d6cdff4e2ae0a8b5"
+    },
+    {
+      "romfs_path": "/scripts/page_menu.fsb",
+      "bytes": 74957,
+      "sha256": "3d49145bb8628f21992dd07e7dba19cabb500d276c72c6df82e75c563d977573"
+    },
+    {
+      "romfs_path": "/scripts/page_message.fsb",
+      "bytes": 7479,
+      "sha256": "62545832e719d6c767ec864c7b533dcc9fd4222fd31dc4d16a4a7261f1c519aa"
+    },
+    {
+      "romfs_path": "/scripts/page_notification.fsb",
+      "bytes": 5154,
+      "sha256": "bc097ea1eb7000444b9cbcfe5cdfef662a05620b930f15312a7099a5dc36922d"
+    },
+    {
+      "romfs_path": "/scripts/page_photo.fsb",
+      "bytes": 65389,
+      "sha256": "997c8486ecea7372c3cc781c2607c32389ac762009d92598a834e77c6135e654"
+    },
+    {
+      "romfs_path": "/scripts/page_quiz.fsb",
+      "bytes": 137223,
+      "sha256": "7bce0fc7df8675b0cb7ea7072c90d1abf7164174b83d2d44b9ec6fd1fd19455f"
+    },
+    {
+      "romfs_path": "/scripts/page_skill_search.fsb",
+      "bytes": 29321,
+      "sha256": "98b37d7f911d0811e3f58cd2cf58246e7e4c620f554774cb9b17ee2defd67cae"
+    },
+    {
+      "romfs_path": "/scripts/page_title.fsb",
+      "bytes": 12908,
+      "sha256": "8cb389325015406313ed2669df4b454ad9c6c8601dfce740cca770efff13fef9"
+    },
+    {
+      "romfs_path": "/scripts/page_topmenu.fsb",
+      "bytes": 31955,
+      "sha256": "015a012056e585e405c4e2245064a06933cdc214aea811efb71ec4571d27c0cb"
+    },
+    {
+      "romfs_path": "/scripts/page_uiload.fsb",
+      "bytes": 9492,
+      "sha256": "8aca3dc690d70ba827d874391d6eb96e586206b7bdf8eb262a76a2d3fdfacef7"
+    },
+    {
+      "romfs_path": "/scripts/page_viewer.fsb",
+      "bytes": 128944,
+      "sha256": "52a8f72d99e96f2008aa512a198649520df942d59d74d0d82b1ad8b71376f67e"
+    },
+    {
+      "romfs_path": "/scripts/page_viewer_init.fsb",
+      "bytes": 16933,
+      "sha256": "013a4ac9869761b1c82b73a7abbaef3858819173cfa46398d3e2bfc9afb08a3d"
+    },
+    {
+      "romfs_path": "/scripts/page_viewer_release.fsb",
+      "bytes": 46420,
+      "sha256": "a680a47f3643f36a58236e998594b5cffe4729b3f05edb59cce01f9b9ef38bba"
+    },
+    {
+      "romfs_path": "/scripts/pdb_loader.fsb",
+      "bytes": 6777,
+      "sha256": "08c349e0d898df19bdc30c8dd842a72c8f4d0d04d550ee6387b17f5b4736b608"
+    },
+    {
+      "romfs_path": "/scripts/pdb_start.fsb",
+      "bytes": 25916,
+      "sha256": "aa61debde638c20274fb1f4f1dfa0ae150c17d2536d856f645d540bb71908ea2"
+    },
+    {
+      "romfs_path": "/scripts/pokeselector.fsb",
+      "bytes": 16473,
+      "sha256": "b1ae7a694c89cde30fd058d86db7630e09f545a8423d739a62e78102cd45a90c"
+    },
+    {
+      "romfs_path": "/scripts/Startup.fsb",
+      "bytes": 6999,
+      "sha256": "b232ef2a2203dbee232361b03ee6c55e3a31edb5f33a34b834ff8647ee471e52"
+    },
+    {
+      "romfs_path": "/scripts_en/change_lang.fsb",
+      "bytes": 1099,
+      "sha256": "983259d41971853aafa73808d10cec370b6a8d72a22e3bd01c7202a27c55c0a2"
+    },
+    {
+      "romfs_path": "/scripts_en/clocktest.fsb",
+      "bytes": 4119,
+      "sha256": "e3e331c1139b529dd67044e19237de1d418e0951a3b305d392ddba490d5dca9d"
+    },
+    {
+      "romfs_path": "/scripts_en/pageskill.fsb",
+      "bytes": 61980,
+      "sha256": "ad76ff964d9f74f8230630a523f6e787c2425ea111072b05609b9d957a43b00a"
+    },
+    {
+      "romfs_path": "/scripts_en/page_album.fsb",
+      "bytes": 24829,
+      "sha256": "673b1991c038a4ec30ef8d139de4f5bafccaa60f16ea3c7b3b8af91a2b841566"
+    },
+    {
+      "romfs_path": "/scripts_en/page_ar3d.fsb",
+      "bytes": 134993,
+      "sha256": "9c5552bf9a868313e38467faa00ebb4025b92a8cf57d738de483aaa99562f5e4"
+    },
+    {
+      "romfs_path": "/scripts_en/page_bg.fsb",
+      "bytes": 5597,
+      "sha256": "d8259cfd113261d09e631ac88766f38a63737337fb5f23f97c4efc1c0ab79895"
+    },
+    {
+      "romfs_path": "/scripts_en/page_clock.fsb",
+      "bytes": 2674,
+      "sha256": "03408fa88154bb7daf1951984b9427760d4a73179b7afe0cf5b4967db938218c"
+    },
+    {
+      "romfs_path": "/scripts_en/page_dialog.fsb",
+      "bytes": 11947,
+      "sha256": "c3ba5dfaefff78d2a68f3acb42e1df106c5f050f7f150cf836683410c0dcf9cd"
+    },
+    {
+      "romfs_path": "/scripts_en/page_kb.fsb",
+      "bytes": 20667,
+      "sha256": "2d6e76bb5811cf967dc03694fef13f2a4fd3b03b7c6b6f1a4e25af6e9149694a"
+    },
+    {
+      "romfs_path": "/scripts_en/page_menu.fsb",
+      "bytes": 66205,
+      "sha256": "c0ec8faf4bc99d6840d1788f501c8f39761d7019d9b6323348fa091515a8b9c4"
+    },
+    {
+      "romfs_path": "/scripts_en/page_message.fsb",
+      "bytes": 7274,
+      "sha256": "0036ec8be7fce27f739f4e6263fa7d8507b10ab4012796d91dd2143c9f3c83d7"
+    },
+    {
+      "romfs_path": "/scripts_en/page_notification.fsb",
+      "bytes": 5154,
+      "sha256": "49c1cb0a93396af86e5d1c003b81f49802264532779595c273b50061f7592945"
+    },
+    {
+      "romfs_path": "/scripts_en/page_photo.fsb",
+      "bytes": 62623,
+      "sha256": "d89255ffe9f430b539e8702b8c6b5f8428b805feba62a9d7cd590cd799577cfc"
+    },
+    {
+      "romfs_path": "/scripts_en/page_quiz.fsb",
+      "bytes": 124902,
+      "sha256": "67f9c1586386d6691fcfd27dc00743a7abffbe8b98d1ad36f0a8d0943b92cd39"
+    },
+    {
+      "romfs_path": "/scripts_en/page_skill_search.fsb",
+      "bytes": 29129,
+      "sha256": "bdbee9d8b72697abba72a6a0f9832fd279ed412d84d2c21e352bb59ff0ea4d36"
+    },
+    {
+      "romfs_path": "/scripts_en/page_title.fsb",
+      "bytes": 12798,
+      "sha256": "4be656dd5fc741bf8273f95302abc37ab69e81da7ed40359ed0b7f75bd6edc59"
+    },
+    {
+      "romfs_path": "/scripts_en/page_topmenu.fsb",
+      "bytes": 30889,
+      "sha256": "3695324c935c078b3ac8f8f613a505675775f4dee25dfd16639949c92a0f55f0"
+    },
+    {
+      "romfs_path": "/scripts_en/page_uiload.fsb",
+      "bytes": 9492,
+      "sha256": "da35d4f4f5d774ac31a83e283b24557db608d7f47d945fd719ea5c148179719e"
+    },
+    {
+      "romfs_path": "/scripts_en/page_viewer.fsb",
+      "bytes": 125356,
+      "sha256": "e7172c649dec4bcc42e3d31f7f89520ae2fa3a094a50627542e62f36b2fe45be"
+    },
+    {
+      "romfs_path": "/scripts_en/page_viewer_init.fsb",
+      "bytes": 16933,
+      "sha256": "013a4ac9869761b1c82b73a7abbaef3858819173cfa46398d3e2bfc9afb08a3d"
+    },
+    {
+      "romfs_path": "/scripts_en/page_viewer_release.fsb",
+      "bytes": 45567,
+      "sha256": "c153c8ded994af3b8930a0172d0bc8d03e470334c39285fd04b1e2f64c3819e3"
+    },
+    {
+      "romfs_path": "/scripts_en/pdb_loader.fsb",
+      "bytes": 6777,
+      "sha256": "bd362cc01d58edc2544612a95d96790c26474d9b639a0046f7b4ec6dccc1e064"
+    },
+    {
+      "romfs_path": "/scripts_en/pdb_start.fsb",
+      "bytes": 25916,
+      "sha256": "aa61debde638c20274fb1f4f1dfa0ae150c17d2536d856f645d540bb71908ea2"
+    },
+    {
+      "romfs_path": "/scripts_en/pokeselector.fsb",
+      "bytes": 16473,
+      "sha256": "b1ae7a694c89cde30fd058d86db7630e09f545a8423d739a62e78102cd45a90c"
+    },
+    {
+      "romfs_path": "/scripts_en/Startup.fsb",
+      "bytes": 6999,
+      "sha256": "b232ef2a2203dbee232361b03ee6c55e3a31edb5f33a34b834ff8647ee471e52"
+    },
+    {
+      "romfs_path": "/system/DefaultConfig.txt",
+      "bytes": 700,
+      "sha256": "b39a9a629d0891e9ca386327f809ddec01737d7a39ebe128896d8ab7bca8e4ce"
+    },
+    {
+      "romfs_path": "/system/sysfont.ddm",
+      "bytes": 524304,
+      "sha256": "61e155081494f734f7839ce546f542a50827798e22e85d26001764398462fe3d"
+    },
+    {
+      "romfs_path": "/Config.txt",
+      "bytes": 841,
+      "sha256": "afe3f995d8cba4bdc0ce1d9398eb44da0db0bcfd8d7bea8ca2e390a6da20ffb1"
+    },
+    {
+      "romfs_path": "/save.icn",
+      "bytes": 14016,
+      "sha256": "8d8b35e3bccd3c292154e20ff6bd7e03db28d6086ec82439b5786cde72b5337b"
+    }
+  ]
+}

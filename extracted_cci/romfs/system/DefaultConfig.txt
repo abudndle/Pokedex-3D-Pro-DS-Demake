@@ -1,0 +1,34 @@
+Version DBTSF 100
+#
+Table "Config"
+Attr "SafeMode" 	INT 1
+Attr "WindowPosition" 	INT 4
+Attr "WindowCount" 	INT 1
+Attr "AutoLoad" 	INT 1
+Attr "Console" 		INT 1
+Attr "SRGB" 		INT 1
+Attr "BGColor" 		INT 3
+Attr "ShadowBias"	FLOAT 2
+Attr "StartMenu" 	INT 1
+Attr "SaveCamera"	FLOAT 9
+Attr "Root"		STRING 1
+Attr "Home"		STRING 1
+Attr "WBMode"		INT 1
+Attr "Lang"		INT 2
+#
+Record
+I "SafeMode"		0
+I "WindowPosition"	128 128 0 0
+I "WindowCount"		1
+I "AutoLoad"		0
+I "Console"		1
+I "SRGB"		1
+I "BGColor"		0 0 76
+F "ShadowBias"		0.05 1.0
+I "StartMenu"		0
+F "SaveCamera"		0 0 -1  0 0 0  0 1 0
+S "Root"		"hio:/"
+S "Home"		"hio:/C:/usr/ctr/glview/root"
+I "WBMode"		0
+I "Lang"		0 0
+

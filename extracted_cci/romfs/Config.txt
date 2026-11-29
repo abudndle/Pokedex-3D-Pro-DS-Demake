@@ -1,0 +1,37 @@
+Version DBTSF 100
+#
+# User hiroog HIROOG71
+# Date 2011/07/30 15:59:59
+#
+Table "Config"
+Attr "AutoLoad" INT 1 # 4
+Attr "BGColor" INT 3 # 12
+Attr "Console" INT 1 # 4
+Attr "Home" STRING 1 # 4
+Attr "Lang" INT 2 # 8
+Attr "Root" STRING 1 # 4
+Attr "SRGB" INT 1 # 4
+Attr "SafeMode" INT 1 # 4
+Attr "SaveCamera" FLOAT 9 # 36
+Attr "ShadowBias" FLOAT 2 # 8
+Attr "StartMenu" INT 1 # 4
+Attr "WBMode" INT 1 # 4
+Attr "WindowCount" INT 1 # 4
+Attr "WindowPosition" INT 2 # 8
+# 0
+Record
+I "AutoLoad"  0
+I "BGColor"  0 0 0
+I "Console"  0
+S "Home" "C:\usr\dx\flsamples2\glone\root\"
+I "Lang"  0 0
+S "Root" "hio:/"
+I "SRGB"  1
+I "SafeMode"  0
+F "SaveCamera"  -3.68892 -0.36466 -6.59399 0.0450839 -0.605212 0.205701 0.0149188 0.99952 0.0271674
+F "ShadowBias"  0.03 1
+#I "StartMenu"  0
+I "StartMenu"  11
+I "WBMode"  1
+I "WindowCount"  3
+I "WindowPosition"  128 128

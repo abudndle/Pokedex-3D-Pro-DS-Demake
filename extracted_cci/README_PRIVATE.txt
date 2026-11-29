@@ -1,0 +1,1 @@
+PRIVATE Nintendo-derived ROMFS research package. Do not publish. Original 3DS GUI C5 sources need verified texture/layout conversion before DS-ready title and bottom-screen art can be generated. This ZIP is not a finished DS ROM.

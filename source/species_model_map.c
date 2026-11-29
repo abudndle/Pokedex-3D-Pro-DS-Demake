@@ -26,32 +26,35 @@ static int read_model_map_file(const char *path, unsigned char *buf, size_t buf_
     *out_size = result;
     return 1;
 }
+/* Static buffers to avoid large stack allocations */
+static unsigned char s_model_map_buf[8 + 2 * P3D_SPECIES_COUNT];
+static uint16_t s_model_map_parsed[P3D_SPECIES_COUNT];
+
 int p3dModelMapLoad(P3DModelMap *map, const char *path){
-    unsigned char head[8], pair[8 + 2 * P3D_SPECIES_COUNT];
-    uint16_t parsed[P3D_SPECIES_COUNT];
+    unsigned char head[8];
     if(!map)return 0;
     map->ready=0;
     if(!path)return 0;
 
     size_t read_size;
-    if (!read_model_map_file(path, pair, sizeof(pair), &read_size)) {
+    if (!read_model_map_file(path, s_model_map_buf, sizeof(s_model_map_buf), &read_size)) {
         return 0;
     }
 
     if (read_size < 8 + 2 * P3D_SPECIES_COUNT) return 0;
-    memcpy(head, pair, 8);
+    memcpy(head, s_model_map_buf, 8);
     if (memcmp(head, "P3SM", 4) != 0 || head[4] != 1 || head[5] != 0 ||
         head[6] != (P3D_SPECIES_COUNT & 255) || head[7] != (P3D_SPECIES_COUNT >> 8)) {
         return 0;
     }
     for (int i = 0; i < P3D_SPECIES_COUNT; i++) {
         unsigned offset = 8 + i * 2;
-        parsed[i] = (uint16_t)(pair[offset] | ((unsigned)pair[offset + 1] << 8));
-        if (parsed[i] >= P3D_RESOURCE_COUNT && parsed[i] != P3D_MODEL_UNAVAILABLE) {
+        s_model_map_parsed[i] = (uint16_t)(s_model_map_buf[offset] | ((unsigned)s_model_map_buf[offset + 1] << 8));
+        if (s_model_map_parsed[i] >= P3D_RESOURCE_COUNT && s_model_map_parsed[i] != P3D_MODEL_UNAVAILABLE) {
             return 0;
         }
     }
-    memcpy(map->resource, parsed, sizeof(parsed));
+    memcpy(map->resource, s_model_map_parsed, sizeof(s_model_map_parsed));
     map->ready = 1;
     return 1;
 }

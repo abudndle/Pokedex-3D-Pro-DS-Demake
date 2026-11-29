@@ -25,29 +25,32 @@ static int read_form_map_file(const char *path, unsigned char *buf, size_t buf_s
     *out_size = result;
     return 1;
 }
+/* Static buffers to avoid large stack allocations */
+static unsigned char s_form_map_buf[6 * P3D_MAX_FORM_ENTRIES];
+
 int p3dFormMapLoad(P3DFormMap *map,const char *path){
-    unsigned char h[8], e[6 * P3D_MAX_FORM_ENTRIES];
+    unsigned char h[8];
     P3DFormMap tmp={0};
     if(!map)return 0;
     map->ready=0;
     if(!path)return 0;
 
     size_t read_size;
-    if (!read_form_map_file(path, e, sizeof(e), &read_size)) {
+    if (!read_form_map_file(path, s_form_map_buf, sizeof(s_form_map_buf), &read_size)) {
         return 0;
     }
 
     if (read_size < 8) return 0;
-    memcpy(h, e, 8);
+    memcpy(h, s_form_map_buf, 8);
     if (memcmp(h, "P3FM", 4) != 0 || get16(h+4) != 1 ||
         get16(h+6) > P3D_MAX_FORM_ENTRIES) return 0;
     tmp.count = get16(h+6);
     for (unsigned i = 0; i < tmp.count; i++) {
         size_t offset = 8 + i * 6;
         if (offset + 6 > read_size) return 0;
-        tmp.entries[i].species = (uint16_t)get16(e + offset);
-        tmp.entries[i].form = (uint16_t)get16(e + offset + 2);
-        tmp.entries[i].resource = (uint16_t)get16(e + offset + 4);
+        tmp.entries[i].species = (uint16_t)get16(s_form_map_buf + offset);
+        tmp.entries[i].form = (uint16_t)get16(s_form_map_buf + offset + 2);
+        tmp.entries[i].resource = (uint16_t)get16(s_form_map_buf + offset + 4);
         if (tmp.entries[i].species >= 649 || tmp.entries[i].form == 0 ||
             tmp.entries[i].resource >= 738) return 0;
         if (i && (tmp.entries[i-1].species > tmp.entries[i].species ||
