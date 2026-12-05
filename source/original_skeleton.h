@@ -32,4 +32,13 @@ int p3dOriginalSkeletonFindNode(const P3DOriginalSkeleton *out,const char *sourc
 /* Strict original-source ancestry: 1 if parent chain of descendant contains
  * ancestor, 0 otherwise. A node is not its own strict ancestor. */
 int p3dOriginalSkeletonIsAncestor(const P3DOriginalSkeleton *out,unsigned ancestor,unsigned descendant);
+
+/* Compute world-space bone matrices from local bind-pose matrices and parent hierarchy.
+ * Input: validated P3DOriginalSkeleton (ready=1, CRC-verified).
+ * Output: world_mats[node_count][12] receives 3x4 column-major float matrices.
+ * Returns 1 on success, 0 on invalid input or hierarchy cycle.
+ * The caller must provide storage for at least node_count matrices.
+ * Each matrix is 12 float32: [R|t] where R is 3x3 rotation/scale, t is translation. */
+int p3dOriginalSkeletonComputeWorldMatrices(const P3DOriginalSkeleton *rig,
+                                            float world_mats[][12]);
 #endif

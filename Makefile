@@ -1,5 +1,5 @@
 # Native BlocksDS port build (C14 baseline, migration in progress)
-export BLOCKSDS ?= /opt/blocksds/core
+export BLOCKSDS ?= /opt/blocksds
 export BLOCKSDSEXT ?= /opt/blocksds/external
 export WONDERFUL_TOOLCHAIN ?= /opt/wonderful
 NAME := Pokedex3D_DS_BlocksDS

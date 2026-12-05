@@ -1,0 +1,249 @@
+{
+  "source_files_by_subsystem": {
+    "core_main": [
+      "main.c"
+    ],
+    "ui_menu_navigation": [
+      "feature_menu.c",
+      "menu_layout.c",
+      "menu_navigation.c",
+      "page_footer.c",
+      "entry_navigation.c",
+      "saved_entry_browser.c",
+      "search_touch.c",
+      "bookmark_navigation.c",
+      "bookmark_edit.c"
+    ],
+    "ui_rendering_fsb": [
+      "original_ui_page.c",
+      "original_home_hotspots.c",
+      "gui_bindings.c",
+      "gui_topology.c",
+      "font_renderer.c",
+      "bg_compositor.c",
+      "c5_transform.c",
+      "p3c5_atlas.c",
+      "fsb_engine.c",
+      "image_background.c",
+      "settings_images.c",
+      "ui_assets.c"
+    ],
+    "model_rendering_geometry": [
+      "model_view.c",
+      "preview_stream.c",
+      "preview_chunk_stream.c",
+      "preview_texture_set.c",
+      "model_animation.c",
+      "model_animation_library.c",
+      "model_materials.c",
+      "model_textures.c",
+      "model_uv.c",
+      "model_material_texture.c",
+      "model_texture_catalog.c",
+      "texture_asset.c",
+      "texture_pixels.c",
+      "ds_material_texture_cache.c",
+      "ds_material_uv_draw.c",
+      "ds_texture_upload.c",
+      "verified_geometry_pair.c",
+      "verified_primitive_draw.c",
+      "verified_primitive_uv_draw.c",
+      "verified_primitive_bridge.c",
+      "verified_primitive_stream.c",
+      "verified_vertex_stream.c",
+      "verified_vertex_uv.c",
+      "verified_material_uv_draw.c",
+      "verified_material_uv_planned.c",
+      "original_skeleton.c",
+      "source_track_bindings.c"
+    ],
+    "pokedex_entry_data": [
+      "dex_text.c",
+      "dex_description.c",
+      "dex_search.c",
+      "species_details.c",
+      "species_learnset.c",
+      "species_model_map.c",
+      "form_model_map.c",
+      "form_names.c"
+    ],
+    "move_dex": [
+      "move_dex.c",
+      "move_text_view.c"
+    ],
+    "challenge_type_chart": [
+      "challenge.c",
+      "challenge_text.c"
+    ],
+    "photo_album_ar": [
+      "photo_album.c",
+      "photo_viewer.c",
+      "photo_png.c",
+      "album_touch.c",
+      "custom_images.c",
+      "bmp_loader.c"
+    ],
+    "save_resume_persistence": [
+      "save_store.c",
+      "resume_state.c",
+      "game_save_bridge.c",
+      "bookmark_session.c",
+      "bookmark_store.c",
+      "bookmark_settings.c",
+      "records.c"
+    ],
+    "dsi_features_camera": [
+      "dsi_features.c",
+      "dsi_camera_session.c",
+      "dsi_camera_preview.c"
+    ],
+    "audio_title": [
+      "title_audio.c",
+      "title_idle.c",
+      "title_timeline.c"
+    ],
+    "nitrofs_loading": [
+      "nitrofs_loader.c",
+      "nitro_source_bridge.c"
+    ],
+    "utilities": [
+      "lz77_decompress.c",
+      "memory_tracker.c",
+      "animation_playback.c"
+    ]
+  },
+  "initialized_but_unused_systems_main_c": [
+    "storage_ready=0 (FAT storage, gated by P3D_HAVE_FAT)",
+    "nitro_ready=0 (NitroFS mount, set to 1 on success)",
+    "preview_ready=0 (legacy DS3M preview stream)",
+    "source_geometry_ready=0 (P3VX/P3IX verified geometry pair)",
+    "source_geometry_uv_ready=0 (P3VU verified UV data)",
+    "material_references_ready=0 (source material color-range validation)",
+    "source_face_map_ready=0 (source face texture assignment map)",
+    "texture_payload_ready=0 (preview texture pixel data)",
+    "native_material_ready=0 (native DS material/texture pipeline)",
+    "move_catalog_ready=0 (Move Dex 559 entries)",
+    "dex_text_ready=0 (Pokédex text P3DX)",
+    "dex_details_ready=0 (species detail sidecar P3SD)",
+    "ui_fsb_ready=0 (FSB-driven original UI composite)",
+    "ui_font_ready=0 (BCFNA font atlases)",
+    "ui_bg_ready=0 (background layers)",
+    "ui_atlas_ready=0 (texture atlas)",
+    "ui_topology_ready=0 (GUI topology mesh)",
+    "ui_bindings_ready=0 (GUI element bindings)",
+    "ui_c5_ready=0 (C5 transform engine)",
+    "album_ready=0 (Photo Album FAT directory)",
+    "title_ready=0 (original title art, in original_ui_page.c)",
+    "top_overlay_ready=0 (original model overlay art, in original_ui_page.c)"
+  ],
+  "implemented_features": [
+    "Pokédex with 649 species (national dex) - text, descriptions, height/weight",
+    "Move Dex with 559 moves - names, descriptions, effects (original text only)",
+    "Type Chart with 17 types - single and dual-type effectiveness (0x, 0.25x, 0.5x, 1x, 2x, 4x)",
+    "Challenge Mode - 7 modes (Unova, Kanto, Johto, Hoenn, Sinnoh, National, Pokédex Test) with 10 questions each",
+    "Challenge Text Mode - original P3DX description clues with 4 name options (unlocked at 500 cumulative answers)",
+    "Photo Album - FAT-based AR photo browser (AR_0000.png..AR_9999.png) with PNG decode, slideshow, delete",
+    "Photo Viewer - touch/keyboard navigation, 5-second dwell slideshow, identity verification (CRC32+size)",
+    "Save/Resume Persistence - dual-slot P3SV (progress), P3RC (records), P3RV (checkpoint v1-v8) with CRC32",
+    "Records - viewed species (649), regional totals, recent 10, challenge high scores (7 modes)",
+    "Bookmarks - separate Pokemon/Move lists (16 slots each), persisted to FAT",
+    "Favorites - 16 slots, toggle from Dex/Search/Type Chart/Favorites pages",
+    "Search - name/description, region filter (5), scope filter (3), initial letter jump, touch keyboard",
+    "Form Support - species_map.p3sm (649), forms.p3fm, form_names.p3fn loaded from NitroFS",
+    "Model Preview - legacy DS3M (730 models in nitrofs/preview/), rotation, zoom, animation playback",
+    "Source-Verified Geometry Pipeline - P3VX/P3IX/P3VU loading, native material/texture validation (C109-C127)",
+    "Original UI Recreation - FSB script engine, C5 transforms, 11 page bitmaps + overlays, BCFNA fonts",
+    "Title Sequence - original 3DS title art (16 frames), timeline (P3TL), audio cues (16 PCM16 .p3sa)",
+    "Title Idle - RTC clock, random species preview, original artwork cycling",
+    "DSi Feature Gating - capabilities struct, AR visible but greyed without DSi+camera"
+  ],
+  "missing_features": [
+    "DSi Camera Hardware Backend - dsi_camera_session.c/dsi_camera_preview.c exist but camera_ready hardcoded 0, no libnds DSi camera integration",
+    "AR Viewer Gameplay - menu entry exists (P3D_PAGE_AR) but p3dCanEnterFeature requires DSi+camera_ready; no AR marker detection, no 3D model overlay on camera feed",
+    "Pokémon Cries - no audio system for 730 species cries",
+    "BGM System - only title audio cues (16 PCM16) implemented; no background music for menu/dex/pages",
+    "SFX System - no sound effects for UI navigation, selections, transitions",
+    "730 Pokémon Models with Forms - only 649 base species in species_map.p3sm; forms.p3fm exists but 730 total (including forms) not verified in asset manifest",
+    "Source-Verified Assets (Private) - P3VX/P3IX (geometry), P3VU (UV), P3MT/P3TX/P3MR/P3SC/P3SW (materials), P3SK/P3TB (skeleton/tracks), P3CS (animation), P3SD (species details), P3FN (form names) require private NitroFS package",
+    "FSB Scripts - nitrofs/ui/fsb/*.fsb missing (10 scripts referenced: title, home, dex, moves, types, settings, favorites, records, album, challenge)",
+    "Species Learnset Data - species_learnset.c loads P3SL sidecars but none present in nitrofs/",
+    "Species Detail Pages - species_details.c loads P3SD but none present (stats, abilities, evolutions, move refs)",
+    "Original 3DS Shader/Sampler Decoding - C110/C113: GPU shader operations not decoded, native texturing gated on verified evidence"
+  ],
+  "partial_features": [
+    {
+      "feature": "730 Pokémon Models with Forms",
+      "status": "649 base species in species_map.p3sm; forms.p3fm + form_names.p3fn loaded; 730 DS3M previews in nitrofs/preview/; source-verified P3VX/P3IX pipeline implemented but requires private assets; native material pipeline implemented but requires private P3MT/P3TX/P3MR/P3SC/P3SW/P3PX"
+    },
+    {
+      "feature": "Photo Album / AR Viewer",
+      "status": "Photo Album fully implemented (browse, view, slideshow, delete, resume). AR Viewer menu entry present but gated on DSi+camera_ready=0. Camera session/preview staging infrastructure exists but no hardware backend. AR assets in nitrofs/ar/ (9 RGB555 images) but no integration."
+    },
+    {
+      "feature": "Audio (BGM, SFX, Cries)",
+      "status": "Title sequence audio fully implemented (16 PCM16 cues, timeline sync). No BGM, no SFX, no Pokémon cries. FSB engine has audio capability but no audio scripts/assets connected."
+    },
+    {
+      "feature": "Original UI Recreation (FSB-driven)",
+      "status": "FSB engine, C5 transforms, topology, fonts, backgrounds, atlas all implemented. 11 page bitmaps + overlays present in nitrofs/ui/pages/. FSB scripts (*.fsb) missing from nitrofs/ui/fsb/ - UI falls back to text console."
+    },
+    {
+      "feature": "Native DS Material/Texture Pipeline",
+      "status": "Full validation pipeline implemented (C109-C127): material map, texture manifest, source material refs, shader caps, material words, color ranges, face texture map, UV range validation, LRU texture cache. All gated on private assets (P3MT, P3TX, P3MR, P3SC, P3SW, P3PX) not in public nitrofs."
+    },
+    {
+      "feature": "Animation/Skeleton System",
+      "status": "Original skeleton loader (P3SK), track bindings (P3TB), animation library (P3CS) implemented. Animation playback controls (pause/resume/restart, select clip). No skinning/deformation - source geometry displayed static or with whole-model transform only."
+    },
+    {
+      "feature": "Species Detail Pages (5 tabs)",
+      "status": "Tab infrastructure implemented (Base, Stats, Abilities, Evolutions, Learnset). Stats/Abilities/Evolutions require P3SD sidecar (missing). Learnset requires P3SL sidecar (missing). Description tab works with P3DX text."
+    }
+  ],
+  "asset_gaps": [
+    "nitrofs/ui/fsb/*.fsb (10 scripts) - FSB UI scripts for all pages",
+    "nitrofs/geometry/p###.p3vx / p###.p3ix - source-verified geometry pairs (730)",
+    "nitrofs/geometry/p###.p3vu - source-verified UV data (730)",
+    "nitrofs/materials/p###.p3mt / p###.p3tx / p###.p3mr / p###.p3sc / p###.p3sw - native material pipeline (730)",
+    "nitrofs/textures/p###/ - texture PNG/P3PX per species (730 directories)",
+    "nitrofs/skeleton/p###.p3sk - original skeleton hierarchy (730)",
+    "nitrofs/track_bindings/p###.p3tb - track-to-node bindings (730)",
+    "nitrofs/animations/ - P3CS animation clips per species",
+    "nitrofs/data/species_details/ - P3SD sidecars (stats, abilities, evolutions, moves)",
+    "nitrofs/data/learnsets/ - P3SL learnset data per species/form",
+    "nitrofs/ui/fsb/*.fsb - FSB script files for original UI recreation",
+    "DSi camera hardware backend - no libnds camera integration",
+    "Pokémon cries - 730 audio files",
+    "BGM tracks - background music per page/mode",
+    "SFX - UI navigation/select/cancel sounds"
+  ],
+  "test_gaps": [
+    "No unit tests for core rendering pipeline (verified_geometry_pair, verified_primitive_draw, ds_material_uv_draw)",
+    "No integration tests for full save/resume cycle across P3SV+P3RC+P3RV dual-slot",
+    "No tests for DSi camera (hardware dependent, camera_ready=0)",
+    "No tests for AR Viewer (no camera backend, no marker detection)",
+    "No audio playback tests (title cues, BGM, SFX, cries)",
+    "No tests for native material/texture pipeline (requires private assets)",
+    "No tests for animation/skeleton deformation (not implemented)",
+    "No tests for species detail sidecars P3SD/P3SL (assets missing)",
+    "Many tests are 'smoke' or 'gate' tests requiring private assets/emulator (melonDS)",
+    "test_c80_feature_parity.py exists but checks against private asset manifest",
+    "No CI tests for FAT storage operations (require hardware/emulator)",
+    "No regression tests for challenge text mode clue/option rendering",
+    "No visual regression tests for original UI bitmap rendering"
+  ],
+  "makefile_milestone_targets": {
+    "baseline": "C14 (all: verify-source verify-assets -> Makefile.native rom)",
+    "dev_rom": "dev-rom (asset-free smoke test, NITROFSDIR=)",
+    "host_tests": "check-host (120+ test scripts: run_*.sh, test_*.py)",
+    "size_check": "check-size (ROM/RAM/VRAM/NitroFS limits)",
+    "private_qa": "private-qa-rom (requires PRIVATE_NITROFS_ZIP, stages to private/c137_nitrofs_stage)",
+    "private_host_probes": [
+      "private-host-probe (preview_stream vs private NitroFS)",
+      "private-host-skeleton-probe (P3SK reader vs private rigs)",
+      "private-host-c98-probe (P3CS chunk loader vs private C98)",
+      "private-geometry-draw-probe (P3VX/P3IX pair + GL adapter)"
+    ],
+    "host_compilation": "P3D_HOST_CC=cc, compiles native C modules for host-side validation"
+  }
+}

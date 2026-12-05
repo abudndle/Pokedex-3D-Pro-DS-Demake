@@ -192,3 +192,103 @@ int p3dOriginalSkeletonIsAncestor(const P3DOriginalSkeleton *s,
     }
     return 0;
 }
+
+/* Read a 3x4 column-major float matrix from node record (48 bytes at offset 0). */
+static void read_node_matrix(const P3DOriginalSkeleton *s, unsigned node, float out[12]) {
+    const unsigned char *rec = s->records + node * P3D_SKELETON_NODE_BYTES;
+    const float *src = (const float *)rec;
+    for (int i = 0; i < 12; i++) out[i] = src[i];
+}
+
+/* Multiply two 3x4 column-major affine matrices: out = a * b.
+ * a and b are [R|t] where R is 3x3 (col-major), t is translation at indices 3,7,11. */
+static void mat_mul_3x4(const float a[12], const float b[12], float out[12]) {
+    /* Rotation/scale part: C_R = A_R * B_R */
+    for (int col = 0; col < 3; col++) {
+        for (int row = 0; row < 3; row++) {
+            float sum = 0.0f;
+            for (int k = 0; k < 3; k++) {
+                sum += a[k * 4 + row] * b[col * 4 + k];
+            }
+            out[col * 4 + row] = sum;
+        }
+    }
+    /* Translation part: C_t = A_R * B_t + A_t */
+    out[3] = a[0] * b[3] + a[4] * b[7] + a[8] * b[11] + a[3];
+    out[7] = a[1] * b[3] + a[5] * b[7] + a[9] * b[11] + a[7];
+    out[11] = a[2] * b[3] + a[6] * b[7] + a[10] * b[11] + a[11];
+}
+
+int p3dOriginalSkeletonComputeWorldMatrices(const P3DOriginalSkeleton *rig,
+                                            float world_mats[][12]) {
+    if (!rig || !rig->ready || !world_mats || rig->node_count == 0 ||
+        rig->node_count > P3D_SKELETON_MAX_NODES)
+        return 0;
+
+    unsigned n = rig->node_count;
+    char visited[P3D_SKELETON_MAX_NODES] = {0};
+    char computing[P3D_SKELETON_MAX_NODES] = {0};
+
+    float local[12];
+
+    for (unsigned i = 0; i < n; i++) {
+        if (visited[i]) continue;
+
+        /* Iterative DFS with cycle detection */
+        unsigned stack[P3D_SKELETON_MAX_NODES];
+        unsigned stack_top = 0;
+        unsigned curr = i;
+
+        while (1) {
+            if (curr >= n) return 0;
+            if (computing[curr]) return 0; /* cycle detected */
+            if (visited[curr]) break;
+
+            computing[curr] = 1;
+            stack[stack_top++] = curr;
+
+            int parent = p3dOriginalSkeletonParent(rig, curr);
+            if (parent < 0) {
+                /* Root node: world = local */
+                read_node_matrix(rig, curr, world_mats[curr]);
+                visited[curr] = 1;
+                computing[curr] = 0;
+                stack_top--;
+                break;
+            }
+
+            if (visited[(unsigned)parent]) {
+                /* Parent already computed, compute this node */
+                read_node_matrix(rig, curr, local);
+                mat_mul_3x4(world_mats[(unsigned)parent], local, world_mats[curr]);
+                visited[curr] = 1;
+                computing[curr] = 0;
+                stack_top--;
+                break;
+            }
+
+            /* Need to compute parent first */
+            curr = (unsigned)parent;
+
+            /* If stack would overflow, hierarchy too deep */
+            if (stack_top >= n) return 0;
+        }
+
+        /* Unwind stack, computing each node */
+        while (stack_top > 0) {
+            unsigned node = stack[--stack_top];
+            if (visited[node]) continue;
+            int parent = p3dOriginalSkeletonParent(rig, node);
+            if (parent < 0) {
+                read_node_matrix(rig, node, world_mats[node]);
+            } else {
+                read_node_matrix(rig, node, local);
+                mat_mul_3x4(world_mats[(unsigned)parent], local, world_mats[node]);
+            }
+            visited[node] = 1;
+            computing[node] = 0;
+        }
+    }
+
+    return 1;
+}
